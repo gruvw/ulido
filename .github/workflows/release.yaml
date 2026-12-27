@@ -78,4 +78,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
-        run: gh release create "$TAG" dist/* --draft --target "$GITHUB_SHA" --generate-notes --title "Ulido $TAG"
+        run: |
+          # the changes since the last release, not since the beta
+          previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')
+          gh release create "$TAG" dist/* --draft --target "$GITHUB_SHA" --title "Ulido $TAG" \
+            --notes "**TODO: write release notes**" \
+            --generate-notes ${previous:+--notes-start-tag "$previous"}

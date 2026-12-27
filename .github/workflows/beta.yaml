@@ -56,6 +56,41 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # the "beta" pre-release always has the files of the last merge, at the same links
+  publish:
+    needs: sign
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download builds
+        uses: actions/download-artifact@v8
+        with:
+          pattern: ulido-beta-*
+          path: dist
+
+      - name: Update pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: |
+            The latest state of Ulido, updated automatically. For testing only: do not store valuable data in it.
+
+            It can be installed next to the normal version, and is also available on the web: https://beta-web.ulido.org
+
+            Built from ${{ github.sha }}.
+        run: |
+          rm -r dist/ulido-beta-android-unsigned
+
+          if gh release view beta > /dev/null; then
+            gh api --silent --method PATCH "repos/$GH_REPO/git/refs/tags/beta" -f sha="$GITHUB_SHA" -F force=true
+          else
+            gh release create beta --prerelease --target "$GITHUB_SHA" --title "Ulido beta" --notes "$NOTES"
+          fi
+
+          gh release upload beta dist/*/* --clobber
+          gh release edit beta --notes "$NOTES"
+
   deploy:
     needs: build
     runs-on: ubuntu-latest

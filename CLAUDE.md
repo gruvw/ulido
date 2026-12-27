@@ -64,7 +64,7 @@ Drift, Riverpod (without code generation), go_router and Flutter Hooks. Follow t
 
 ### GitHub workflows
 
-- Three channels with different ids and data: `dev.yaml` builds dev for pull requests, `beta.yaml` builds beta on `main`, and `release.yaml` is started manually to create a draft release. They all use `check.yaml` and `build.yaml`, do not repeat their steps. The commands of each platform are in `app/scripts/build`, not in the workflow.
+- Three channels with different ids and data: `dev.yaml` builds dev for pull requests, `beta.yaml` builds beta on `main` and updates the `beta` pre-release, and `release.yaml` is started manually to create a draft release. They all use `check.yaml` and `build.yaml`, do not repeat their steps. The commands of each platform are in `app/scripts/build`, not in the workflow.
 - The private keys are only used to sign finished APKs, in jobs that do not run any code of the project (no build, no test, no package). The same goes for the Cloudflare token.
 - `dev.yaml` must always run and end with its `ready` job, the only check required to merge. Never filter it with `paths`, the pull requests would be stuck.
 - `dev.yaml` must not use any secret. The beta key and the Cloudflare token are secrets of the repository, the release key is a secret of the protected `release` environment, never of the repository. The public certificates of the Android keys are in `android/keys`, never change them.
