@@ -1,0 +1,22 @@
+import "package:ulido/model/data/orderings.dart";
+import "package:ulido/static/values.dart";
+
+/// An account available on this device.
+class Account {
+  final String id;
+  final String name;
+  final String server;
+
+  final ListsOrdering listsOrdering;
+  final bool shouldReverseOrder;
+
+  const Account({
+    required this.id,
+    required this.name,
+    required this.server,
+    required this.listsOrdering,
+    required this.shouldReverseOrder,
+  });
+
+  bool get isOffline => server == CoreValues.offlineServer;
+}

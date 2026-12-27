@@ -1,0 +1,112 @@
+name: Build
+
+# builds a channel (dev, beta or release) of the application for all the platforms, uploaded as artifacts
+# never uses the private keys: the beta and release APKs are not signed
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: dev, beta or release
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          # built on an older system to also work on it
+          - platform: linux
+            runner: ubuntu-24.04
+          - platform: web
+            runner: ubuntu-latest
+          - platform: windows
+            runner: windows-latest
+          - platform: macos
+            runner: macos-latest
+          - platform: ios
+            runner: macos-latest
+    env:
+      ULIDO_CHANNEL: ${{ inputs.channel }}
+      NAME: ${{ inputs.channel == 'release' && 'Ulido' || format('Ulido-{0}', inputs.channel) }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build Android
+        if: matrix.platform == 'android'
+        run: |
+          flutter build apk --release
+          mkdir dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/$NAME.apk"
+
+      - name: Build Linux
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev desktop-file-utils
+          flutter build linux --release
+          mkdir dist
+          linux/build_appimage.sh "dist/$NAME-linux-x64.AppImage"
+          mv build/linux/x64/release/bundle "$NAME"
+          tar -czf "dist/$NAME-linux-x64.tar.gz" "$NAME"
+
+      - name: Build web
+        if: matrix.platform == 'web'
+        run: |
+          flutter build web --release --no-web-resources-cdn
+          mkdir dist
+          mv build/web "$NAME-web"
+          tar -czf "dist/$NAME-web.tar.gz" "$NAME-web"
+
+      # the runtime of Visual C++ is not installed on all computers, CMake has to add it
+      - name: Build Windows
+        if: matrix.platform == 'windows'
+        run: |
+          flutter build windows --release
+          ls build/windows/x64/runner/Release/{msvcp140,vcruntime140,vcruntime140_1}.dll
+          iscc windows/installer.iss
+
+      - name: Build macOS
+        if: matrix.platform == 'macos'
+        run: |
+          apple/set_channel.sh "$ULIDO_CHANNEL"
+          flutter build macos --release
+          mkdir dist
+          mkdir image
+          mv build/macos/Build/Products/Release/ulido.app "image/$NAME.app"
+          ln -s /Applications image/Applications
+          hdiutil create -volname "$NAME" -srcfolder image -format UDZO "dist/$NAME-macos.dmg"
+
+      # not signed, it has to be signed with an Apple developer account to be installed
+      - name: Build iOS
+        if: matrix.platform == 'ios'
+        run: |
+          apple/set_channel.sh "$ULIDO_CHANNEL"
+          flutter build ios --release --no-codesign
+          mkdir dist Payload
+          mv build/ios/iphoneos/Runner.app Payload/
+          zip -qry "dist/$NAME-ios-unsigned.ipa" Payload
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: ulido-${{ inputs.channel }}-${{ matrix.platform }}${{ matrix.platform == 'android' && inputs.channel != 'dev' && '-unsigned' || '' }}
+          path: app/dist/*
+          if-no-files-found: error
+          retention-days: 7

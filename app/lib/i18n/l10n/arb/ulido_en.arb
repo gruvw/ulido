@@ -1,0 +1,275 @@
+{
+  "@@locale": "en",
+  "confirmButton": "Confirm",
+  "@confirmButton": {
+    "description": "Default button to confirm a dialog"
+  },
+  "cancelButton": "Cancel",
+  "@cancelButton": {
+    "description": "Default button to cancel a dialog"
+  },
+  "selectButton": "Select",
+  "@selectButton": {
+    "description": "Button to select an option"
+  },
+  "createButton": "Create",
+  "@createButton": {
+    "description": "Button to create a list, an item or an online account"
+  },
+  "addButton": "Add",
+  "@addButton": {
+    "description": "Button to add an offline account"
+  },
+  "editButton": "Edit",
+  "@editButton": {
+    "description": "Button to confirm an edition"
+  },
+  "deleteButton": "Delete",
+  "@deleteButton": {
+    "description": "Button to confirm a deletion"
+  },
+  "loginButton": "Log In",
+  "@loginButton": {
+    "description": "Button to log in to an online account"
+  },
+  "authenticateTitle": "Add Account",
+  "@authenticateTitle": {
+    "description": "Title of the page to add an account"
+  },
+  "createAccountTab": "Create Account",
+  "@createAccountTab": {
+    "description": "Tab to create an account"
+  },
+  "loginTab": "Log In",
+  "@loginTab": {
+    "description": "Tab to log in to an existing account"
+  },
+  "onlineAccountTab": "Online Account",
+  "@onlineAccountTab": {
+    "description": "Tab to create an online account"
+  },
+  "offlineAccountTab": "Offline Account",
+  "@offlineAccountTab": {
+    "description": "Tab to create an offline account"
+  },
+  "emailFieldLabel": "Email address",
+  "@emailFieldLabel": {
+    "description": "Label of the email field"
+  },
+  "usernameFieldLabel": "Username",
+  "@usernameFieldLabel": {
+    "description": "Label of the username field for online accounts"
+  },
+  "accountFieldLabel": "Account name",
+  "@accountFieldLabel": {
+    "description": "Label of the name field for offline accounts"
+  },
+  "passwordFieldLabel": "Password",
+  "@passwordFieldLabel": {
+    "description": "Label of the password field"
+  },
+  "emptyLists": "Create new lists using the + button",
+  "@emptyLists": {
+    "description": "Displayed when an account has no lists"
+  },
+  "emptyItems": "Create new items using the + button",
+  "@emptyItems": {
+    "description": "Displayed when a list or an item is empty"
+  },
+  "menuOrderBy": "Order By",
+  "@menuOrderBy": {
+    "description": "Menu entry to change the ordering"
+  },
+  "menuStackDone": "Stack Done Items",
+  "@menuStackDone": {
+    "description": "Menu entry to group the done items together"
+  },
+  "menuCollectionType": "Collection Type",
+  "@menuCollectionType": {
+    "description": "Menu entry to change the type of a list or an item"
+  },
+  "menuDefaultListType": "Default List Type",
+  "@menuDefaultListType": {
+    "description": "Menu entry to change the type of the new lists"
+  },
+  "menuEditTitle": "Edit Title",
+  "@menuEditTitle": {
+    "description": "Menu entry to edit the title of a list"
+  },
+  "menuEditText": "Edit Text",
+  "@menuEditText": {
+    "description": "Menu entry to edit the text of an item"
+  },
+  "menuDeleteList": "Delete List",
+  "@menuDeleteList": {
+    "description": "Menu entry to delete a list"
+  },
+  "menuDeleteItem": "Delete Item",
+  "@menuDeleteItem": {
+    "description": "Menu entry to delete an item"
+  },
+  "drawerAccounts": "Accounts",
+  "@drawerAccounts": {
+    "description": "Title of the accounts section"
+  },
+  "drawerAddAccount": "Add account",
+  "@drawerAddAccount": {
+    "description": "Drawer entry to add an account"
+  },
+  "drawerImport": "Import data",
+  "@drawerImport": {
+    "description": "Drawer entry to import data in the account"
+  },
+  "drawerExport": "Export data",
+  "@drawerExport": {
+    "description": "Drawer entry to export the data of the account"
+  },
+  "drawerRenameAccount": "Rename account",
+  "@drawerRenameAccount": {
+    "description": "Drawer entry to rename the account"
+  },
+  "drawerDeleteAccount": "Delete account",
+  "@drawerDeleteAccount": {
+    "description": "Drawer entry to delete the account"
+  },
+  "createAccountTitle": "Account creation",
+  "@createAccountTitle": {
+    "description": "Title of the welcome dialog"
+  },
+  "createAccountConfirm": "Let's go!",
+  "@createAccountConfirm": {
+    "description": "Button to close the welcome dialog"
+  },
+  "createAccountMessage": "Welcome to Ulido!\nYou can create an online account to benefit from the associated functionalities such as syncing and sharing, or use an offline account and access the application right away.",
+  "@createAccountMessage": {
+    "description": "Content of the welcome dialog"
+  },
+  "newListTitle": "New List Title",
+  "@newListTitle": {
+    "description": "Title of the dialog to create a list"
+  },
+  "newItemText": "New Item Text",
+  "@newItemText": {
+    "description": "Title of the dialog to create an item"
+  },
+  "collectionTypeTitle": "Change Collection Type",
+  "@collectionTypeTitle": {
+    "description": "Title of the dialog to change the type of a list or an item"
+  },
+  "editTextTitle": "Edit Item Text",
+  "@editTextTitle": {
+    "description": "Title of the dialog to edit an item"
+  },
+  "editTitleTitle": "Edit List Title",
+  "@editTitleTitle": {
+    "description": "Title of the dialog to edit a list"
+  },
+  "deleteCollectionTitle": "Delete Collection",
+  "@deleteCollectionTitle": {
+    "description": "Title of the dialog to delete a list or an item"
+  },
+  "deleteCollectionContent": "Do you really want to delete the following collection?",
+  "@deleteCollectionContent": {
+    "description": "Content of the dialog to delete a list or an item, followed by its text"
+  },
+  "deleteAccountTitle": "Delete Account",
+  "@deleteAccountTitle": {
+    "description": "Title of the dialog to delete an account"
+  },
+  "deleteAccountContent": "Do you really want to delete the following account?",
+  "@deleteAccountContent": {
+    "description": "Content of the dialog to delete an account, followed by its name"
+  },
+  "editAccountTitle": "Edit Account Name",
+  "@editAccountTitle": {
+    "description": "Title of the dialog to rename an account"
+  },
+  "notImplementedTitle": "Not Implemented",
+  "@notImplementedTitle": {
+    "description": "Title of the dialog for missing functionalities"
+  },
+  "notImplementedContent": "Sorry, this functionality is not yet implemented.",
+  "@notImplementedContent": {
+    "description": "Content of the dialog for missing functionalities"
+  },
+  "notImplementedConfirm": "Ok",
+  "@notImplementedConfirm": {
+    "description": "Button to close the dialog for missing functionalities"
+  },
+  "testVersionTitle": "Test Version",
+  "@testVersionTitle": {
+    "description": "Title of the test version dialog"
+  },
+  "testVersionContent": "This is a test version of the application.\nDon't store valuable data and only use for testing purposes.",
+  "@testVersionContent": {
+    "description": "Content of the test version dialog"
+  },
+  "testVersionConfirm": "I understand",
+  "@testVersionConfirm": {
+    "description": "Button to close the test version dialog"
+  },
+  "validationAccountMissing": "Account name is mandatory.",
+  "@validationAccountMissing": {
+    "description": "Error for an empty account name"
+  },
+  "validationAccountLength": "Account names must have between 2 and 20 characters.",
+  "@validationAccountLength": {
+    "description": "Error for an account name of invalid length"
+  },
+  "validationAccountContent": "Account names must only contain alphanumeric characters or underscores.",
+  "@validationAccountContent": {
+    "description": "Error for an account name with invalid characters"
+  },
+  "validationAccountExists": "Account name already exists.",
+  "@validationAccountExists": {
+    "description": "Error for an account name that is already used"
+  },
+  "validationTitleMissing": "List title is mandatory.",
+  "@validationTitleMissing": {
+    "description": "Error for an empty list title"
+  },
+  "validationTextMissing": "Item text is mandatory.",
+  "@validationTextMissing": {
+    "description": "Error for an empty item text"
+  },
+  "placeholderListTitle": "My List",
+  "@placeholderListTitle": {
+    "description": "Placeholder of the list title field"
+  },
+  "placeholderItemText": "My item",
+  "@placeholderItemText": {
+    "description": "Placeholder of the item text field"
+  },
+  "collectionTypeCheck": "Checklist",
+  "@collectionTypeCheck": {
+    "description": "Collection with items that can be done"
+  },
+  "collectionTypeUnordered": "Unordered List",
+  "@collectionTypeUnordered": {
+    "description": "Collection with bullet points"
+  },
+  "collectionTypeOrdered": "Ordered List",
+  "@collectionTypeOrdered": {
+    "description": "Collection with numbers"
+  },
+  "orderingCustom": "Custom",
+  "@orderingCustom": {
+    "description": "Ordering chosen by the user"
+  },
+  "orderingAlphabetical": "Alphabetical",
+  "@orderingAlphabetical": {
+    "description": "Alphabetical ordering"
+  },
+  "orderingCreation": "Creation Time",
+  "@orderingCreation": {
+    "description": "Ordering by creation time"
+  },
+  "orderingEdition": "Edition Time",
+  "@orderingEdition": {
+    "description": "Ordering by last edition time"
+  },
+  "orderingDone": "Done Time",
+  "@orderingDone": {
+    "description": "Ordering by the time items were done"
+  }
+}

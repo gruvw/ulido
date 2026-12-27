@@ -1,0 +1,66 @@
+name: Dev
+
+# for pull requests, does not use any secret
+# always runs, as its last job is required to merge
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.changes.outputs.app }}
+    steps:
+      # the merge of the pull request into main, and main itself to compare them
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      # same ignored paths as in beta.yaml
+      - name: Check if the application is affected
+        id: changes
+        run: |
+          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          echo "$files"
+
+          if grep -qvE '^(website/|docs/|[^/]+\.md$)' <<< "$files"; then
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "app=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  check:
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    uses: ./.github/workflows/check.yaml
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    uses: ./.github/workflows/build.yaml
+    with:
+      channel: dev
+
+  # the only check to require in the settings of the repository
+  # succeeds if all the others succeeded, or were skipped because there is nothing to check
+  ready:
+    needs: [changes, check, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          if [ "$FAILED" = "true" ]; then
+            echo "::error::Some checks did not succeed"
+            exit 1
+          fi

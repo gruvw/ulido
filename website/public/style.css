@@ -1,0 +1,424 @@
+/* the font of the application, reduced to the characters of European languages, see README.md */
+@font-face {
+  font-family: "Inter";
+  src: url("inter.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("inter-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* palette: Material grey */
+  --grey-100: #f5f5f5;
+  --grey-200: #eeeeee;
+  --grey-400: #bdbdbd;
+  --grey-700: #616161;
+  --grey-850: #303030;
+  --grey-900: #212121;
+
+  /* colors: light theme, dark theme */
+  --background: light-dark(var(--grey-100), var(--grey-850));
+  --text: light-dark(var(--grey-900), var(--grey-200));
+  --text-muted: light-dark(var(--grey-700), var(--grey-400));
+  --bar: var(--grey-900);
+  --bar-text: var(--grey-100);
+
+  /* fonts */
+  --font: "Inter", system-ui, sans-serif;
+  --weight-normal: 400;
+  --weight-bold: 600;
+  --size-small: 0.875rem;
+  --size-normal: 1.0625rem;
+  --size-large: 1.25rem;
+  --size-heading: 1.5rem;
+  --size-title: clamp(2.75rem, 7.5vw, 4.75rem);
+
+  /* spacing */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-xxl: 4rem;
+
+  /* shapes */
+  --radius: 4px;
+  --line: 1px solid var(--text);
+  --line-thick: 2px solid var(--text);
+
+  /* follows the system, unless script.js sets the theme chosen with the button */
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* --- base --- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: var(--weight-normal) var(--size-normal) / 1.6 var(--font);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h2 {
+  margin-bottom: var(--space-m);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.wrap {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: var(--space-m);
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.note {
+  margin-top: var(--space-m);
+  color: var(--text-muted);
+  font-size: var(--size-small);
+}
+
+/* --- header and footer --- */
+
+.bar {
+  background: var(--bar);
+  color: var(--bar-text);
+}
+
+.bar a {
+  white-space: nowrap;
+}
+
+.bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-l);
+  padding-block: var(--space-m);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--size-large);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* small button on a bar */
+.links .small {
+  padding: var(--space-xs) var(--space-s);
+  border: 1px solid var(--bar-text);
+  border-radius: var(--radius);
+  font-size: var(--size-small);
+  text-decoration: none;
+  transition: box-shadow 0.1s;
+}
+
+.links .small:hover {
+  box-shadow: 0 0 0 1px var(--bar-text);
+}
+
+/* goes to the next line as a whole when there is not enough space */
+.sentence {
+  display: inline-block;
+}
+
+#theme {
+  display: flex;
+  padding: var(--space-xs);
+  margin-right: calc(-1 * var(--space-xs));
+  border: 0;
+}
+
+#theme[hidden],
+#theme[data-next="dark"] .sun,
+#theme[data-next="light"] .moon {
+  display: none;
+}
+
+/* --- presentation --- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-xl);
+  padding-block: var(--space-xxl);
+}
+
+h1 {
+  font-size: var(--size-title);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* the title is a checklist */
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.08em 0;
+  border: 0;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.tick svg {
+  flex: none;
+  width: 0.84em;
+  height: 0.84em;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.3;
+}
+
+.tick path {
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick[aria-pressed="true"] rect {
+  fill: var(--text);
+}
+
+.tick[aria-pressed="true"] path {
+  stroke: var(--background);
+}
+
+.slogan {
+  margin-top: var(--space-l);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.lead {
+  max-width: 34rem;
+  margin-top: var(--space-m);
+  font-size: var(--size-large);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+}
+
+.button {
+  padding: var(--space-s) var(--space-l);
+  border: var(--line-thick);
+  border-radius: var(--radius);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  text-decoration: none;
+  transition: box-shadow 0.1s;
+}
+
+.button.primary {
+  background: var(--text);
+  color: var(--background);
+  border-color: transparent;
+}
+
+.button.primary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* the outline gets thicker, without moving anything */
+.button:not(.primary):hover,
+.cards a:hover {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--line-thick);
+  border-radius: var(--radius);
+}
+
+.shots img:last-child {
+  margin-top: var(--space-xl);
+}
+
+/* --- features and downloads --- */
+
+section + section {
+  padding-bottom: var(--space-xl);
+}
+
+/* same rows as a list in the application */
+.rows {
+  border-top: var(--line);
+}
+
+.rows li {
+  padding-block: var(--space-m);
+  border-bottom: var(--line);
+}
+
+/* one card for each system */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+.cards a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 100%;
+  padding: var(--space-m) var(--space-s);
+  border: var(--line-thick);
+  border-radius: var(--radius);
+  text-align: center;
+  text-decoration: none;
+  transition: box-shadow 0.1s;
+}
+
+.cards .icon {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.cards strong {
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+}
+
+.cards span {
+  font-size: var(--size-small);
+  line-height: 1.4;
+}
+
+/* --- small screens --- */
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-xl);
+  }
+
+  .button {
+    flex: 1 1 auto;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* phones, the header has to stay on a single line */
+@media (max-width: 30rem) {
+  .wrap {
+    padding-inline: var(--space-l);
+  }
+
+  .bar .wrap {
+    column-gap: var(--space-s);
+  }
+
+  .links {
+    font-size: var(--size-small);
+  }
+
+  .links a {
+    gap: var(--space-xs);
+  }
+
+  /* the theme button on the right */
+  footer .links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .wide {
+    display: none;
+  }
+}

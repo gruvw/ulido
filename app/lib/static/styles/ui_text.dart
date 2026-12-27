@@ -1,0 +1,33 @@
+import "package:material_ui/material_ui.dart";
+import "package:ulido/static/styles/ui_colors.dart";
+
+abstract class UITexts {
+  static const fontFamily = "Inter";
+
+  static const TextStyle _base = TextStyle(
+    fontFamily: fontFamily,
+    color: UIColors.primary,
+    fontWeight: FontWeight.w400,
+    // the default one of Material is made for Roboto
+    letterSpacing: 0,
+  );
+
+  static final TextStyle title = _base.copyWith(
+    fontSize: 18,
+  );
+
+  static final TextStyle titleBold = title.copyWith(
+    fontWeight: FontWeight.w600,
+  );
+
+  static final TextStyle normal = _base.copyWith(
+    fontSize: 15,
+  );
+  static final TextStyle normalBold = normal.copyWith(
+    fontWeight: FontWeight.w600,
+  );
+
+  static final TextStyle sub = _base.copyWith(
+    fontSize: 13,
+  );
+}

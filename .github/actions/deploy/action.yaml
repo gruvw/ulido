@@ -1,0 +1,57 @@
+name: Deploy
+description: Put static files online on Cloudflare, needs the repository to be checked out
+
+inputs:
+  config:
+    description: Path of the configuration of Wrangler, the tool of Cloudflare
+    required: true
+  environment:
+    description: Environment of the configuration, if it has several
+    default: ""
+  token:
+    description: API token of Cloudflare
+    required: true
+  account:
+    description: Account id of Cloudflare
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+
+    # exact versions (package-lock.json), without the token and without running their scripts
+    - name: Install Wrangler
+      shell: bash
+      run: npm ci --ignore-scripts --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+
+    # Wrangler publishes what the links point to, which must never be a file of the runner
+    - name: Check links
+      shell: bash
+      run: |
+        find . -path ./.git -prune -o -type l -print0 | while IFS= read -r -d "" link; do
+          target=$(realpath -m "$link")
+          if [[ "$target" != "$PWD"/* || "$target" == "$PWD/.git/"* ]]; then
+            echo "::error::$link points outside of the repository"
+            exit 1
+          fi
+        done
+
+    - name: Deploy
+      shell: bash
+      env:
+        CONFIG: ${{ inputs.config }}
+        CLOUDFLARE_ENV: ${{ inputs.environment }}
+        CLOUDFLARE_API_TOKEN: ${{ inputs.token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.account }}
+        WRANGLER_SEND_METRICS: "false"
+      run: |
+        if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          echo "::error::The Cloudflare token or account id is missing"
+          exit 1
+        fi
+
+        "$GITHUB_ACTION_PATH/node_modules/.bin/wrangler" deploy --config "$CONFIG"

@@ -1,0 +1,82 @@
+name: Beta
+
+# for everything merged on main
+on:
+  push:
+    branches: [main]
+    # changes that do not affect the application, same as in dev.yaml
+    paths-ignore:
+      - website/**
+      - docs/**
+      - "*.md"
+
+permissions:
+  contents: read
+
+# only the last merge matters, an older one must never be deployed after it
+concurrency:
+  group: beta
+  cancel-in-progress: true
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yaml
+
+  build:
+    uses: ./.github/workflows/build.yaml
+    with:
+      channel: beta
+
+  sign:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download APK
+        uses: actions/download-artifact@v8
+        with:
+          name: ulido-beta-android-unsigned
+          path: dist
+
+      - name: Sign APK
+        uses: ./.github/actions/sign-apk
+        with:
+          apk: dist/Ulido-beta.apk
+          certificate: app/android/keys/beta.crt
+          key: ${{ secrets.ANDROID_BETA_KEY }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: ulido-beta-android
+          path: dist/Ulido-beta.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download web version
+        uses: actions/download-artifact@v8
+        with:
+          name: ulido-beta-web
+          path: dist
+
+      - name: Extract web version
+        run: |
+          mkdir -p app/build/web
+          tar -xzf dist/Ulido-beta-web.tar.gz --strip-components 1 -C app/build/web
+
+      - name: Deploy
+        uses: ./.github/actions/deploy
+        with:
+          config: app/cloudflare/wrangler.jsonc
+          environment: beta
+          token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          account: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

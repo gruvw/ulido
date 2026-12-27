@@ -1,0 +1,80 @@
+// local validations
+// validation functions must be fast as they are often evaluated on every key press
+
+import "package:ulido/i18n/l10n/gen-l10n/ulido_localizations.dart";
+import "package:ulido/utils/compare.dart";
+
+typedef ValidationFunction<T> = ValidationResult Function(T input);
+
+ValidationFunction<T> alwaysValid<T>(void Function(T input) callback) {
+  return (input) {
+    callback(input);
+    return ValidResult();
+  };
+}
+
+sealed class ValidationResult {
+  String? get errorMessage => switch (this) {
+    ValidResult() => null,
+    InvalidResult(errorMessage: final m) => m,
+  };
+
+  bool get isValid => this is ValidResult;
+}
+
+class ValidResult extends ValidationResult {}
+
+class InvalidResult extends ValidationResult {
+  @override
+  final String? errorMessage;
+
+  InvalidResult({required this.errorMessage});
+}
+
+final _offlineNamePattern = RegExp(r"^\w*$");
+
+/// [usedNames] are the names of the other offline accounts.
+ValidationFunction<String> validOfflineAccountName(
+  AppLocalizations l10n,
+  Iterable<String> usedNames,
+) {
+  return (name) {
+    if (name.isEmpty) {
+      return InvalidResult(errorMessage: l10n.validationAccountMissing);
+    }
+
+    if (2 > name.length || name.length > 20) {
+      return InvalidResult(errorMessage: l10n.validationAccountLength);
+    }
+
+    if (!_offlineNamePattern.hasMatch(name)) {
+      return InvalidResult(errorMessage: l10n.validationAccountContent);
+    }
+
+    if (usedNames.any((usedName) => relaxedTextEqual(name, usedName))) {
+      return InvalidResult(errorMessage: l10n.validationAccountExists);
+    }
+
+    return ValidResult();
+  };
+}
+
+ValidationFunction<String> validListTitle(AppLocalizations l10n) {
+  return (title) {
+    if (title.isEmpty) {
+      return InvalidResult(errorMessage: l10n.validationTitleMissing);
+    }
+
+    return ValidResult();
+  };
+}
+
+ValidationFunction<String> validItemText(AppLocalizations l10n) {
+  return (text) {
+    if (text.isEmpty) {
+      return InvalidResult(errorMessage: l10n.validationTextMissing);
+    }
+
+    return ValidResult();
+  };
+}
