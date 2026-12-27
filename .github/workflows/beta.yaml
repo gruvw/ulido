@@ -4,11 +4,6 @@ name: Beta
 on:
   push:
     branches: [main]
-    # changes that do not affect the application, same as in dev.yaml
-    paths-ignore:
-      - website/**
-      - docs/**
-      - "*.md"
 
 permissions:
   contents: read
@@ -74,7 +69,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           NOTES: |
-            The latest state of Ulido, updated automatically. For testing only: do not store valuable data in it.
+            The latest state of Ulido, updated automatically.
+
+            **Use it for testing purposes only, do not store valuable data in it.**
 
             It can be installed next to the normal version, and is also available on the web: https://beta-web.ulido.org
 

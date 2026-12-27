@@ -9,7 +9,7 @@ This application aims to be versatile and will handle various types of lists inc
 Examples of lists can range from groceries to task lists, shopping lists, recipe ingredients, top-ten lists, and more.
 Each item can also be a collection itself, enabling infinite collections nesting for improved organization and readability.
 
-> Pronounced "you-lee-doo": **you** **li**st and you **do** :)
+> Pronounced "you-lee-doo": **you** **li**st, you **do**!
 
 You can take a look at the [Project Specifications](./specifications.md) to learn more about the project.
 
@@ -72,7 +72,11 @@ Each private key is a single line of text, stored as a secret on GitHub (`ANDROI
 The certificates in `app/android/keys` are public, and must never be changed either.
 The keys are only used by the workflows, to sign APKs that are already built: no code of the project ever has access to them.
 
-To create a release, update the version in `app/pubspec.yaml` on `main`, then start the "Release" workflow from the Actions tab. It creates a draft release on GitHub with the application for all the platforms, to be reviewed and published.
+To create a release, update the version in `app/pubspec.yaml` on `main` (the number after the `+` must always increase, Android uses it to know which version is newer, the workflow checks both), then start the "Release" workflow from the Actions tab. It creates a draft release on GitHub with the application for all the platforms, to be reviewed and published.
+
+### License
+
+Ulido is licensed under the [GNU AGPL-3.0](LICENSE): you can use, change and share it, as long as you share your changes under the same license.
 
 ### Support
 

@@ -15,7 +15,9 @@
 #define Exe "ulido.exe"
 ; from windows/runner/Runner.rc
 #define Name GetStringFileInfo(Bundle + "\" + Exe, "ProductName")
-#define Version GetStringFileInfo(Bundle + "\" + Exe, "ProductVersion")
+#define FullVersion GetStringFileInfo(Bundle + "\" + Exe, "ProductVersion")
+; without the number after the +, only useful for Android
+#define Version Pos("+", FullVersion) > 0 ? Copy(FullVersion, 1, Pos("+", FullVersion) - 1) : FullVersion
 
 [Setup]
 AppId={#Id}
