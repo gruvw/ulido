@@ -1,0 +1,5 @@
+# Read by Cloudflare, allows the browser to use its fastest storage for the database
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff

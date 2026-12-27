@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Exact versions of Wrangler and everything it needs, as it uses the token of Cloudflare",
+  "dependencies": {
+    "wrangler": "4.177.0"
+  }
+}

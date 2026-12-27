@@ -1,0 +1,118 @@
+name: Beta
+
+# for everything merged on main
+on:
+  push:
+    branches: [main]
+    # changes that do not affect the application, same as in dev.yaml
+    paths-ignore:
+      - website/**
+      - docs/**
+      - "*.md"
+
+permissions:
+  contents: read
+
+# only the last merge matters, an older one must never be deployed after it
+concurrency:
+  group: beta
+  cancel-in-progress: true
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yaml
+
+  build:
+    needs: check
+    uses: ./.github/workflows/build.yaml
+    with:
+      channel: beta
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download APK
+        uses: actions/download-artifact@v8
+        with:
+          name: ulido-beta-android-unsigned
+          path: dist
+
+      - name: Sign APK
+        uses: ./.github/actions/sign-apk
+        with:
+          apk: dist/Ulido-beta.apk
+          certificate: app/android/keys/beta.crt
+          key: ${{ secrets.ANDROID_BETA_KEY }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: ulido-beta-android
+          path: dist/Ulido-beta.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  # the "beta" pre-release always has the files of the last merge, at the same links
+  publish:
+    needs: sign
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download builds
+        uses: actions/download-artifact@v8
+        with:
+          pattern: ulido-beta-*
+          path: dist
+
+      - name: Update pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: |
+            The latest state of Ulido, updated automatically. For testing only: do not store valuable data in it.
+
+            It can be installed next to the normal version, and is also available on the web: https://beta-web.ulido.org
+
+            Built from ${{ github.sha }}.
+        run: |
+          rm -r dist/ulido-beta-android-unsigned
+
+          if gh release view beta > /dev/null; then
+            gh api --silent --method PATCH "repos/$GH_REPO/git/refs/tags/beta" -f sha="$GITHUB_SHA" -F force=true
+          else
+            gh release create beta --prerelease --target "$GITHUB_SHA" --title "Ulido beta" --notes "$NOTES"
+          fi
+
+          gh release upload beta dist/*/* --clobber
+          gh release edit beta --notes "$NOTES"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download web version
+        uses: actions/download-artifact@v8
+        with:
+          name: ulido-beta-web
+          path: dist
+
+      - name: Extract web version
+        run: |
+          mkdir -p app/build/web
+          tar -xzf dist/Ulido-beta-web.tar.gz --strip-components 1 -C app/build/web
+
+      - name: Deploy
+        uses: ./.github/actions/deploy
+        with:
+          config: app/cloudflare/wrangler.jsonc
+          environment: beta
+          token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          account: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

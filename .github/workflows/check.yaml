@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Check code formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Check for code errors
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test -r github

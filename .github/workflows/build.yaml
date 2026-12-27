@@ -1,0 +1,57 @@
+name: Build
+
+# builds a channel (dev, beta or release) of the application for all the platforms, uploaded as artifacts
+# never uses the private keys: the beta and release APKs are not signed
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: dev, beta or release
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  # one machine for each platform
+  platforms:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          # built on an older system to also work on it
+          - platform: linux
+            runner: ubuntu-24.04
+          - platform: web
+            runner: ubuntu-latest
+          - platform: windows
+            runner: windows-latest
+          - platform: macos
+            runner: macos-latest
+          - platform: ios
+            runner: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build ${{ matrix.platform }}
+        shell: bash
+        env:
+          ULIDO_CHANNEL: ${{ inputs.channel }}
+        run: app/scripts/build/${{ matrix.platform }}.sh
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: ulido-${{ inputs.channel }}-${{ matrix.platform }}${{ matrix.platform == 'android' && inputs.channel != 'dev' && '-unsigned' || '' }}
+          path: app/dist/*
+          if-no-files-found: error
+          retention-days: 7

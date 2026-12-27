@@ -1,0 +1,86 @@
+name: Release
+
+# manually started from the Actions tab, for the version of app/pubspec.yaml
+# creates a draft release with the application for all the platforms, to be reviewed and
+# published on GitHub
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Read version
+        id: version
+        working-directory: app
+        run: |
+          version=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
+          if [ -z "$version" ]; then
+            echo "::error::No version in pubspec.yaml"
+            exit 1
+          fi
+
+          tags=$(git ls-remote --tags origin "v$version")
+          if [ -n "$tags" ]; then
+            echo "::error::Version $version is already released, update it in pubspec.yaml"
+            exit 1
+          fi
+
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: version
+    uses: ./.github/workflows/check.yaml
+
+  build:
+    needs: check
+    uses: ./.github/workflows/build.yaml
+    with:
+      channel: release
+
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    environment: release # holds the signing key, only after approval
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download builds
+        uses: actions/download-artifact@v8
+        with:
+          pattern: ulido-release-*
+          path: dist
+          merge-multiple: true
+
+      - name: Sign APK
+        uses: ./.github/actions/sign-apk
+        with:
+          apk: dist/Ulido.apk
+          certificate: app/android/keys/release.crt
+          key: ${{ secrets.ANDROID_RELEASE_KEY }}
+
+      # the tag is created when the release is published
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          # the changes since the last release, not since the beta
+          previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')
+          gh release create "$TAG" dist/* --draft --target "$GITHUB_SHA" --title "Ulido $TAG" \
+            --notes "**TODO: write release notes**" \
+            --generate-notes ${previous:+--notes-start-tag "$previous"}
