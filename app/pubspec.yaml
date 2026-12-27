@@ -2,7 +2,7 @@ name: ulido
 description: The flutter client for ulido.
 
 publish_to: 'none'
-version: 0.0.2
+version: 0.1.0+2
 
 environment:
   sdk: ^3.13.0

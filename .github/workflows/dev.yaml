@@ -24,14 +24,13 @@ jobs:
         with:
           fetch-depth: 2
 
-      # same ignored paths as in beta.yaml
       - name: Check if the application is affected
         id: changes
         run: |
           files=$(git diff --name-only --no-renames HEAD^1 HEAD)
           echo "$files"
 
-          if grep -qvE '^(website/|docs/|[^/]+\.md$)' <<< "$files"; then
+          if grep -qE '^(app|\.github)/' <<< "$files"; then
             echo "app=true" >> "$GITHUB_OUTPUT"
           else
             echo "app=false" >> "$GITHUB_OUTPUT"
