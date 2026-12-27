@@ -44,13 +44,13 @@ jobs:
     uses: ./.github/workflows/check.yaml
 
   build:
-    needs: version
+    needs: check
     uses: ./.github/workflows/build.yaml
     with:
       channel: release
 
   release:
-    needs: [version, check, build]
+    needs: [version, build]
     runs-on: ubuntu-latest
     environment: release # holds the signing key, only after approval
     permissions:

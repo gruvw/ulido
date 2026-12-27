@@ -23,12 +23,13 @@ jobs:
     uses: ./.github/workflows/check.yaml
 
   build:
+    needs: check
     uses: ./.github/workflows/build.yaml
     with:
       channel: beta
 
   sign:
-    needs: [check, build]
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -56,7 +57,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    needs: [check, build]
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

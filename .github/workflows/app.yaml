@@ -1,6 +1,7 @@
-name: Web
+name: App
 
-# puts the web version of a release online, when the draft release is published
+# puts the web version of the application online (web.ulido.org), when a draft release is published
+# the versions of the other platforms are downloaded from the release
 on:
   release:
     types: [released]
@@ -9,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: web
+  group: app
 
 jobs:
   deploy:

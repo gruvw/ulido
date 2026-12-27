@@ -43,7 +43,7 @@ jobs:
     uses: ./.github/workflows/check.yaml
 
   build:
-    needs: changes
+    needs: [changes, check]
     if: needs.changes.outputs.app == 'true'
     uses: ./.github/workflows/build.yaml
     with:

@@ -18,8 +18,8 @@
       "routes": [{ "pattern": "web.ulido.org", "custom_domain": true }]
     },
     "beta": {
-      "name": "ulido-web-beta",
-      "routes": [{ "pattern": "beta.ulido.org", "custom_domain": true }]
+      "name": "ulido-beta-web",
+      "routes": [{ "pattern": "beta-web.ulido.org", "custom_domain": true }]
     }
   }
 }

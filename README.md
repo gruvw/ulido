@@ -28,7 +28,7 @@ You can take a look at the [Project Specifications](./specifications.md) to lear
 
 You can beta test the application on the following platforms:
 
-* WEB version (with [PWA](https://en.wikipedia.org/wiki/Progressive_web_app) available): **<https://beta.ulido.org>**
+* WEB version (with [PWA](https://en.wikipedia.org/wiki/Progressive_web_app) available): **<https://beta-web.ulido.org>**
 * Android application, packaged with [APK](https://en.wikipedia.org/wiki/Apk_(file_format)) (download and install): **see the [releases](https://github.com/gruvw/ulido/releases)**
 
 **Note**: do not store valuable data, use the application exclusively for testing purposes.
@@ -63,7 +63,7 @@ The application is built for three channels, which can be installed alongside ea
 Everything is built for Android, Linux, the web, Windows, macOS and iOS, and can be downloaded from the artifacts of the run for 7 days.
 Android gets an APK, Windows an installer (`app/windows/installer.iss`), macOS a disk image, and Linux an AppImage (`app/linux/build_appimage.sh`) and a `.tar.gz`.
 The iOS application is not signed: it can only be installed after signing it with an Apple developer account.
-On the web, all the channels are identical, they are hosted at different addresses to keep their data separate: `web.ulido.org` for the release and `beta.ulido.org` for the beta. They are hosted on Cloudflare (`app/cloudflare/wrangler.jsonc`), updated when a release is published (`web.yaml`) and when something is merged on `main` (`beta.yaml`).
+On the web, all the channels are identical, they are hosted at different addresses to keep their data separate: `web.ulido.org` for the release and `beta-web.ulido.org` for the beta. They are hosted on Cloudflare (`app/cloudflare/wrangler.jsonc`), updated when a release is published (`app.yaml`) and when something is merged on `main` (`beta.yaml`).
 
 The dev channel is always built by default, there is nothing to configure to contribute.
 Set the `ULIDO_CHANNEL` environment variable to `beta` or `release` to build another one (for iOS and macOS, run `app/apple/set_channel.sh <channel>` instead). The APK is then not signed.

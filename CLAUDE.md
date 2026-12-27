@@ -49,8 +49,8 @@ Drift, Riverpod (without code generation), go_router and Flutter Hooks. Follow t
 
 ### Web addresses
 
-- `web.ulido.org` is the web version and `beta.ulido.org` its beta. Never change them: the browsers store the data by address, the users would lose their lists.
-- They are hosted on Cloudflare Workers as static files (`cloudflare/wrangler.jsonc`, `web/_headers`), only deployed by the workflows (`web.yaml` and `beta.yaml`).
+- `web.ulido.org` is the web version and `beta-web.ulido.org` its beta. Never change them: the browsers store the data by address, the users would lose their lists.
+- They are hosted on Cloudflare Workers as static files (`cloudflare/wrangler.jsonc`, `web/_headers`), only deployed by the workflows (`app.yaml` and `beta.yaml`).
 - `ulido.org` is reserved for the website, never host the application on it.
 
 ### Texts

@@ -14,7 +14,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  # one machine for each platform
+  platforms:
     name: ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -41,7 +42,7 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
-      - name: Build
+      - name: Build ${{ matrix.platform }}
         shell: bash
         env:
           ULIDO_CHANNEL: ${{ inputs.channel }}
