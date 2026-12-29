@@ -38,11 +38,11 @@ jobs:
       - name: Sign APK
         uses: ./.github/actions/sign-apk
         with:
-          apk: dist/Ulido-beta.apk
+          apk: dist/Ulido-beta-unsigned.apk
           certificate: app/android/keys/beta.crt
           key: ${{ secrets.ANDROID_BETA_KEY }}
 
-      - name: Upload APK
+      - name: Upload signed APK
         uses: actions/upload-artifact@v7
         with:
           name: ulido-beta-android

@@ -3,9 +3,11 @@
 # Copyright © 2023 Ulido contributors, https://ulido.org
 # Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
 
-# The beta and release channels are not signed here, but by the workflows
-
 source "$(dirname "$0")/common.sh"
 
 flutter build apk --release "${dart_defines[@]}"
-cp build/app/outputs/flutter-apk/app-release.apk "dist/$name.apk"
+
+# dev is signed with the throwaway key of the Android tools, the other channels by the workflows
+suffix="-unsigned"
+if [ "$ULIDO_CHANNEL" = "dev" ]; then suffix=""; fi
+cp build/app/outputs/flutter-apk/app-release.apk "dist/$name$suffix.apk"

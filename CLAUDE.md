@@ -55,6 +55,7 @@ This file only contains what the documentation does not say. All the paths are f
 - If a comment has to explain what the code does, try to improve the names or structure instead.
 - Describe the code as it is now, not the change you just made.
 - Don't guess at reasons. Update any comment your change makes wrong.
+- Before finishing, read each new comment again on its own: it must not mislead, and must be clear to someone who does not know the change.
 
 ### Data
 

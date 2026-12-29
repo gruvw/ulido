@@ -84,7 +84,7 @@ jobs:
       - name: Sign APK
         uses: ./.github/actions/sign-apk
         with:
-          apk: dist/Ulido.apk
+          apk: dist/Ulido-unsigned.apk
           certificate: app/android/keys/release.crt
           key: ${{ secrets.ANDROID_RELEASE_KEY }}
 

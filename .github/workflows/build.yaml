@@ -47,20 +47,26 @@ jobs:
         uses: ./.github/actions/setup-flutter
 
       - name: Build ${{ matrix.platform }}
+        id: build
         shell: bash
-        # linux for linux-x64 and linux-arm64
-        run: app/scripts/build/"${PLATFORM%%-*}".sh
+        run: |
+          # without the architecture: linux-x64 and linux-arm64 both use linux.sh
+          app/scripts/build/"${PLATFORM%%-*}".sh
+
+          # the artifact must have the same suffix as the files it contains
+          if compgen -G "app/dist/*-unsigned.*"; then
+            echo "suffix=-unsigned" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Launch test ${{ matrix.platform }}
         if: matrix.platform != 'android' && matrix.platform != 'ios' # would need an emulator or a simulator
         shell: bash
         run: app/scripts/launch_test/"${PLATFORM%%-*}".sh
 
-      # unsigned: can not be installed as it is
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          name: ulido-${{ inputs.channel }}-${{ matrix.platform }}${{ (matrix.platform == 'ios' || (matrix.platform == 'android' && inputs.channel != 'dev')) && '-unsigned' || '' }}
+          name: ulido-${{ inputs.channel }}-${{ matrix.platform }}${{ steps.build.outputs.suffix }}
           path: app/dist/*
           if-no-files-found: error
           retention-days: 14

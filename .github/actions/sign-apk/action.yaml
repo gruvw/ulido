@@ -3,7 +3,7 @@ description: Sign a built APK with a private key, without running any code of th
 
 inputs:
   apk:
-    description: Path of the unsigned APK, replaced by the signed one
+    description: Path of the unsigned APK (*-unsigned.apk), replaced by the signed one (*.apk)
     required: true
   certificate:
     description: Path of the public certificate of the key
@@ -27,10 +27,17 @@ runs:
           exit 1
         fi
 
+        if [[ "$APK" != *-unsigned.apk ]]; then
+          echo "::error::$APK is not an unsigned APK"
+          exit 1
+        fi
+
+        signed="${APK%-unsigned.apk}.apk"
         apksigner=$(printf "%s\n" "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
         key="$RUNNER_TEMP/key.der"
         trap 'rm -f "$key"' EXIT
         echo "$KEY" | base64 -d > "$key"
 
-        "$apksigner" sign --v4-signing-enabled false --key "$key" --cert "$CERTIFICATE" "$APK"
-        "$apksigner" verify --print-certs "$APK"
+        "$apksigner" sign --v4-signing-enabled false --key "$key" --cert "$CERTIFICATE" --out "$signed" "$APK"
+        "$apksigner" verify --print-certs "$signed"
+        rm "$APK"
