@@ -81,14 +81,12 @@ class _CollectionTypeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    final content = Expanded(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Icon(type.icon),
-          Text(type.label(l10n)),
-        ],
-      ),
+    final content = Row(
+      children: [
+        Icon(type.icon),
+        const SizedBox(width: ButtonLayout.leadingSpacing),
+        Expanded(child: Text(type.label(l10n), textAlign: TextAlign.end)),
+      ],
     );
 
     return selected

@@ -91,82 +91,89 @@ class AccountsDrawer extends ConsumerWidget {
         shape: const RoundedRectangleBorder(side: BorderSide.none),
         child: Column(
           children: [
-            DrawerSection(
-              title: l10n.drawerAccounts,
-            ),
-            for (final account in accounts)
-              AccountTile(
-                account: account,
-                isActive: account.id == selectedAccountId,
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    DrawerSection(
+                      title: l10n.drawerAccounts,
+                    ),
+                    for (final account in accounts)
+                      AccountTile(
+                        account: account,
+                        isActive: account.id == selectedAccountId,
+                      ),
+                    TileButton(
+                      padding: _tilePadding,
+                      leading: const Icon(
+                        UIIcons.add,
+                        color: UIColors.primary,
+                      ),
+                      content: Text(
+                        l10n.drawerAddAccount,
+                        style: UITexts.normal,
+                      ),
+                      onPressed: () => context.push(AppRoutes.authenticate.path),
+                    ),
+                    const SizedBox(
+                      height: DrawerLayout.sectionSpacing,
+                    ),
+                    DrawerSection(
+                      title: selectedAccount.name,
+                      compact: true,
+                    ),
+                    TileButton(
+                      padding: _tilePadding,
+                      leading: const Icon(UIIcons.import, color: UIColors.primary),
+                      content: Text(l10n.drawerImport, style: UITexts.normal),
+                      onPressed: () => NotImplementedDialog.show(context),
+                    ),
+                    TileButton(
+                      padding: _tilePadding,
+                      leading: const Icon(UIIcons.export, color: UIColors.primary),
+                      content: Text(l10n.drawerExport, style: UITexts.normal),
+                      onPressed: export,
+                    ),
+                    _tileDivider,
+                    TileButton(
+                      padding: _tilePadding,
+                      leading: const Icon(
+                        UIIcons.rename,
+                        color: UIColors.primary,
+                      ),
+                      content: Text(
+                        l10n.drawerRenameAccount,
+                        style: UITexts.normal,
+                      ),
+                      onPressed: () {
+                        showDialog(
+                          barrierDismissible: false,
+                          barrierColor: UIColors.dimmed,
+                          context: context,
+                          builder: (_) => renameDialog,
+                        );
+                      },
+                    ),
+                    _tileDivider,
+                    TileButton(
+                      padding: _tilePadding,
+                      leading: const Icon(UIIcons.delete, color: UIColors.danger),
+                      content: Text(
+                        l10n.drawerDeleteAccount,
+                        style: UITexts.normal,
+                      ),
+                      onPressed: () {
+                        showDialog(
+                          barrierColor: UIColors.dimmed,
+                          context: context,
+                          builder: (_) => deletionDialog,
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            TileButton(
-              padding: _tilePadding,
-              leading: const Icon(
-                UIIcons.add,
-                color: UIColors.primary,
-              ),
-              content: Text(
-                l10n.drawerAddAccount,
-                style: UITexts.normal,
-              ),
-              onPressed: () => context.push(AppRoutes.authenticate.path),
             ),
-            const SizedBox(
-              height: DrawerLayout.sectionSpacing,
-            ),
-            DrawerSection(
-              title: selectedAccount.name,
-              compact: true,
-            ),
-            TileButton(
-              padding: _tilePadding,
-              leading: const Icon(UIIcons.import, color: UIColors.primary),
-              content: Text(l10n.drawerImport, style: UITexts.normal),
-              onPressed: () => NotImplementedDialog.show(context),
-            ),
-            TileButton(
-              padding: _tilePadding,
-              leading: const Icon(UIIcons.export, color: UIColors.primary),
-              content: Text(l10n.drawerExport, style: UITexts.normal),
-              onPressed: export,
-            ),
-            _tileDivider,
-            TileButton(
-              padding: _tilePadding,
-              leading: const Icon(
-                UIIcons.rename,
-                color: UIColors.primary,
-              ),
-              content: Text(
-                l10n.drawerRenameAccount,
-                style: UITexts.normal,
-              ),
-              onPressed: () {
-                showDialog(
-                  barrierDismissible: false,
-                  barrierColor: UIColors.dimmed,
-                  context: context,
-                  builder: (_) => renameDialog,
-                );
-              },
-            ),
-            _tileDivider,
-            TileButton(
-              padding: _tilePadding,
-              leading: const Icon(UIIcons.delete, color: UIColors.danger),
-              content: Text(
-                l10n.drawerDeleteAccount,
-                style: UITexts.normal,
-              ),
-              onPressed: () {
-                showDialog(
-                  barrierColor: UIColors.dimmed,
-                  context: context,
-                  builder: (_) => deletionDialog,
-                );
-              },
-            ),
-            const Spacer(),
             _tileDivider,
             TileButton(
               padding: _tilePadding,

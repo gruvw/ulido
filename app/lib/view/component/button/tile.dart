@@ -41,7 +41,7 @@ class TileButton extends StatelessWidget {
                 const SizedBox(width: DrawerLayout.tileButtonSpacing),
               ],
             ),
-          if (content != null) content!,
+          if (content != null) Expanded(child: content!),
           if (trailing != null) trailing!,
         ],
       ),

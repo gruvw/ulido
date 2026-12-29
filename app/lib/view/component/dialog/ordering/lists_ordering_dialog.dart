@@ -49,9 +49,8 @@ class ListsOrderingDialog extends ConsumerWidget {
 
     return Container(
       color: UIColors.background,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: orderings.toList(),
+      child: SingleChildScrollView(
+        child: Column(children: orderings.toList()),
       ),
     );
   }

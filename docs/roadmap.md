@@ -24,6 +24,7 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
     - [x] Show the license, with a link to the source code
 - [ ] Write the full roadmap from notes and github issues
 - [ ] Check the whole light color theme: uniform colors
+- [ ] Make (or check that) offline account names are only for display and are using an underlying unique id (maybe relax their requirements to allow for spaces and capitals for example) could also rename it to something else than "account" name if that is missleading, make it called username on the online accounts and start with an indicative prefix @
 - [ ] Check the new SQLite database and the go_router navigation
 
 - [ ] Lexoranking: order the lists and items by hand
@@ -38,6 +39,8 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
 
 - [ ] Treat the database as live: migrate the database at every change of the tables, with tests, instead of erasing it (and update the rule in `CLAUDE.md`)
 - [ ] Any (privacy friendly) way to know how many users are using the app and which version/platform? such as GoatCounter or similar?
+
+- [ ] Rework the sidebar of the app to use standard components (other places also need standard components?)
 - [ ] Easy deployments and distributions
 - [ ] Dark theme?
 - [ ] Move collections to another list

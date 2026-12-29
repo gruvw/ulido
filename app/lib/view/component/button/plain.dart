@@ -68,7 +68,7 @@ class PlainButton extends StatelessWidget {
               ),
               child: leading!,
             ),
-          child,
+          Flexible(child: child),
         ],
       ),
     );

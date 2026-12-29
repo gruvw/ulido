@@ -26,12 +26,14 @@ class AccountTile extends StatelessWidget {
     final contentColor = isActive ? UIColors.secondary : UIColors.primary;
 
     final display = Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          account.name,
-          style: UITexts.normal.apply(
-            color: contentColor,
+        Expanded(
+          child: Text(
+            account.name,
+            overflow: TextOverflow.ellipsis,
+            style: UITexts.normal.apply(
+              color: contentColor,
+            ),
           ),
         ),
         if (!account.isOffline)
@@ -61,9 +63,7 @@ class AccountTile extends StatelessWidget {
               horizontal: DrawerLayout.accountTileHorizontalPadding,
             ),
             onPressed: onPressed,
-            content: Expanded(
-              child: display,
-            ),
+            content: display,
           ),
           const Divider(
             color: UIColors.primary,

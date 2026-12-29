@@ -74,6 +74,8 @@ abstract class DialogLayout {
   static const bodyVerticalPadding = 15.0;
   static const outerHorizontalMargin = 25.0;
 
+  static const actionsSpacing = 10.0;
+
   static const buttonsContentMaxWidth = 180.0;
   static const buttonsContentSpacing = 7.0;
 

@@ -21,20 +21,18 @@ class DrawerSection extends StatelessWidget {
     return Column(
       children: [
         Container(
+          width: double.infinity,
           padding: const EdgeInsets.symmetric(
             vertical: DrawerLayout.titleVerticalPadding,
           ),
           color: UIColors.primary,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                title,
-                style: (compact ? UITexts.normal : UITexts.title).apply(
-                  color: UIColors.secondary,
-                ),
-              ),
-            ],
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            style: (compact ? UITexts.normal : UITexts.title).apply(
+              color: UIColors.secondary,
+            ),
           ),
         ),
         const Divider(

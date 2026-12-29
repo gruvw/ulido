@@ -23,14 +23,16 @@ class IconTab extends StatelessWidget {
     final color = isActive ? UIColors.secondary : UIColors.notSelected;
 
     return Tab(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: color),
-          const SizedBox(width: TabLayout.iconHorizontalSpacing),
-          Text(text, style: UITexts.normal.copyWith(color: color)),
-        ],
+      // the height of a tab is fixed: there is no room for a second line
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          children: [
+            Icon(icon, color: color),
+            const SizedBox(width: TabLayout.iconHorizontalSpacing),
+            Text(text, style: UITexts.normal.copyWith(color: color)),
+          ],
+        ),
       ),
     );
   }

@@ -27,12 +27,12 @@ class OrderingButton extends StatelessWidget {
     final backgroundColor = selected ? UIColors.primary : UIColors.secondary;
 
     final content = Row(
-      mainAxisSize: MainAxisSize.max,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: UITexts.title.apply(color: foregroundColor),
+        Expanded(
+          child: Text(
+            label,
+            style: UITexts.title.apply(color: foregroundColor),
+          ),
         ),
         if (selected)
           Icon(

@@ -3,6 +3,7 @@
 
 import "package:material_ui/material_ui.dart";
 import "package:ulido/i18n/utils/context_locale.dart";
+import "package:ulido/static/layouts.dart";
 import "package:ulido/static/styles/ui_colors.dart";
 import "package:ulido/static/styles/ui_text.dart";
 import "package:ulido/view/component/button/outlined.dart";
@@ -38,8 +39,10 @@ class CancelDialog extends StatelessWidget {
     return PlainDialog(
       title: title,
       body: body,
-      actions: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      actions: OverflowBar(
+        alignment: MainAxisAlignment.spaceBetween,
+        spacing: DialogLayout.actionsSpacing,
+        overflowSpacing: DialogLayout.actionsSpacing,
         children: [
           OutlinedButtonPrimary(
             onPressed: modalOnPressed(context, onCancel),

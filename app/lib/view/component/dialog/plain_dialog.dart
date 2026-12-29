@@ -54,11 +54,13 @@ class PlainDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title, style: UITexts.titleBold),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: DialogLayout.bodyVerticalPadding,
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: DialogLayout.bodyVerticalPadding,
+                  ),
+                  child: body,
                 ),
-                child: body,
               ),
               actions,
             ],

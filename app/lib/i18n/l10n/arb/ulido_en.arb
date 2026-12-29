@@ -46,19 +46,19 @@
   },
   "createAccountTab": "Create Account",
   "@createAccountTab": {
-    "description": "Tab to create an account"
+    "description": "Tab to create an account, keep it short"
   },
   "loginTab": "Log In",
   "@loginTab": {
-    "description": "Tab to log in to an existing account"
+    "description": "Tab to log in to an existing account, keep it short"
   },
-  "onlineAccountTab": "Online Account",
+  "onlineAccountTab": "Online",
   "@onlineAccountTab": {
-    "description": "Tab to create an online account"
+    "description": "Tab to create an online account, keep it short"
   },
-  "offlineAccountTab": "Offline Account",
+  "offlineAccountTab": "Offline",
   "@offlineAccountTab": {
-    "description": "Tab to create an offline account"
+    "description": "Tab to create an offline account, keep it short"
   },
   "emailFieldLabel": "Email address",
   "@emailFieldLabel": {

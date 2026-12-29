@@ -156,28 +156,28 @@ abstract class AppLocalizations {
   /// **'Add Account'**
   String get authenticateTitle;
 
-  /// Tab to create an account
+  /// Tab to create an account, keep it short
   ///
   /// In en, this message translates to:
   /// **'Create Account'**
   String get createAccountTab;
 
-  /// Tab to log in to an existing account
+  /// Tab to log in to an existing account, keep it short
   ///
   /// In en, this message translates to:
   /// **'Log In'**
   String get loginTab;
 
-  /// Tab to create an online account
+  /// Tab to create an online account, keep it short
   ///
   /// In en, this message translates to:
-  /// **'Online Account'**
+  /// **'Online'**
   String get onlineAccountTab;
 
-  /// Tab to create an offline account
+  /// Tab to create an offline account, keep it short
   ///
   /// In en, this message translates to:
-  /// **'Offline Account'**
+  /// **'Offline'**
   String get offlineAccountTab;
 
   /// Label of the email field

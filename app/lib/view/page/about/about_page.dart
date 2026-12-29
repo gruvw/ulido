@@ -59,8 +59,9 @@ class AboutPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  overflowSpacing: AboutPageLayout.padding,
                   children: [
                     Text(UIValues.applicationTitle, style: UITexts.titleBold),
                     CopyButton(

@@ -49,10 +49,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTab => 'Log In';
 
   @override
-  String get onlineAccountTab => 'Online Account';
+  String get onlineAccountTab => 'Online';
 
   @override
-  String get offlineAccountTab => 'Offline Account';
+  String get offlineAccountTab => 'Offline';
 
   @override
   String get emailFieldLabel => 'Email address';

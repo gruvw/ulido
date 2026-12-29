@@ -4,13 +4,13 @@
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:package_info_plus/package_info_plus.dart";
 import "package:ulido/i18n/l10n/gen-l10n/ulido_localizations_en.dart";
 import "package:ulido/logic/action/account_actions.dart";
 import "package:ulido/logic/action/action_service.dart";
 import "package:ulido/logic/licenses.dart";
 import "package:ulido/static/styles/icons/ui_icons.dart";
 import "package:ulido/utils/platform.dart";
+import "package:ulido/view/component/button/copy.dart";
 import "package:ulido/view/navigation/router.dart";
 import "package:ulido/view/navigation/routes.dart";
 
@@ -20,14 +20,6 @@ void main() {
   final l10n = AppLocalizationsEn();
 
   testWidgets("shows the version and the copyright notice, then goes back", (tester) async {
-    PackageInfo.setMockInitialValues(
-      appName: "Ulido",
-      packageName: "org.ulido.dev",
-      version: "1.2.3",
-      buildNumber: "4",
-      buildSignature: "",
-    );
-
     final db = createTestDatabase();
     final account = CreateOfflineAccount(name: "first");
     await ActionService(db).run(account);
@@ -40,7 +32,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(location(), AppRoutes.about.path);
-    expect(find.text("1.2.3"), findsOneWidget);
+    expect(find.text(testVersion), findsOneWidget);
     expect(find.text("dev"), findsOneWidget);
     expect(find.text(architecture!), findsOneWidget);
     // written here too: ADDITIONAL_TERMS.md requires exactly this text
@@ -55,11 +47,18 @@ void main() {
       }
       return null;
     });
-    await tester.tap(find.text(l10n.copyButton));
+    final button = find.byType(CopyButton);
+    final size = tester.getSize(button);
+    await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(copied, startsWith("Ulido Dev\nVersion: 1.2.3\nChannel: dev\nPlatform: "));
+    expect(copied, startsWith("Ulido Dev\nVersion: $testVersion\nChannel: dev\nPlatform: "));
     expect(copied, contains("\nArchitecture: $architecture"));
     expect(find.text(l10n.copiedButton), findsOneWidget);
+    expect(tester.getSize(button), size);
+
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text(l10n.copiedButton), findsNothing);
+    expect(find.text(l10n.copyButton), findsOneWidget);
 
     await tester.tap(find.byIcon(UIIcons.back));
     await tester.pumpAndSettle();
