@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:material_ui/material_ui.dart";
 import "package:ulido/static/layouts.dart";
@@ -36,18 +39,15 @@ class TextInput extends HookWidget {
     final focus = useFocusNode();
     useListenable(focus);
 
-    // Used to display (or not) the clear button
+    // the clear button appears and disappears with the text
     useListenable(textController);
     final isEmpty = textController.text.isEmpty;
 
-    // Used to display (or not) the obscure button
     final obscured = useState(obscureText);
     final shouldObscure = obscured.value ?? false;
 
-    // Only display error when field is not empty or not focused
+    // no error before the user has typed anything
     final hasError = errorText != null && !(focus.hasFocus && isEmpty);
-
-    // Widgets
 
     final clearButton = IconButton(
       onPressed: () {
@@ -117,8 +117,6 @@ class TextInput extends HookWidget {
     );
   }
 }
-
-// Styles
 
 const _border = OutlineInputBorder(
   borderSide: BorderSide(

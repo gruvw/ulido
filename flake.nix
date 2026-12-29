@@ -3,7 +3,6 @@
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-  # usage: nix develop
   outputs =
     { nixpkgs, ... }:
     let
@@ -17,6 +16,12 @@
       };
 
       buildToolsVersion = "36.0.0";
+
+      # the same version as the workflows and FVM
+      flutterVersion = (builtins.fromJSON (builtins.readFile ./.fvmrc)).flutter;
+      flutter = pkgs.lib.throwIf (
+        pkgs.flutter.version != flutterVersion
+      ) "Flutter is ${pkgs.flutter.version} here but ${flutterVersion} in .fvmrc, see CONTRIBUTING.md" pkgs.flutter;
 
       # only keep the emulator images of Android 36, they are downloaded for all the platforms otherwise
       androidRepo = pkgs.lib.importJSON "${nixpkgs}/pkgs/development/mobile/androidenv/repo.json";
@@ -46,6 +51,7 @@
           "google-gdk-license"
           "android-googlexr-license"
           "mips-android-sysimage-license"
+          "microxr-sysimage-license"
         ];
       };
       androidHome = "${android.androidsdk}/libexec/android-sdk";
@@ -53,10 +59,25 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         packages = [
-          pkgs.flutter
+          flutter
           pkgs.jdk17
           android.androidsdk
+
+          # for the scripts and the tools, the launch tests also need Chrome and Docker (or Podman)
+          pkgs.shellcheck
+          pkgs.curl
+          pkgs.git
+          pkgs.go
+          pkgs.squashfsTools
+          pkgs.resvg
+          pkgs.oxipng
+
+          # to see the website, see its README
+          pkgs.python3
         ];
+
+        # "dart run" does not find Flutter by itself on Nix
+        FLUTTER_ROOT = flutter;
 
         ANDROID_HOME = androidHome;
         ANDROID_SDK_ROOT = androidHome;

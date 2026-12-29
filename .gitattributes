@@ -3,3 +3,7 @@
 
 app/web/drift_worker.js linguist-vendored
 app/web/sqlite3.wasm linguist-vendored
+
+# folded in the pull requests
+*.drift.dart linguist-generated
+app/lib/i18n/l10n/gen-l10n/* linguist-generated

@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:drift/drift.dart";
 import "package:drift_flutter/drift_flutter.dart";
 import "package:path_provider/path_provider.dart";
@@ -49,7 +52,7 @@ class Database extends $Database {
       beforeOpen: (details) async {
         if (BuildOptions.debugEraseDB) await erase();
 
-        // enable SQLite foreign keys
+        // SQLite ignores the foreign keys by default
         await customStatement("PRAGMA foreign_keys = ON");
 
         if (BuildOptions.debugSampleData) await createSampleData(this);
@@ -57,7 +60,7 @@ class Database extends $Database {
     );
   }
 
-  /// Deletes everything in the database (including tables of older versions) and creates empty tables.
+  /// Also deletes the tables of older versions, which the code does not know anymore.
   Future<void> erase() async {
     await customStatement("PRAGMA foreign_keys = OFF");
 

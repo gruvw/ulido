@@ -2,7 +2,7 @@
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
 
-#include "app_name.h"
+#include "channel.h"
 #include "flutter_window.h"
 #include "utils.h"
 

@@ -1,9 +1,9 @@
-# generation command: dart run build_runner build -d
+# used by build_runner, see CONTRIBUTING.md
 targets:
   $default:
     builders:
       drift_dev:
-        # disable drift's default builder, using the modular setup instead
+        # replaced by the modular one below
         enabled: false
       drift_dev:analyzer:
         enabled: true

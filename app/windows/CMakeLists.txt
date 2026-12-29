@@ -29,13 +29,14 @@ set(CMAKE_SHARED_LINKER_FLAGS_PROFILE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE}")
 set(CMAKE_C_FLAGS_PROFILE "${CMAKE_C_FLAGS_RELEASE}")
 set(CMAKE_CXX_FLAGS_PROFILE "${CMAKE_CXX_FLAGS_RELEASE}")
 
-# Dev by default, see "Channels" in README.md
-if(NOT DEFINED ENV{ULIDO_CHANNEL} OR "$ENV{ULIDO_CHANNEL}" STREQUAL "dev")
-  add_definitions(-DULIDO_DEV)
-elseif("$ENV{ULIDO_CHANNEL}" STREQUAL "beta")
-  add_definitions(-DULIDO_BETA)
-elseif(NOT "$ENV{ULIDO_CHANNEL}" STREQUAL "release")
-  message(FATAL_ERROR "Unknown ULIDO_CHANNEL: $ENV{ULIDO_CHANNEL}")
+# Dev by default, given by scripts/build for the other channels, see "Channels" in README.md
+set(APPLICATION_NAME "Ulido Dev")
+set(APPLICATION_ICON "app_icon.ico")
+if(DEFINED ENV{ULIDO_NAME})
+  set(APPLICATION_NAME "$ENV{ULIDO_NAME}")
+endif()
+if("$ENV{ULIDO_CHANNEL}" STREQUAL "release")
+  set(APPLICATION_ICON "app_icon_release.ico")
 endif()
 
 # Use Unicode for all projects.

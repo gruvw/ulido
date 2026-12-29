@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:drift/drift.dart";
 import "package:ulido/logic/action/data_action.dart";
 import "package:ulido/logic/id.dart";
@@ -11,7 +14,6 @@ import "package:ulido/static/values.dart";
 
 // a top-level list is also an item, see the item actions to edit or delete it
 
-/// Creates a top-level list at the end of the lists of the account.
 class CreateList extends DataAction {
   final String accountId;
   final String listId;

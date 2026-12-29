@@ -1,10 +1,12 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:ulido/model/data/account.dart";
 import "package:ulido/model/data/collection_type.dart";
 import "package:ulido/model/data/item.dart";
 import "package:ulido/model/data/list_properties.dart";
 import "package:ulido/model/data/orderings.dart";
 
-/// Compares lists of the same [account].
 Comparator<ListEntry> listsOrdering(Account account) {
   final direction = account.shouldReverseOrder ? -1 : 1;
 
@@ -23,13 +25,11 @@ Comparator<ListEntry> listsOrdering(Account account) {
   };
 }
 
-/// Compares items of the same parent (of type [parentType]), in a list with [properties].
 Comparator<Item> itemsOrdering(
   ListProperties properties,
   CollectionType parentType,
 ) {
   final stackDone = parentType == CollectionType.check && properties.stackDone;
-  // done items are stacked at the top when ordering by done time, at the bottom otherwise
   final doneFirst = properties.itemsOrdering == ItemsOrdering.done;
   final direction = properties.shouldReverseOrder ? -1 : 1;
 

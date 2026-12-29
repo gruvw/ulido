@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Disk image for macOS
+
+# Copyright © 2023 Ulido contributors, https://ulido.org
+# Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 source "$(dirname "$0")/common.sh"
 
-apple/set_channel.sh "$ULIDO_CHANNEL"
-flutter build macos --release
+flutter build macos --release --dart-define=ULIDO_NAME="$title"
 
 image=$(mktemp -d)
 trap 'rm -rf "$image"' EXIT

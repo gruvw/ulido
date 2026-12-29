@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_slidable/flutter_slidable.dart";
 import "package:material_ui/material_ui.dart";
 import "package:ulido/static/layouts.dart";
@@ -41,9 +44,7 @@ class CollectionEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final leadingVerticalPadding = wrap
-        ? CollectionLayout.contentVerticalPadding
-        : 0.0;
+    final leadingVerticalPadding = wrap ? CollectionLayout.contentVerticalPadding : 0.0;
 
     final content = IntrinsicHeight(
       child: Row(
@@ -51,9 +52,7 @@ class CollectionEntry extends StatelessWidget {
         children: [
           if (leading != null)
             Column(
-              mainAxisAlignment: wrap
-                  ? MainAxisAlignment.start
-                  : MainAxisAlignment.center,
+              mainAxisAlignment: wrap ? MainAxisAlignment.start : MainAxisAlignment.center,
               children: [
                 InkWell(
                   onTap: leadingOnClick,
@@ -88,12 +87,9 @@ class CollectionEntry extends StatelessWidget {
                       this.content,
                       maxLines: wrap ? null : 1,
                       overflow: wrap ? null : TextOverflow.ellipsis,
-                      style: (isFat ? UITexts.normalBold : UITexts.normal)
-                          .copyWith(
-                            color: reversed
-                                ? UIColors.secondary
-                                : UIColors.primary,
-                          ),
+                      style: (isFat ? UITexts.normalBold : UITexts.normal).copyWith(
+                        color: reversed ? UIColors.secondary : UIColors.primary,
+                      ),
                     ),
                   ),
                 ],
@@ -118,9 +114,7 @@ class CollectionEntry extends StatelessWidget {
             groupTag: groupTag,
             endActionPane: ActionPane(
               motion: const StretchMotion(),
-              extentRatio:
-                  CollectionLayout.slidableWidth /
-                  MediaQuery.sizeOf(context).width,
+              extentRatio: CollectionLayout.slidableWidth / MediaQuery.sizeOf(context).width,
               children: [
                 const VerticalDivider(
                   width: CollectionLayout.dividerWidth,

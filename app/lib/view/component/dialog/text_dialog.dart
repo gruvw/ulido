@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:material_ui/material_ui.dart";
 import "package:ulido/logic/validation.dart";
@@ -40,7 +43,6 @@ class TextDialog extends HookWidget {
       text: initialValue,
     );
 
-    // Validation
     final validationError = useState<ValidationResult?>(null);
     useListener(() {
       validationError.value = validation?.call(offlineNameController.text);
@@ -53,9 +55,7 @@ class TextDialog extends HookWidget {
       confirmEnabled: validationError.value?.isValid,
       onCancel: onCancel,
       onConfirm: () {
-        // No need to update validation here as Confirm is disabled while content not valid
-
-        // Make sure submit is valid
+        // the text is already valid, but onSubmit can still refuse it
         validationError.value = onSubmit?.call(offlineNameController.text);
         return validationError.value?.isValid;
       },

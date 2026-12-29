@@ -7,11 +7,11 @@ on:
     branches: [main]
     paths:
       - website/**
-      # the website has links to these files
-      - docs/img/**
-      - app/assets/icons/launcher/**
-      - app/web/icons/**
       - .github/workflows/website.yaml
+      # the website has symbolic links to these files
+      - docs/img/**
+      - app/web/icons_release/**
+      - app/assets/fonts/inter/LICENSE.txt
   release:
     types: [released]
 

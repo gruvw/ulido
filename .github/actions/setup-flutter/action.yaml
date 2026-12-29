@@ -1,0 +1,37 @@
+name: Setup Flutter
+description: Install Java, Flutter and the dependencies of the application
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Java
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 17
+
+    - name: Setup Flutter SDK
+      id: flutter
+      # exact version, as it is not made by GitHub and builds what gets signed and deployed
+      uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+      with:
+        channel: stable
+        flutter-version-file: .fvmrc
+        # there is no download of Flutter for Linux ARM64, see the next step
+        architecture: ${{ runner.os == 'Linux' && 'x64' || runner.arch }}
+        cache: true
+        cache-key: "flutter-:os:-:channel:-:version:-${{ runner.arch }}-:hash:"
+
+    # the tools of the x64 version do not run on ARM64: without them, Flutter downloads the ones of this processor
+    - name: Use Flutter for ARM64
+      if: runner.os == 'Linux' && runner.arch == 'ARM64' && steps.flutter.outputs.CACHE-HIT != 'true'
+      shell: bash
+      run: rm -rf "$FLUTTER_ROOT/bin/cache"
+
+    - name: Install Flutter dependencies
+      shell: bash
+      working-directory: app
+      run: |
+        flutter config --no-analytics --no-cli-animations
+        flutter --version
+        flutter pub get

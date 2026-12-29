@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 import "package:ulido/model/data/account.dart";
@@ -46,9 +49,7 @@ class AccountTile extends StatelessWidget {
       ],
     );
 
-    final onPressed = !isActive
-        ? () => context.go(AppRoutes.lists.location(account.id))
-        : null;
+    final onPressed = !isActive ? () => context.go(AppRoutes.lists.location(account.id)) : null;
 
     return Container(
       color: isActive ? UIColors.primary : UIColors.background,

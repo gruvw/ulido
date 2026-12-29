@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:drift/drift.dart";
 import "package:ulido/logic/action/data_action.dart";
 import "package:ulido/logic/id.dart";
@@ -7,7 +10,6 @@ import "package:ulido/state/persistence/database/core/database.dart";
 import "package:ulido/state/persistence/database/tables/item_table.drift.dart";
 import "package:ulido/static/values.dart";
 
-/// Creates an item at the end of its parent, with the same type as its parent.
 class CreateItem extends DataAction {
   final String itemId;
   final String parentId;
@@ -43,14 +45,12 @@ class CreateItem extends DataAction {
   }
 }
 
-/// Edits the text of an item or the title of a top-level list.
 class EditItemContent extends DataAction {
   final String itemId;
   final String content;
   final DateTime time;
 
-  EditItemContent({required this.itemId, required this.content})
-    : time = DateTime.now();
+  EditItemContent({required this.itemId, required this.content}) : time = DateTime.now();
 
   @override
   Future<void> apply(Database db) {
@@ -67,8 +67,7 @@ class SetItemType extends DataAction {
   final CollectionType type;
   final DateTime time;
 
-  SetItemType({required this.itemId, required this.type})
-    : time = DateTime.now();
+  SetItemType({required this.itemId, required this.type}) : time = DateTime.now();
 
   @override
   Future<void> apply(Database db) {
@@ -85,8 +84,7 @@ class SetItemDone extends DataAction {
   final bool isDone;
   final DateTime time;
 
-  SetItemDone({required this.itemId, required this.isDone})
-    : time = DateTime.now();
+  SetItemDone({required this.itemId, required this.isDone}) : time = DateTime.now();
 
   @override
   Future<void> apply(Database db) {
@@ -102,7 +100,6 @@ class SetItemDone extends DataAction {
   }
 }
 
-/// Deletes an item or a top-level list, with everything it contains.
 class DeleteItem extends DataAction {
   final String itemId;
 

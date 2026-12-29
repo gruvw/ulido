@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_native_splash/flutter_native_splash.dart";
 import "package:flutter_web_plugins/url_strategy.dart";
 import "package:go_router/go_router.dart";
@@ -8,12 +11,12 @@ import "package:ulido/view/application.dart";
 void main() {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
 
-  // preserve the splash screen for initialization
+  // until the first page is known, see Application
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   usePathUrlStrategy();
 
-  // set browser URL when pushing routes
+  // otherwise, the address of the browser ignores the pushed pages
   GoRouter.optionURLReflectsImperativeAPIs = true;
 
   runApp(

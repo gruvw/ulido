@@ -1,8 +1,6 @@
 name: Release
 
-# manually started from the Actions tab, for the version of app/pubspec.yaml
-# creates a draft release with the application for all the platforms, to be reviewed and
-# published on GitHub
+# for the version of app/pubspec.yaml, the draft release then has to be reviewed and published on GitHub
 on:
   workflow_dispatch:
 

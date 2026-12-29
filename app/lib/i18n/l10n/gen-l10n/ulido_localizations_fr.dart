@@ -137,15 +137,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteCollectionTitle => 'Supprimer la collection';
 
   @override
-  String get deleteCollectionContent =>
-      'Voulez-vous vraiment supprimer la collection suivante ?';
+  String get deleteCollectionContent => 'Voulez-vous vraiment supprimer la collection suivante ?';
 
   @override
   String get deleteAccountTitle => 'Supprimer le compte';
 
   @override
-  String get deleteAccountContent =>
-      'Voulez-vous vraiment supprimer le compte suivant ?';
+  String get deleteAccountContent => 'Voulez-vous vraiment supprimer le compte suivant ?';
 
   @override
   String get editAccountTitle => 'Modifier le nom du compte';
@@ -154,8 +152,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notImplementedTitle => 'Non disponible';
 
   @override
-  String get notImplementedContent =>
-      'Désolé, cette fonctionnalité n\'est pas encore disponible.';
+  String get notImplementedContent => 'Désolé, cette fonctionnalité n\'est pas encore disponible.';
 
   @override
   String get notImplementedConfirm => 'Ok';
@@ -174,8 +171,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get validationAccountMissing => 'Le nom du compte est obligatoire.';
 
   @override
-  String get validationAccountLength =>
-      'Le nom du compte doit contenir entre 2 et 20 caractères.';
+  String validationAccountLength({required int min, required int max}) {
+    return 'Le nom du compte doit contenir entre $min et $max caractères.';
+  }
 
   @override
   String get validationAccountContent =>

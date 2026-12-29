@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:drift/drift.dart";
 import "package:drift/native.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -18,7 +21,7 @@ Database createTestDatabase() {
   return db;
 }
 
-/// Runs the application on [db], use the actions to fill it with data beforehand.
+/// To test with some data, first add it to [db] with the actions.
 Future<ProviderContainer> pumpTestApp(WidgetTester tester, Database db) async {
   final container = ProviderContainer(
     overrides: [dbProvider.overrideWithValue(db)],

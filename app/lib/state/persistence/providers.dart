@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:drift/drift.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:ulido/model/data/account.dart";
@@ -31,26 +34,25 @@ final accountProvider = StreamProvider.autoDispose.family<Account?, String>((
   )..where((a) => a.id.equals(accountId))).watchSingleOrNull();
 });
 
-/// The top-level lists of an account, unordered.
-final listsProvider = StreamProvider.autoDispose
-    .family<List<ListEntry>, String>((ref, accountId) {
-      return ref.watch(dbProvider).queries.lists(accountId).watch();
-    });
+/// Not sorted, unlike `sortedListsProvider`.
+final listsProvider = StreamProvider.autoDispose.family<List<ListEntry>, String>((ref, accountId) {
+  return ref.watch(dbProvider).queries.lists(accountId).watch();
+});
 
 typedef ListKey = ({String accountId, String listId});
 
-final listPropertiesProvider = StreamProvider.autoDispose
-    .family<ListProperties?, ListKey>((ref, key) {
-      final db = ref.watch(dbProvider);
+final listPropertiesProvider = StreamProvider.autoDispose.family<ListProperties?, ListKey>((
+  ref,
+  key,
+) {
+  final db = ref.watch(dbProvider);
 
-      return (db.select(db.listPropertiesTable)..where(
-            (p) =>
-                p.accountId.equals(key.accountId) & p.listId.equals(key.listId),
-          ))
-          .watchSingleOrNull();
-    });
+  return (db.select(db.listPropertiesTable)..where(
+        (p) => p.accountId.equals(key.accountId) & p.listId.equals(key.listId),
+      ))
+      .watchSingleOrNull();
+});
 
-/// An item or a top-level list.
 final itemProvider = StreamProvider.autoDispose.family<Item?, String>((
   ref,
   itemId,
@@ -62,13 +64,11 @@ final itemProvider = StreamProvider.autoDispose.family<Item?, String>((
   )..where((i) => i.id.equals(itemId))).watchSingleOrNull();
 });
 
-/// The ids from the top-level list to the item (both included), empty if it does not exist.
-final itemPathProvider = StreamProvider.autoDispose
-    .family<List<String>, String>((ref, itemId) {
-      return ref.watch(dbProvider).queries.itemPath(itemId).watch();
-    });
+final itemPathProvider = StreamProvider.autoDispose.family<List<String>, String>((ref, itemId) {
+  return ref.watch(dbProvider).queries.itemPath(itemId).watch();
+});
 
-/// The direct children of an item, in their custom order.
+/// In their custom order, unlike `sortedChildrenProvider`.
 final childrenProvider = StreamProvider.autoDispose.family<List<Item>, String>((
   ref,
   parentId,
@@ -81,7 +81,6 @@ final childrenProvider = StreamProvider.autoDispose.family<List<Item>, String>((
       .watch();
 });
 
-/// The ids of all the items (and top-level lists) that contain other items.
 final nonEmptyItemIdsProvider = StreamProvider<Set<String>>((ref) {
   final db = ref.watch(dbProvider);
   final parentId = db.itemTable.parentId;
@@ -90,8 +89,5 @@ final nonEmptyItemIdsProvider = StreamProvider<Set<String>>((ref) {
     ..addColumns([parentId])
     ..where(parentId.isNotNull());
 
-  return query
-      .map((row) => row.read(parentId)!)
-      .watch()
-      .map((ids) => ids.toSet());
+  return query.map((row) => row.read(parentId)!).watch().map((ids) => ids.toSet());
 });

@@ -2,7 +2,7 @@
 //
 #pragma code_page(65001)
 #include "resource.h"
-#include "app_name.h"
+#include "channel.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
 /////////////////////////////////////////////////////////////////////////////
@@ -53,7 +53,7 @@ END
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
-IDI_APP_ICON            ICON                    "resources\\app_icon.ico"
+IDI_APP_ICON            ICON                    APP_ICON
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -94,7 +94,7 @@ BEGIN
             VALUE "FileDescription", APP_NAME "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "ulido" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2023 gruvw, licensed under the GNU AGPL-3.0" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2023 Ulido contributors, https://ulido.org, licensed under the GNU AGPL-3.0" "\0"
             VALUE "OriginalFilename", "ulido.exe" "\0"
             VALUE "ProductName", APP_NAME "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

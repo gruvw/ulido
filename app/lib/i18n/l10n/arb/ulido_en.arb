@@ -212,9 +212,13 @@
   "@validationAccountMissing": {
     "description": "Error for an empty account name"
   },
-  "validationAccountLength": "Account names must have between 2 and 20 characters.",
+  "validationAccountLength": "Account names must have between {min} and {max} characters.",
   "@validationAccountLength": {
-    "description": "Error for an account name of invalid length"
+    "description": "Error for an account name of invalid length",
+    "placeholders": {
+      "min": { "type": "int" },
+      "max": { "type": "int" }
+    }
   },
   "validationAccountContent": "Account names must only contain alphanumeric characters or underscores.",
   "@validationAccountContent": {

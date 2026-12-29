@@ -1,6 +1,5 @@
 name: Build
 
-# builds a channel (dev, beta or release) of the application for all the platforms, uploaded as artifacts
 # never uses the private keys: the beta and release APKs are not signed
 on:
   workflow_call:
@@ -14,10 +13,13 @@ permissions:
   contents: read
 
 jobs:
-  # one machine for each platform
   platforms:
     name: ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      ULIDO_CHANNEL: ${{ inputs.channel }}
+      PLATFORM: ${{ matrix.platform }}
     strategy:
       fail-fast: false
       matrix:
@@ -25,8 +27,10 @@ jobs:
           - platform: android
             runner: ubuntu-latest
           # built on an older system to also work on it
-          - platform: linux
+          - platform: linux-x64
             runner: ubuntu-24.04
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
           - platform: web
             runner: ubuntu-latest
           - platform: windows
@@ -39,19 +43,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Setup
-        uses: ./.github/actions/setup
+      - name: Setup Flutter
+        uses: ./.github/actions/setup-flutter
 
       - name: Build ${{ matrix.platform }}
         shell: bash
-        env:
-          ULIDO_CHANNEL: ${{ inputs.channel }}
-        run: app/scripts/build/${{ matrix.platform }}.sh
+        # linux for linux-x64 and linux-arm64
+        run: app/scripts/build/"${PLATFORM%%-*}".sh
 
+      - name: Launch test ${{ matrix.platform }}
+        if: matrix.platform != 'android' && matrix.platform != 'ios' # would need an emulator or a simulator
+        shell: bash
+        run: app/scripts/launch_test/"${PLATFORM%%-*}".sh
+
+      # unsigned: can not be installed as it is
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          name: ulido-${{ inputs.channel }}-${{ matrix.platform }}${{ matrix.platform == 'android' && inputs.channel != 'dev' && '-unsigned' || '' }}
+          name: ulido-${{ inputs.channel }}-${{ matrix.platform }}${{ (matrix.platform == 'ios' || (matrix.platform == 'android' && inputs.channel != 'dev')) && '-unsigned' || '' }}
           path: app/dist/*
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14

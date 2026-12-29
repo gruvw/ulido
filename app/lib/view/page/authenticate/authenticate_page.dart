@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_hooks/flutter_hooks.dart" hide useTabController;
 import "package:go_router/go_router.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -81,12 +84,9 @@ class _AuthenticateForm extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
 
-    // State
-
     final cancellable = accounts.isNotEmpty;
     final welcomeShown = useState(false);
 
-    // Form state
     final offlineNameError = useState<String?>(null);
     final emailController = useTextEditingController();
     final usernameController = useTextEditingController();
@@ -105,8 +105,6 @@ class _AuthenticateForm extends HookConsumerWidget {
       offlineNameError.value = validation.errorMessage;
     }, [offlineNameController]);
 
-    // Tabs
-
     final primaryTabController = useTabController(
       initialLength: Tabs.primaryTabLength,
       initialIndex: _initialTab.primaryTabIndex,
@@ -124,24 +122,20 @@ class _AuthenticateForm extends HookConsumerWidget {
     );
 
     void updateActiveTab(Tabs tab) {
-      primaryTabController.index = _initialTab.primaryTabIndex;
-      secondaryTabController.index = _initialTab.secondaryTabIndex;
+      primaryTabController.index = tab.primaryTabIndex;
+      secondaryTabController.index = tab.secondaryTabIndex;
     }
 
     final createAccountSelected =
-        activeTab == Tabs.newOfflineAccount ||
-        activeTab == Tabs.newOnlineAccount;
-    final onlineSelected =
-        activeTab == Tabs.newOnlineAccount || activeTab == Tabs.logIn;
-
-    // Form
+        activeTab == Tabs.newOfflineAccount || activeTab == Tabs.newOnlineAccount;
+    final onlineSelected = activeTab == Tabs.newOnlineAccount || activeTab == Tabs.logIn;
 
     Future<void> onSubmit() async {
-      // Only offline accounts supported
+      // the online accounts do not exist yet
       if (activeTab != Tabs.newOfflineAccount) {
         updateActiveTab(_initialTab);
 
-        // Pre-fill the offline account name with username if user entered
+        // do not lose the name already typed
         if (usernameController.text.isNotEmpty) {
           offlineNameController.text = usernameController.text;
         }
@@ -167,8 +161,6 @@ class _AuthenticateForm extends HookConsumerWidget {
       }
     }
 
-    // Account dialog
-
     if (!cancellable && !welcomeShown.value) {
       welcomeShown.value = true;
       Future.delayed(
@@ -192,8 +184,6 @@ class _AuthenticateForm extends HookConsumerWidget {
         },
       );
     }
-
-    // Widgets
 
     final tabBars = Container(
       color: UIColors.primary,
@@ -257,21 +247,21 @@ class _AuthenticateForm extends HookConsumerWidget {
         children: [
           if (activeTab == Tabs.newOnlineAccount)
             TextInput(
-              key: const ValueKey(0),
+              key: const ValueKey("email"),
               controller: emailController,
               label: l10n.emailFieldLabel,
               placeholder: UIPlaceholders.email,
             ),
           if (onlineSelected)
             TextInput(
-              key: const ValueKey(1),
+              key: const ValueKey("username"),
               controller: usernameController,
               label: l10n.usernameFieldLabel,
               placeholder: UIPlaceholders.accountName,
             ),
           if (activeTab == Tabs.newOfflineAccount)
             TextInput(
-              key: const ValueKey(2),
+              key: const ValueKey("offlineName"),
               controller: offlineNameController,
               placeholder: UIPlaceholders.accountName,
               label: l10n.accountFieldLabel,
@@ -279,7 +269,7 @@ class _AuthenticateForm extends HookConsumerWidget {
             ),
           if (onlineSelected)
             TextInput(
-              key: const ValueKey(3),
+              key: const ValueKey("password"),
               controller: passwordController,
               label: l10n.passwordFieldLabel,
               placeholder: UIPlaceholders.password,
@@ -294,9 +284,7 @@ class _AuthenticateForm extends HookConsumerWidget {
                 children: [
                   SolidButtonPrimary(
                     onPressed: onSubmit,
-                    enabled:
-                        activeTab != Tabs.newOfflineAccount ||
-                        offlineNameError.value == null,
+                    enabled: activeTab != Tabs.newOfflineAccount || offlineNameError.value == null,
                     child: Text(
                       activeTab.submitText(l10n),
                       style: UITexts.normal.apply(color: UIColors.secondary),
@@ -316,9 +304,7 @@ class _AuthenticateForm extends HookConsumerWidget {
         automaticallyImplyLeading: false,
         leading: cancellable
             ? IconButton(
-                onPressed: () => context.canPop()
-                    ? context.pop()
-                    : context.go(AppRoutes.home.path),
+                onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.home.path),
                 icon: const Icon(
                   UIIcons.back,
                   color: UIColors.secondary,

@@ -137,15 +137,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteCollectionTitle => 'Delete Collection';
 
   @override
-  String get deleteCollectionContent =>
-      'Do you really want to delete the following collection?';
+  String get deleteCollectionContent => 'Do you really want to delete the following collection?';
 
   @override
   String get deleteAccountTitle => 'Delete Account';
 
   @override
-  String get deleteAccountContent =>
-      'Do you really want to delete the following account?';
+  String get deleteAccountContent => 'Do you really want to delete the following account?';
 
   @override
   String get editAccountTitle => 'Edit Account Name';
@@ -154,8 +152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notImplementedTitle => 'Not Implemented';
 
   @override
-  String get notImplementedContent =>
-      'Sorry, this functionality is not yet implemented.';
+  String get notImplementedContent => 'Sorry, this functionality is not yet implemented.';
 
   @override
   String get notImplementedConfirm => 'Ok';
@@ -174,8 +171,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationAccountMissing => 'Account name is mandatory.';
 
   @override
-  String get validationAccountLength =>
-      'Account names must have between 2 and 20 characters.';
+  String validationAccountLength({required int min, required int max}) {
+    return 'Account names must have between $min and $max characters.';
+  }
 
   @override
   String get validationAccountContent =>

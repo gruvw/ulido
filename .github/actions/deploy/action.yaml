@@ -28,8 +28,8 @@ runs:
       shell: bash
       run: npm ci --ignore-scripts --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
 
-    # Wrangler publishes what the links point to, which must never be a file of the runner
-    - name: Check links
+    # Wrangler publishes what the symbolic links point to, which must never be a file of the runner
+    - name: Check symbolic links
       shell: bash
       run: |
         find . -path ./.git -prune -o -type l -print0 | while IFS= read -r -d "" link; do

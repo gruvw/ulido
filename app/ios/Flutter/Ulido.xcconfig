@@ -1,0 +1,4 @@
+// Dev by default, scripts/build/common.sh gives the values of the other channels
+ULIDO_ID = org.ulido.dev
+ULIDO_NAME = Ulido Dev
+ULIDO_ICON = AppIcon

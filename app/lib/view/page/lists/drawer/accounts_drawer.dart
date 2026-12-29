@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:collection/collection.dart";
 import "package:file_saver/file_saver.dart";
 import "package:go_router/go_router.dart";
@@ -47,9 +50,7 @@ class AccountsDrawer extends ConsumerWidget {
       content: l10n.deleteAccountContent,
       target: selectedAccount.name,
       onDelete: () {
-        ref
-            .read(actionsProvider)
-            .run(DeleteAccount(accountId: selectedAccountId));
+        ref.read(actionsProvider).run(DeleteAccount(accountId: selectedAccountId));
         return true;
       },
     );
@@ -59,16 +60,13 @@ class AccountsDrawer extends ConsumerWidget {
       submitText: l10n.editButton,
       validation: validOfflineAccountName(
         l10n,
-        accounts
-            .where((a) => a.isOffline && a.id != selectedAccountId)
-            .map((a) => a.name),
+        accounts.where((a) => a.isOffline && a.id != selectedAccountId).map((a) => a.name),
       ),
       placeholder: UIPlaceholders.accountName,
       initialValue: selectedAccount.name,
       onSubmit: alwaysValid(
-        (name) => ref
-            .read(actionsProvider)
-            .run(RenameAccount(accountId: selectedAccountId, name: name)),
+        (name) =>
+            ref.read(actionsProvider).run(RenameAccount(accountId: selectedAccountId, name: name)),
       ),
     );
 
@@ -89,7 +87,7 @@ class AccountsDrawer extends ConsumerWidget {
     return SafeArea(
       child: Drawer(
         backgroundColor: UIColors.secondary,
-        // Disable weird border color artefact
+        // otherwise, a border of the wrong color appears
         shape: const RoundedRectangleBorder(side: BorderSide.none),
         child: Column(
           children: [

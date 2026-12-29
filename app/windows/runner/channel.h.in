@@ -1,0 +1,11 @@
+#ifndef RUNNER_CHANNEL_H_
+#define RUNNER_CHANNEL_H_
+
+// Filled by CMake, see the CMakeLists.txt of the parent folder.
+
+// Also used by Windows as the name of the folder containing the data of the
+// application, it has to be different for each channel.
+#define APP_NAME "@APPLICATION_NAME@"
+#define APP_ICON "resources\\@APPLICATION_ICON@"
+
+#endif  // RUNNER_CHANNEL_H_

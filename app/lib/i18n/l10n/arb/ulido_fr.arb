@@ -53,7 +53,7 @@
   "testVersionContent": "Ceci est une version de test de l'application.\nN'y stockez pas de données importantes et utilisez-la uniquement pour la tester.",
   "testVersionConfirm": "J'ai compris",
   "validationAccountMissing": "Le nom du compte est obligatoire.",
-  "validationAccountLength": "Le nom du compte doit contenir entre 2 et 20 caractères.",
+  "validationAccountLength": "Le nom du compte doit contenir entre {min} et {max} caractères.",
   "validationAccountContent": "Le nom du compte ne peut contenir que des lettres sans accent, des chiffres et des tirets bas.",
   "validationAccountExists": "Ce nom de compte existe déjà.",
   "validationTitleMissing": "Le titre de la liste est obligatoire.",

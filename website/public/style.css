@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2023 Ulido contributors, https://ulido.org
+ * Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+ */
+
 /* the font of the application, reduced to the characters of European languages, see README.md */
 @font-face {
   font-family: "Inter";
@@ -14,32 +19,30 @@
 }
 
 :root {
-  /* palette: Material grey */
+  /* Material grey, like the application (ui_colors.dart) */
   --grey-100: #f5f5f5;
   --grey-200: #eeeeee;
   --grey-400: #bdbdbd;
-  --grey-700: #616161;
+  --grey-800: #424242;
   --grey-850: #303030;
   --grey-900: #212121;
 
-  /* colors: light theme, dark theme */
   --background: light-dark(var(--grey-100), var(--grey-850));
   --text: light-dark(var(--grey-900), var(--grey-200));
-  --text-muted: light-dark(var(--grey-700), var(--grey-400));
+  --text-muted: light-dark(var(--grey-800), var(--grey-400));
   --bar: var(--grey-900);
   --bar-text: var(--grey-100);
 
-  /* fonts */
   --font: "Inter", system-ui, sans-serif;
   --weight-normal: 400;
   --weight-bold: 600;
   --size-small: 0.875rem;
+  --size-note: 1rem;
   --size-normal: 1.0625rem;
   --size-large: 1.25rem;
   --size-heading: 1.5rem;
   --size-title: clamp(2.75rem, 7.5vw, 4.75rem);
 
-  /* spacing */
   --space-xs: 0.25rem;
   --space-s: 0.5rem;
   --space-sm: 0.75rem;
@@ -48,7 +51,6 @@
   --space-xl: 2.5rem;
   --space-xxl: 4rem;
 
-  /* shapes */
   --radius: 4px;
   --line: 1px solid var(--text);
   --line-thick: 2px solid var(--text);
@@ -64,8 +66,6 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
-
-/* --- base --- */
 
 * {
   box-sizing: border-box;
@@ -129,10 +129,8 @@ h2 {
 .note {
   margin-top: var(--space-m);
   color: var(--text-muted);
-  font-size: var(--size-small);
+  font-size: var(--size-note);
 }
-
-/* --- header and footer --- */
 
 .bar {
   background: var(--bar);
@@ -173,7 +171,6 @@ h2 {
   gap: var(--space-s);
 }
 
-/* small button on a bar */
 .links .small {
   padding: var(--space-xs) var(--space-s);
   border: 1px solid var(--bar-text);
@@ -205,8 +202,6 @@ h2 {
   display: none;
 }
 
-/* --- presentation --- */
-
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -222,7 +217,6 @@ h1 {
   letter-spacing: -0.03em;
 }
 
-/* the title is a checklist */
 .tick {
   display: flex;
   align-items: center;
@@ -277,6 +271,7 @@ h1 {
 }
 
 .button {
+  min-width: 15.5rem; /* same size for all, larger than their texts */
   padding: var(--space-s) var(--space-l);
   border: var(--line-thick);
   border-radius: var(--radius);
@@ -321,8 +316,6 @@ h1 {
   margin-top: var(--space-xl);
 }
 
-/* --- features and downloads --- */
-
 section + section {
   padding-bottom: var(--space-xl);
 }
@@ -337,7 +330,6 @@ section + section {
   border-bottom: var(--line);
 }
 
-/* one card for each system */
 .cards {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -373,7 +365,10 @@ section + section {
   line-height: 1.4;
 }
 
-/* --- small screens --- */
+.license {
+  color: var(--text-muted);
+  font-size: var(--size-small);
+}
 
 @media (max-width: 52rem) {
   .hero {
@@ -382,14 +377,14 @@ section + section {
   }
 
   .button {
-    flex: 1 1 auto;
+    flex: 1 1 0;
   }
 
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cards li:last-child {
+  .cards li:first-child {
     grid-column: 1 / -1;
   }
 }
@@ -412,7 +407,6 @@ section + section {
     gap: var(--space-xs);
   }
 
-  /* the theme button on the right */
   footer .links {
     width: 100%;
     justify-content: space-between;

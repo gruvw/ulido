@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:go_router/go_router.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -7,15 +10,13 @@ import "package:ulido/view/navigation/routes.dart";
 import "package:ulido/view/page/collection/collection_page.dart";
 import "package:ulido/view/page/loading_page.dart";
 
-/// Displays an item on top of all the items containing it, up to the top-level list.
-///
-/// The stack of pages is the path of the item in the database, so going back
-/// always leads to the parent, no matter how the item was opened.
+/// The stack of pages is the path of the item in the database, so going back always leads to its
+/// parent, no matter how it was opened.
 class CollectionNavigator extends HookConsumerWidget {
   final String accountId;
   final String listId;
 
-  /// The opened item, or [listId] when the list itself is opened.
+  /// The same as [listId] when the list itself is opened.
   final String itemId;
 
   const CollectionNavigator({

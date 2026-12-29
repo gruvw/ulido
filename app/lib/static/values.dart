@@ -1,5 +1,9 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:ulido/model/data/collection_type.dart";
 import "package:ulido/model/data/orderings.dart";
+import "package:ulido/static/build_options.dart";
 
 abstract class CoreValues {
   static const databaseName = "ulido";
@@ -10,7 +14,7 @@ abstract class CoreValues {
 }
 
 abstract class UIValues {
-  static const applicationTitle = "Ulido";
+  static const applicationTitle = BuildOptions.applicationName;
 }
 
 abstract class DefaultValues {
@@ -21,6 +25,11 @@ abstract class DefaultValues {
   static const shouldStackDone = true;
   static const isDone = false;
   static const offlineAccountName = "offline_account";
+}
+
+abstract class AccountNameLimits {
+  static const minLength = 2;
+  static const maxLength = 20;
 }
 
 abstract class UIPlaceholders {

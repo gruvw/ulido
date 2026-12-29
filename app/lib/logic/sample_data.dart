@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:ulido/logic/action/account_actions.dart";
 import "package:ulido/logic/action/action_service.dart";
 import "package:ulido/logic/action/item_actions.dart";
@@ -5,8 +8,6 @@ import "package:ulido/logic/action/list_actions.dart";
 import "package:ulido/model/data/collection_type.dart";
 import "package:ulido/state/persistence/database/core/database.dart";
 
-/// Creates an account with lists of each type and nested items, for development.
-/// Does nothing if there is already an account.
 Future<void> createSampleData(Database db) async {
   if (await db.queries.getHomeAccountId() != null) return;
 

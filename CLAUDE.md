@@ -1,81 +1,93 @@
 # Ulido
 
-Offline-first Flutter application to manage nested lists. Currently fully offline, online accounts with collaboration and synchronization will come later.
+The documentation is the reference, and is part of these instructions:
 
-## Structure
+- @README.md: what Ulido is, the channels, how to build it, the structure and the architecture
+- @CONTRIBUTING.md: the commands, the checks, the rules of the code, the pull requests and the releases
+- @docs/roadmap.md: what is planned, including the server
+- @website/README.md: how the website works
 
-- `app`: the Flutter application. All the paths below are relative to it, and all the commands must be run from it, unless they start with `.github` or are at the root.
-- `website`: the website of `ulido.org`, in plain HTML, CSS and JavaScript without any library, in `public`. Its download links use the names of the files built by the scripts of `app/scripts/build`. Never copy a file of the application or of `docs` into it, use a symbolic link (see `website/README.md`). Deployed by `website.yaml`, only once there is a release.
-- `server`: the backend for the synchronization, will be added later.
-- The root only contains what is common: documentation, GitHub workflows, `flake.nix`.
-
-## Commands
-
-`nix develop` provides Flutter and the Android SDK.
-
-- `flutter pub run build_runner build`: generate the Drift code, after any change to the tables
-- `flutter gen-l10n`: generate the translations, after any change to the `.arb` files
-- `flutter run --dart-define=DEBUG_ERASE_DB=true --dart-define=DEBUG_SAMPLE_DATA=true`: start with a fresh database filled with sample data, see `BuildOptions`
-- `assets/icons/launcher/generate.py`: draws the logo and generates its images, never edit the images or the platform icons by hand (the next commands to run are in the file)
-- `flutter build web --release --no-web-resources-cdn`: always build the web version with this flag, otherwise it downloads its engine and a font from Google at startup
-- `flutter build <apk|linux|windows> --release`: build the dev channel, or another one with `ULIDO_CHANNEL=<beta|release>` (see `README.md`)
-- `flutter analyze` and `flutter test`: must pass before a change is done
-- `dart format lib test`
-
-## Architecture
-
-Drift, Riverpod (without code generation), go_router and Flutter Hooks. Follow the structure and style of [helping-hand](https://github.com/gruvw/helping-hand/tree/main/app) and [numly](https://github.com/gruvw/numly):
-
-- `lib/logic`: business logic, and the actions in `logic/action`
-- `lib/model`: data classes
-- `lib/state`: Drift database (`state/persistence`) and Riverpod providers
-- `lib/i18n`: translations
-- `lib/static`: constants, styles and build options
-- `lib/view`: UI only (`component`, `navigation`, `page`)
+This file only contains what the documentation does not say. All the paths are from the root of the repository.
 
 ## Rules
 
+### Project
+
+- **Never run `git commit`**, nor anything else that creates commits (merge, rebase, amend, revert, cherry-pick, tag), nor `git push`. This also applies to copies, temporary folders and tests, without any exception: git signs the commits of the user, which opens a window asking for their password. Suggest the message and the commands, the user is the one who commits. Never add an attribution, such as `Co-Authored-By`, to a commit or a pull request.
+- **Never repeat the documentation in this file**, point to it instead: a copy becomes outdated. What is useful to any contributor goes in the documentation, what only explains some code goes in a comment next to it, and only the rest comes here. When a change makes the documentation wrong, update it in the same change.
+- Treat this as a large-scale project with many contributors and users. Never assume, in the advice, the code, the documentation or the workflows, that a single person works on it.
+- Fix the warnings of the tools (`flutter analyze`, ShellCheck, actionlint) instead of ignoring them. An exception must be rare, limited to the smallest part possible, and always say why next to it.
+- When given a rule or a correction, look for every place of the project it applies to, and fix them all, before saying it is done. Never fix only the place it was about.
+
+### Documentation
+
+- Write short and simple sentences, a few words in parentheses are often enough. Every mention of a file is a link to it.
+- The beginning of the README is for everyone, and it gets more technical further down. It is written as if Ulido had already been released many times.
+- The README has the basics, and `CONTRIBUTING.md` what is only needed to contribute. Never write the same thing in both.
+
+### Channels
+
+- **Dev is always the default, in the code, the icons and the scripts.** Only check for `release` explicitly, never use it as the "otherwise" case: a mistake must give a dev build, not a wrong release.
+- The names and the ids of the channels are only in `app/scripts/channel.sh`.
+- In the names of files and builds, the channel comes before the platform, such as `ulido-beta-web`.
+- When a single file can work on several processors, such as the APK, never split it: the users should not have to know which one they need.
+
+### Commands
+
+- Always run `flutter`, `dart` and the scripts with `nix develop -c <command>`, never with the Flutter of the system: another version writes the generated code differently, and changes files that have nothing to do with the work.
+- The only exception is `app/scripts/build/linux.sh`, as its result would only work on this computer: run it in an Ubuntu container, with the same version of Flutter.
+- Never use `flutter build` directly, only the build scripts: the application would not know its channel.
+- All the checks of `CONTRIBUTING.md` must pass before a change is done. After changing a workflow, also run `nix shell nixpkgs#actionlint nixpkgs#shellcheck -c actionlint`.
+
+### Code
+
+- Follow the structure and style of [helping-hand](https://github.com/gruvw/helping-hand/tree/main/app) and [numly](https://github.com/gruvw/numly), with Flutter Hooks, and Riverpod without code generation.
+- Get the external tools from a package manager (Nix, Go, npm, the system). Only download one by hand, with a fixed version and its checksum, if there is no other way.
+- The YAML files end with `.yaml`, except when a tool requires `.yml`.
+- On the website, the external links open in a new tab, except the downloads.
+- Never edit the images of the logo or the platform icons by hand, they are generated by `tools/generate_icons.dart`. To show the icon somewhere, use `ulido_rounded.png`: `favicon.svg` is only for the browser tabs.
+
+### Comments
+
+- Only comment what the code can't show: the reason for a non-obvious choice, an outside constraint or limit, something surprising, or what breaks if it changes. Otherwise, add no comment.
+- Use one or two short sentences in plain words.
+- If a comment has to explain what the code does, try to improve the names or structure instead.
+- Describe the code as it is now, not the change you just made.
+- Don't guess at reasons. Update any comment your change makes wrong.
+
 ### Data
 
-- The Drift database is the single source of truth. The UI only reacts to it through Riverpod providers, never keep a copy of the data elsewhere.
-- Lists and items are in the same `item` table, a tree with `parent_id` (empty for the top-level lists). The additional attributes of the top-level lists are in `list_properties`.
-- Ids are UUIDv7 generated on the device (`generateId`), the same id is used everywhere, including by the future server.
+- Every change to the user data is a `DataAction`, executed by `ActionService.run`. The settings of the device, in `kvs`, are the only thing that the UI can write directly.
+- What only exists for the top-level lists goes in the `list_properties` table, not in `item`.
 - No data migration for now, there are no real users: change the tables directly and keep `schemaVersion` at 1. Local databases created before the change must be erased with `DEBUG_ERASE_DB`.
-
-### Logic
-
-- Keep the UI code free of business logic, it belongs in `lib/logic`.
-- Every change to the user data is a `DataAction`, executed by `ActionService.run`. Never write to the database from the UI (the settings of the device, in `kvs`, are the only exception).
-
-### Web addresses
-
-- `web.ulido.org` is the web version and `beta-web.ulido.org` its beta. Never change them: the browsers store the data by address, the users would lose their lists.
-- They are hosted on Cloudflare Workers as static files (`cloudflare/wrangler.jsonc`, `web/_headers`), only deployed by the workflows (`app.yaml` and `beta.yaml`).
-- `ulido.org` is reserved for the website, never host the application on it.
-
-### Texts
-
-- Never hardcode texts displayed to the user: add them to all the `.arb` files (English and French) and use `context.l10n`.
 
 ### Navigation
 
-- The routes are based on the data: when what is displayed gets deleted, the router leaves it automatically for what contained it. Pages must not navigate by themselves after a deletion.
+- When what is displayed gets deleted, the router goes back by itself to what contained it, even if someone else deleted it. The pages must not do it too.
 - The URL only contains the account, the list and the opened item (if any): `/accounts/<account>/<list>/<item>`. Never put the full path of items in it, it could exceed the maximum URL length. The items in between come from the database.
+
+### Web addresses
+
+- Never change `web.ulido.org` and `beta-web.ulido.org`: the browsers store the data by address, the users would lose their lists.
+- `ulido.org` is reserved for the website, never host the application on it. Its download links use the names of the files built by `app/scripts/build`.
+- Never deploy by hand, only the workflows do it.
 
 ### GitHub workflows
 
-- Three channels with different ids and data: `dev.yaml` builds dev for pull requests, `beta.yaml` builds beta on `main` and updates the `beta` pre-release, and `release.yaml` is started manually to create a draft release. They all use `check.yaml` and `build.yaml`, do not repeat their steps. The commands of each platform are in `app/scripts/build`, not in the workflow.
+- `dev.yaml`, `beta.yaml` and `release.yaml` all use `check.yaml` and `build.yaml`, do not repeat their steps. The commands of each platform are in `app/scripts`, not in the workflows.
 - The private keys are only used to sign finished APKs, in jobs that do not run any code of the project (no build, no test, no package). The same goes for the Cloudflare token.
 - `dev.yaml` must always run and end with its `ready` job, the only check required to merge. Never filter it with `paths`, the pull requests would be stuck.
-- `dev.yaml` must not use any secret. The beta key and the Cloudflare token are secrets of the repository, the release key is a secret of the protected `release` environment, never of the repository. The public certificates of the Android keys are in `android/keys`, never change them.
+- `dev.yaml` must not use any secret. The beta key and the Cloudflare token are secrets of the repository, the release key is a secret of the protected `release` environment, never of the repository. The public certificates of the Android keys are in `app/android/keys`, never change them.
 - Never use the `pull_request_target` trigger: it gives the secrets to the code of forks.
 
 ### Future synchronization
 
-Not implemented, but the design must stay ready for it:
+Make every change as if the server was coming next, see "Backend Server" in `docs/roadmap.md`. The actions are what will be sent to it, in the order they were made: each one will be added to a queue in the same transaction as its local change, and a service running in parallel will send the queue and apply the answers (without adding them to the queue).
 
-- Running an action will apply it locally right away and, in the same transaction, add it to a queue of changes to send to the server.
-- A service running in parallel will send the queue to the server, and apply the answers to the local database.
-- The server handles the conflict resolution.
-- The server must not trust the ids it receives: only accept valid UUIDs, refuse to create an id that already exists, and check the permissions on every action (knowing an id never gives access).
-- The data of offline accounts must never leave the device.
+So, for anything that touches the data:
+
+- **Keep the actions small and precise.** "Tick this item" can be combined with someone else renaming it, "replace this item" would erase their change.
+- **Put everything in the action**, including the generated ids and the current time: it has to give the same result here, on the server and on the other devices.
+- **Expect the target to be gone.** Someone else may have deleted the list in the meantime, the action must then do nothing. Use transactions to be safe.
+- **Generate the ids on the device**, as UUIDv7 (`generateId`). They are the same everywhere, so nothing has to be renamed after a synchronization. The server will only accept valid ones, and refuse the ones that already exist.
+- **Separate the data from the settings.** What belongs to an account is synchronized to the account, different from what belongs to the list or to the item. Decide which one it is for each new feature.

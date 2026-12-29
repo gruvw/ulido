@@ -1,13 +1,9 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:ulido/logic/action/data_action.dart";
 import "package:ulido/state/persistence/database/core/database.dart";
 
-/// Executes the actions on the local database, the UI then reacts to the changed data.
-///
-/// This is the entry point for the synchronization of online accounts:
-/// - [run] will also add the action to the queue of changes to send to the
-///   server, in the same transaction (never for offline accounts, their data
-///   must stay on the device).
-/// - changes received from the server will be applied without being queued.
 class ActionService {
   final Database _db;
 

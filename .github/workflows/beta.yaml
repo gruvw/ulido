@@ -1,6 +1,5 @@
 name: Beta
 
-# for everything merged on main
 on:
   push:
     branches: [main]
@@ -49,7 +48,7 @@ jobs:
           name: ulido-beta-android
           path: dist/Ulido-beta.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
 
   # the "beta" pre-release always has the files of the last merge, at the same links
   publish:
@@ -69,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           NOTES: |
-            The latest state of Ulido, updated automatically.
+            The latest state of Ulido, updated automatically from the `main` branch.
 
             **Use it for testing purposes only, do not store valuable data in it.**
 
@@ -82,11 +81,11 @@ jobs:
           if gh release view beta > /dev/null; then
             gh api --silent --method PATCH "repos/$GH_REPO/git/refs/tags/beta" -f sha="$GITHUB_SHA" -F force=true
           else
-            gh release create beta --prerelease --target "$GITHUB_SHA" --title "Ulido beta" --notes "$NOTES"
+            gh release create beta --prerelease --target "$GITHUB_SHA" --title "Ulido Beta" --notes "$NOTES"
           fi
 
           gh release upload beta dist/*/* --clobber
-          gh release edit beta --notes "$NOTES"
+          gh release edit beta --title "Ulido Beta" --notes "$NOTES"
 
   deploy:
     needs: build

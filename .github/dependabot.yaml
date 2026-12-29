@@ -1,0 +1,32 @@
+# Opens a pull request each month with the new versions, everything else is updated by hand
+# Flutter is not included, see "Update Flutter" in CONTRIBUTING.md
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    # wait before using a new version, malicious ones are usually found in the first days
+    cooldown:
+      default-days: 7
+    # a single pull request for all of them
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+
+  # Wrangler, the tool that puts the web version and the website online
+  - package-ecosystem: npm
+    directory: /.github/actions/deploy
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      wrangler:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

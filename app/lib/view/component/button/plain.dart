@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:material_ui/material_ui.dart";
 import "package:ulido/static/layouts.dart";
 import "package:ulido/static/styles/ui_colors.dart";
@@ -27,7 +30,7 @@ class PlainButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OutlinedButton(
-      // Button disabled when onPressed is null
+      // Flutter shows a button without callback as disabled
       onPressed: enabled ? (onPressed ?? () {}) : null,
       style: OutlinedButton.styleFrom(
         foregroundColor: foregroundColor, // used for splash color
@@ -44,19 +47,14 @@ class PlainButton extends StatelessWidget {
         ),
         side: BorderSide(
           width: ButtonLayout.borderWidth,
-          style: borderColor == backgroundColor
-              ? BorderStyle.none
-              : BorderStyle.solid,
-          color: enabled
-              ? borderColor
-              : borderColor.withValues(alpha: UIColors.disabledOpacity),
+          style: borderColor == backgroundColor ? BorderStyle.none : BorderStyle.solid,
+          color: enabled ? borderColor : borderColor.withValues(alpha: UIColors.disabledOpacity),
         ),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(
             Radius.circular(ButtonLayout.borderRadius),
           ),
         ),
-        // Reset material padding and boxes
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),

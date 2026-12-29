@@ -1,6 +1,8 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:uuid/uuid.dart";
 
-/// Generates a unique id on the device, so that data can be created offline.
-///
-/// UUIDv7 are ordered by creation time, which is efficient to index in databases.
+/// Generated on the device, to create data offline. UUIDv7 are ordered by creation time, which
+/// databases index efficiently.
 String generateId() => const Uuid().v7();
