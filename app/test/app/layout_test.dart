@@ -138,4 +138,5 @@ Future<void> _openEverything(WidgetTester tester, AppLocalizations l10n) async {
 
   await open(AppRoutes.about.path);
   await tapText(l10n.copyButton);
+  await tapText(l10n.aboutLicenses);
 }

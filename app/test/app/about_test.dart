@@ -73,5 +73,10 @@ void main() {
     expect(text(licenses.first), contains("GNU AFFERO GENERAL PUBLIC LICENSE"));
     expect(text(licenses.first), contains("Microsoft Visual C++ runtime"));
     expect(text(licenses.last), contains("SIL OPEN FONT LICENSE"));
+
+    final paragraphs = licenses.first.paragraphs.map((p) => p.text);
+    expect(paragraphs, contains("Additional terms"));
+    expect(paragraphs, contains("• clearly identify it as a modified version,"));
+    expect(text(licenses.first), isNot(contains("](")));
   });
 }

@@ -38,6 +38,7 @@ class Application extends HookConsumerWidget {
       theme: ThemeData(
         fontFamily: UITexts.fontFamily,
         colorScheme: UIThemes.colorScheme,
+        listTileTheme: UIThemes.listTileTheme,
         textSelectionTheme: UIThemes.textSelectionTheme,
         visualDensity: VisualDensity.compact,
       ),

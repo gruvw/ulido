@@ -51,6 +51,7 @@ Nix gets the new versions a few days late, wait for it to have the one you want.
 - Never write the texts of the application directly in the code: add them to all the [`.arb` files](app/lib/i18n/l10n/arb), and use `context.l10n`.
 - Add each new page, menu and window to [`layout_test.dart`](app/test/app/layout_test.dart): it checks that the texts fit on small screens and with a larger text, in all the languages.
 - Give a name to the numbers that are not obvious, and write each value in a single place. If it also appears in a text, give it to the text (`{min}` in the `.arb` files).
+- Only add a package if it is necessary, and if its license is compatible with [ours](LICENSE) and its [additional terms](ADDITIONAL_TERMS.md): MIT, BSD or Apache 2.0, but not GPL or AGPL.
 - The scripts that only concern the application go in [`app/scripts`](app/scripts) (builds and launch tests), and the programs that concern more than the application in [`tools`](tools). A tool is a single Dart file without dependencies, and only shows how to use it when run without an option.
 - Use shell scripts to run commands one after the other, and Dart as soon as there is logic. Do not add another language unnecessarily.
 

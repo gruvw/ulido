@@ -19,6 +19,11 @@ abstract class UIThemes {
     surfaceContainerHighest: UIColors.none,
   );
 
+  // otherwise the primary color of the scheme, which is the one of the background
+  static const listTileTheme = ListTileThemeData(
+    selectedColor: UIColors.primary,
+  );
+
   static const textSelectionTheme = TextSelectionThemeData(
     cursorColor: UIColors.primary,
     selectionColor: UIColors.selection,

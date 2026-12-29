@@ -23,7 +23,7 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
     - [x] Show the copyright notice: "Copyright © 2023 Ulido contributors, https://ulido.org"
     - [x] Show the license, with a link to the source code
 - [ ] Write the full roadmap from notes and github issues
-- [ ] Check the whole light color theme: uniform colors
+- [ ] Use the proper way to theme the app (not my custom way with workarounds and duplicated values), and check the whole light color theme: uniform colors
 - [ ] Make (or check that) offline account names are only for display and are using an underlying unique id (maybe relax their requirements to allow for spaces and capitals for example) could also rename it to something else than "account" name if that is missleading, make it called username on the online accounts and start with an indicative prefix @
 - [ ] Check the new SQLite database and the go_router navigation
 

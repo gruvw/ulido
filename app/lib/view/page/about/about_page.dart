@@ -104,11 +104,17 @@ class AboutPage extends ConsumerWidget {
                 AboutLink(
                   icon: UIIcons.licenses,
                   text: l10n.aboutLicenses,
-                  onPressed: () => showLicensePage(
-                    context: context,
-                    applicationName: UIValues.applicationTitle,
-                    applicationVersion: version,
-                    applicationLegalese: UIValues.copyright,
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => SelectionArea(
+                        child: LicensePage(
+                          applicationName: UIValues.applicationTitle,
+                          applicationVersion: version,
+                          applicationLegalese: UIValues.copyright,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ],

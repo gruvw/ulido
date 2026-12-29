@@ -28,6 +28,7 @@ class TileButton extends StatelessWidget {
       style: TextButton.styleFrom(
         foregroundColor: UIColors.primary,
         padding: padding,
+        shape: const RoundedRectangleBorder(),
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),

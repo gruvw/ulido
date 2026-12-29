@@ -29,7 +29,10 @@ class AboutLink extends StatelessWidget {
           thickness: DrawerLayout.tileDividerWidth,
         ),
         TileButton(
-          padding: const EdgeInsets.symmetric(vertical: DrawerLayout.tileVerticalPadding),
+          padding: const EdgeInsets.symmetric(
+            vertical: DrawerLayout.tileVerticalPadding,
+            horizontal: DrawerLayout.tileHorizontalPadding,
+          ),
           leading: Icon(icon, color: UIColors.primary),
           content: Text(text, style: UITexts.normal),
           onPressed: onPressed,
