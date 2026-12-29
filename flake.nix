@@ -68,6 +68,7 @@
           pkgs.curl
           pkgs.git
           pkgs.go
+          pkgs.gh
           pkgs.squashfsTools
           pkgs.resvg
           pkgs.oxipng

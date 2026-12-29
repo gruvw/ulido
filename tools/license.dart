@@ -3,7 +3,9 @@
 
 /// Checks that the source files have the license at the top, or adds it.
 ///
-/// Usage, from anywhere: dart tools/license.dart <--check|--add>
+/// Usage: `dart tools/license.dart <--check|--add>`
+///
+/// Needs git, to know which files belong to the project.
 
 library;
 

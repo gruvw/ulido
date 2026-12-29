@@ -1,0 +1,27 @@
+name: Check web deployment
+
+# after each deployment, and every week, as Cloudflare can also change something in between
+# does not have the token of the deployment, as it runs code of the project
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: beta or release
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check the web version online
+        env:
+          ULIDO_CHANNEL: ${{ inputs.channel }}
+          GH_TOKEN: ${{ github.token }}
+        run: app/scripts/check_web_deployment.sh

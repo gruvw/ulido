@@ -52,8 +52,9 @@ Nix gets the new versions a few days late, wait for it to have the one you want.
 - Add each new page, menu and window to [`layout_test.dart`](app/test/app/layout_test.dart): it checks that the texts fit on small screens and with a larger text, in all the languages.
 - Give a name to the numbers that are not obvious, and write each value in a single place. If it also appears in a text, give it to the text (`{min}` in the `.arb` files).
 - Only add a package if it is necessary, and if its license is compatible with [ours](LICENSE) and its [additional terms](ADDITIONAL_TERMS.md): MIT, BSD or Apache 2.0, but not GPL or AGPL.
-- The scripts that only concern the application go in [`app/scripts`](app/scripts) (builds and launch tests), and the programs that concern more than the application in [`tools`](tools). A tool is a single Dart file without dependencies, and only shows how to use it when run without an option.
-- Use shell scripts to run commands one after the other, and Dart as soon as there is logic. Do not add another language unnecessarily.
+- The scripts that only concern the application go in [`app/scripts`](app/scripts) (builds, launch tests, check of the web deployment), and the programs that concern more than the application in [`tools`](tools). A tool is a single Dart file that only uses the standard library.
+- Use shell scripts to run commands one after the other, and Dart as soon as there is logic. Run without any option, a Dart program only shows how to use it. Do not add another language unnecessarily.
+- Scripts and programs have to work from any folder. Write their usage from the root of the repository.
 
 ## Pull requests
 
@@ -82,4 +83,4 @@ By contributing, you agree to license your changes under the [license](LICENSE) 
 Releases are **only made by the core maintainers** of the repository. Please do not change the version in your pull request.
 
 Bump the version in [`app/pubspec.yaml`](app/pubspec.yaml) with a pull request (the number after the `+` must always increase, Android uses it to know which version is newer).
-Once it is merged, start the "Release" workflow ([`release.yaml`](.github/workflows/release.yaml)) from the [Actions tab](https://github.com/gruvw/ulido/actions/workflows/release.yaml). It creates a draft release on GitHub with the application built for all the platforms, to be reviewed and published.
+Once it is merged, start the "Draft release" workflow ([`draft-release.yaml`](.github/workflows/draft-release.yaml)) from the [Actions tab](https://github.com/gruvw/ulido/actions/workflows/draft-release.yaml). It creates a draft release on GitHub with the application built for all the platforms, to be reviewed and published.

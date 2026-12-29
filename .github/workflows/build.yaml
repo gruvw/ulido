@@ -50,7 +50,7 @@ jobs:
         id: build
         shell: bash
         run: |
-          # without the architecture: linux-x64 and linux-arm64 both use linux.sh
+          # without the architecture: linux-x64 and linux-arm64 both use build/linux.sh
           app/scripts/build/"${PLATFORM%%-*}".sh
 
           # the artifact must have the same suffix as the files it contains
@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: app/scripts/launch_test/"${PLATFORM%%-*}".sh
 
-      - name: Upload
+      - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
           name: ulido-${{ inputs.channel }}-${{ matrix.platform }}${{ steps.build.outputs.suffix }}

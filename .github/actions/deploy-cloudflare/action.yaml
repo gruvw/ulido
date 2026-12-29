@@ -1,5 +1,5 @@
-name: Deploy
-description: Put static files online on Cloudflare, needs the repository to be checked out
+name: Deploy to Cloudflare
+description: Put static files online, needs the repository to be checked out
 
 inputs:
   config:
@@ -28,7 +28,8 @@ runs:
       shell: bash
       run: npm ci --ignore-scripts --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
 
-    # Wrangler publishes what the symbolic links point to, which must never be a file of the runner
+    # Wrangler publishes the content that the symbolic links point to: one that leaves the repository
+    # could put any file of the machine online, even the ones that contain the tokens
     - name: Check symbolic links
       shell: bash
       run: |

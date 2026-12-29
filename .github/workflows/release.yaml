@@ -1,8 +1,10 @@
 name: Release
 
-# for the version of app/pubspec.yaml, the draft release then has to be reviewed and published on GitHub
+# when the draft made by draft-release.yaml is published
+# only the web version has to be put online, the others are downloaded from the release itself
 on:
-  workflow_dispatch:
+  release:
+    types: [released]
 
 permissions:
   contents: read
@@ -11,91 +13,10 @@ concurrency:
   group: release
 
 jobs:
-  version:
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.version.outputs.tag }}
-      previous: ${{ steps.version.outputs.previous }} # empty for the first release
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Read version
-        id: version
-        working-directory: app
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(sed -n 's/^version: *//p' pubspec.yaml)
-          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$ ]]; then
-            echo "::error::The version in pubspec.yaml must look like 1.2.3+4, not '$version'"
-            exit 1
-          fi
-          name=${version%+*}
-          code=${version#*+}
-
-          tags=$(git ls-remote --tags origin "v$name")
-          if [ -n "$tags" ]; then
-            echo "::error::Version $name is already released, update it in pubspec.yaml"
-            exit 1
-          fi
-
-          # the pre-releases, like the beta, do not count
-          previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')
-          if [ -n "$previous" ]; then
-            git fetch --quiet --depth 1 origin tag "$previous"
-            previous_code=$(git show "$previous:app/pubspec.yaml" | sed -n 's/^version: .*+//p')
-            if [ "$code" -le "${previous_code:-1}" ]; then
-              echo "::error::The number after the + in pubspec.yaml must be higher than ${previous_code:-1}, the one of $previous"
-              exit 1
-            fi
-          fi
-
-          echo "tag=v$name" >> "$GITHUB_OUTPUT"
-          echo "previous=$previous" >> "$GITHUB_OUTPUT"
-
-  check:
-    needs: version
-    uses: ./.github/workflows/check.yaml
-
-  build:
-    needs: check
-    uses: ./.github/workflows/build.yaml
+  deploy-web-app:
+    uses: ./.github/workflows/deploy-web-app.yaml
     with:
       channel: release
-
-  release:
-    needs: [version, build]
-    runs-on: ubuntu-latest
-    environment: release # holds the signing key, only after approval
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Download builds
-        uses: actions/download-artifact@v8
-        with:
-          pattern: ulido-release-*
-          path: dist
-          merge-multiple: true
-
-      - name: Sign APK
-        uses: ./.github/actions/sign-apk
-        with:
-          apk: dist/Ulido-unsigned.apk
-          certificate: app/android/keys/release.crt
-          key: ${{ secrets.ANDROID_RELEASE_KEY }}
-
-      # the tag is created when the release is published
-      - name: Create draft release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.version.outputs.tag }}
-          PREVIOUS: ${{ needs.version.outputs.previous }}
-        run: |
-          # the changes since the last release, not since the beta
-          gh release create "$TAG" dist/* --draft --target "$GITHUB_SHA" --title "Ulido $TAG" \
-            --notes "**TODO: write release notes**" \
-            --generate-notes ${PREVIOUS:+--notes-start-tag "$PREVIOUS"}
+      tag: ${{ github.event.release.tag_name }}
+    secrets:
+      cloudflare-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}

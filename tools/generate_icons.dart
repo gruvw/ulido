@@ -6,8 +6,10 @@
 /// The default icons are the ones of dev and beta. The release has its own, with the reversed
 /// colors, in the files and folders with "release" in their name.
 ///
-/// Usage, from anywhere: `dart tools/generate_icons.dart --write`, needs resvg and oxipng. Then, from
-/// app: `dart run flutter_native_splash:create`
+/// Usage: `dart tools/generate_icons.dart --write`
+///
+/// Needs resvg and oxipng. The splash screens are then made from these images, by running from app:
+/// `dart run flutter_native_splash:create`
 library;
 
 import "dart:convert";

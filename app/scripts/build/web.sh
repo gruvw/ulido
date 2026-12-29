@@ -8,6 +8,14 @@ source "$(dirname "$0")/common.sh"
 # --no-web-resources-cdn: otherwise the application downloads its engine and a font from Google at startup
 flutter build web --release --no-web-resources-cdn "${dart_defines[@]}"
 
+# Flutter has several engines, only this one is used, see web/flutter_bootstrap.js
+mv build/web/canvaskit build/web/engines
+mkdir build/web/canvaskit
+mv build/web/engines/canvaskit.{js,wasm} build/web/canvaskit
+rm -r build/web/engines
+# never requested: flutter_bootstrap.js already contains flutter.js, and service_worker.js is ours
+rm -f build/web/{flutter.js,flutter.js.map,flutter_service_worker.js}
+
 # .bak: macOS and Linux do not have the same sed, this is the only way that works on both
 sed -i.bak "s/Ulido Dev/$title/" build/web/{index.html,manifest.json}
 rm build/web/*.bak
@@ -17,6 +25,9 @@ if [ "$ULIDO_CHANNEL" = "release" ]; then
   cp build/web/icons_release/* build/web/icons
 fi
 rm -r build/web/icons_release
+
+# last, as it reads all the files
+dart scripts/build/service_worker.dart build/web
 
 folder=$(mktemp -d)
 trap 'rm -rf "$folder"' EXIT

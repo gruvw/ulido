@@ -52,6 +52,7 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
 - [ ] Fixed width input text modals, with option to expand note for writing
 
 - [ ] Add a bug report link to github issues on the app
+- [ ] Have an expandable beta downloads section on the website (with a warning)
 - [ ] Search items
     - [ ] Tolerant to typing mistakes (fuzzy finding?) bold excerpt
     - [ ] List/item scoped searches

@@ -1,9 +1,9 @@
 // Copyright © 2023 Ulido contributors, https://ulido.org
 // Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
 
-/// Opens the web version in Chrome, used by web.sh.
+/// Opens the web version in Chrome, used by launch_test/web.sh.
 ///
-/// Usage: `dart web.dart <folder of the web version>`
+/// Usage: `dart app/scripts/launch_test/web.dart <folder of the web version>`
 library;
 
 import "dart:convert";
@@ -19,6 +19,12 @@ const contentTypes = {
 const maxStartSeconds = 90;
 
 Future<void> main(List<String> arguments) async {
+  if (arguments.length != 1) {
+    stderr.writeln("Usage: dart app/scripts/launch_test/web.dart <folder of the web version>");
+    exitCode = 64; // wrong usage of a command
+    return;
+  }
+
   final server = await serve(arguments.single);
   final address = "http://${server.address.host}:${server.port}";
   final profile = Directory.systemTemp.createTempSync();
@@ -35,17 +41,13 @@ Future<void> main(List<String> arguments) async {
   );
 
   final control = await controlAddress(chrome);
+  final page = await Page.connect(control);
 
-  // without any account in the database, the application goes to the page to create one
-  final hasStarted = await waitForPage(control, "$address/authenticate");
-  if (hasStarted && hasTables(profile)) {
-    stdout.writeln("The application starts");
+  final error = await test(page, server, address, profile);
+  if (error == null) {
+    stdout.writeln("The application starts, with and without a connection");
   } else {
-    stderr.writeln(
-      hasStarted
-          ? "The application did not create its tables"
-          : "The application did not load its database",
-    );
+    stderr.writeln(error);
     exitCode = 1;
   }
 
@@ -57,6 +59,30 @@ Future<void> main(List<String> arguments) async {
 
   await server.close(force: true);
   profile.deleteSync(recursive: true);
+}
+
+/// Returns what does not work, or `null`.
+Future<String?> test(Page page, HttpServer server, String address, Directory profile) async {
+  // without any account in the database, the application goes to the page to create one
+  final firstPage = "$address/authenticate";
+
+  if (!await page.waitFor("location.href === '$firstPage'")) {
+    return "The application did not load its database";
+  }
+  if (!hasTables(profile)) return "The application did not create its tables";
+
+  if (!await page.waitFor("navigator.serviceWorker.ready.then(() => true)")) {
+    return "The application did not save its files to work without a connection";
+  }
+
+  await server.close(force: true);
+  // a new page: the address is already the one expected
+  await page.open("about:blank");
+  await page.open(address);
+
+  return await page.waitFor("location.href === '$firstPage'")
+      ? null
+      : "The application does not start without a connection";
 }
 
 Future<HttpServer> serve(String folder) async {
@@ -102,19 +128,55 @@ Future<Uri> controlAddress(Process chrome) async {
   throw StateError("Chrome did not start");
 }
 
-Future<bool> waitForPage(Uri control, String address) async {
-  final client = HttpClient();
-  final pagesAddress = control.replace(scheme: "http", path: "/json");
+/// A page of Chrome, see https://chromedevtools.github.io/devtools-protocol
+class Page {
+  final WebSocket _socket;
+  final Stream<Map<String, dynamic>> _messages;
+  var _lastId = 0;
 
-  for (var i = 0; i < maxStartSeconds; i++) {
-    await Future<void>.delayed(const Duration(seconds: 1));
+  Page._(this._socket)
+    : _messages = _socket
+          .map((message) => jsonDecode(message as String) as Map<String, dynamic>)
+          .asBroadcastStream();
 
-    final response = await (await client.getUrl(pagesAddress)).close();
-    final pages = jsonDecode(await response.transform(utf8.decoder).join()) as List;
-    if (pages.any((page) => (page as Map)["url"] == address)) return true;
+  static Future<Page> connect(Uri control) async {
+    final client = HttpClient();
+    final request = await client.getUrl(control.replace(scheme: "http", path: "/json"));
+    final response = await (await request.close()).transform(utf8.decoder).join();
+    client.close();
+
+    final targets = (jsonDecode(response) as List).cast<Map<String, dynamic>>();
+    final page = targets.firstWhere((target) => target["type"] == "page");
+
+    return Page._(await WebSocket.connect(page["webSocketDebuggerUrl"] as String));
   }
 
-  return false;
+  Future<void> open(String address) => _send("Page.navigate", {"url": address});
+
+  /// Waits until [condition], in JavaScript, is true.
+  Future<bool> waitFor(String condition) async {
+    final end = DateTime.now().add(const Duration(seconds: maxStartSeconds));
+
+    while (DateTime.now().isBefore(end)) {
+      final answer = await _send("Runtime.evaluate", {
+        "expression": condition,
+        "awaitPromise": true,
+      }).timeout(end.difference(DateTime.now()), onTimeout: () => const {});
+
+      if (answer case {"result": {"result": {"value": true}}}) return true;
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+
+    return false;
+  }
+
+  Future<Map<String, dynamic>> _send(String method, Map<String, Object> parameters) {
+    final id = ++_lastId;
+    final answer = _messages.firstWhere((message) => message["id"] == id);
+    _socket.add(jsonEncode({"id": id, "method": method, "params": parameters}));
+
+    return answer;
+  }
 }
 
 /// Chrome keeps the database in a normal file of its profile, where SQLite writes the definition of

@@ -22,6 +22,7 @@ This file only contains what the documentation does not say. All the paths are f
 ### Documentation
 
 - Write short and simple sentences, a few words in parentheses are often enough. Every mention of a file is a link to it.
+- Here and in the comments, name a script with its folder, such as `build/web.sh` or `launch_test/web.sh`: several have the same name.
 - The beginning of the README is for everyone, and it gets more technical further down. It is written as if Ulido had already been released many times.
 - The README has the basics, and `CONTRIBUTING.md` what is only needed to contribute. Never write the same thing in both.
 
@@ -55,6 +56,7 @@ This file only contains what the documentation does not say. All the paths are f
 - If a comment has to explain what the code does, try to improve the names or structure instead.
 - Describe the code as it is now, not the change you just made.
 - Don't guess at reasons. Update any comment your change makes wrong.
+- Each Dart program, and each script that takes arguments, starts with a comment that says what it does, the command to run it in one line, and the programs it needs. The details of the options are only in the message that it shows when run without any.
 - Before finishing, read each new comment again on its own: it must not mislead, and must be clear to someone who does not know the change.
 
 ### Data
@@ -76,7 +78,7 @@ This file only contains what the documentation does not say. All the paths are f
 
 ### GitHub workflows
 
-- `dev.yaml`, `beta.yaml` and `release.yaml` all use `check.yaml` and `build.yaml`, do not repeat their steps. The commands of each platform are in `app/scripts`, not in the workflows.
+- `dev.yaml`, `beta.yaml` and `draft-release.yaml` all use `check.yaml` and `build.yaml`, do not repeat their steps. The commands of each platform are in `app/scripts`, not in the workflows.
 - The private keys are only used to sign finished APKs, in jobs that do not run any code of the project (no build, no test, no package). The same goes for the Cloudflare token.
 - `dev.yaml` must always run and end with its `ready` job, the only check required to merge. Never filter it with `paths`, the pull requests would be stuck.
 - `dev.yaml` must not use any secret. The beta key and the Cloudflare token are secrets of the repository, the release key is a secret of the protected `release` environment, never of the repository. The public certificates of the Android keys are in `app/android/keys`, never change them.

@@ -20,7 +20,7 @@ updates:
 
   # Wrangler, the tool that puts the web version and the website online
   - package-ecosystem: npm
-    directory: /.github/actions/deploy
+    directory: /.github/actions/deploy-cloudflare
     schedule:
       interval: monthly
     cooldown:

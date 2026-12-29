@@ -5,7 +5,8 @@
 
 # Channel of the application, for the other scripts, not to be run by itself
 # The only place with the names and the ids, the platforms only know the ones of dev, as default values
-# Usage, from anywhere: ULIDO_CHANNEL=<dev|beta|release> app/scripts/<build|launch_test>/<platform>.sh (dev by default)
+#
+# Usage: ULIDO_CHANNEL=<dev|beta|release> app/scripts/build/<platform>.sh
 
 set -euo pipefail
 
