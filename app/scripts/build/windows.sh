@@ -5,7 +5,7 @@
 
 source "$(dirname "$0")/common.sh"
 
-flutter build windows --release --dart-define=ULIDO_NAME="$title"
+flutter build windows --release "${dart_defines[@]}"
 
 # the runtime of Visual C++ is not installed on all computers, CMake has to add it
 ls build/windows/x64/runner/Release/{msvcp140,vcruntime140,vcruntime140_1}.dll

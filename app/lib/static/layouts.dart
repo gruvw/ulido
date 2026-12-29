@@ -96,3 +96,12 @@ abstract class DrawerLayout {
 
   static const sectionSpacing = 20.0;
 }
+
+abstract class AboutPageLayout {
+  static const maxWidth = 500.0;
+  static const padding = 20.0;
+  static const sectionSpacing = 24.0;
+
+  static const detailVerticalPadding = 3.0;
+  static const detailLabelWidth = 120.0;
+}

@@ -17,6 +17,7 @@ import "package:ulido/static/styles/icons/ui_icons.dart";
 import "package:ulido/static/styles/ui_colors.dart";
 import "package:ulido/static/styles/ui_text.dart";
 import "package:ulido/static/values.dart";
+import "package:ulido/view/component/button/tile.dart";
 import "package:ulido/view/component/dialog/deletion_dialog.dart";
 import "package:ulido/view/component/dialog/text_dialog.dart";
 import "package:ulido/view/component/feedback/dialogs.dart";
@@ -24,7 +25,6 @@ import "package:ulido/view/component/feedback/empty.dart";
 import "package:ulido/view/navigation/routes.dart";
 import "package:ulido/view/page/lists/drawer/account_tile.dart";
 import "package:ulido/view/page/lists/drawer/drawer_section.dart";
-import "package:ulido/view/page/lists/drawer/tile_button.dart";
 
 class AccountsDrawer extends ConsumerWidget {
   final String selectedAccountId;
@@ -165,6 +165,14 @@ class AccountsDrawer extends ConsumerWidget {
                   builder: (_) => deletionDialog,
                 );
               },
+            ),
+            const Spacer(),
+            _tileDivider,
+            TileButton(
+              padding: _tilePadding,
+              leading: const Icon(UIIcons.about, color: UIColors.primary),
+              content: Text(l10n.aboutTitle, style: UITexts.normal),
+              onPressed: () => context.push(AppRoutes.about.path),
             ),
           ],
         ),

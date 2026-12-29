@@ -42,6 +42,7 @@ This file only contains what the documentation does not say. All the paths are f
 ### Code
 
 - Follow the structure and style of [helping-hand](https://github.com/gruvw/helping-hand/tree/main/app) and [numly](https://github.com/gruvw/numly), with Flutter Hooks, and Riverpod without code generation.
+- The descriptions in `ulido_en.arb` are for the translators, who do not see the application: say where the text is and what it does, such as "Button to open the website" instead of "Link to the website", which could be the address itself.
 - Get the external tools from a package manager (Nix, Go, npm, the system). Only download one by hand, with a fixed version and its checksum, if there is no other way.
 - The YAML files end with `.yaml`, except when a tool requires `.yml`.
 - On the website, the external links open in a new tab, except the downloads.

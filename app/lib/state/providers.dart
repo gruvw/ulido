@@ -3,11 +3,14 @@
 
 import "package:collection/collection.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:package_info_plus/package_info_plus.dart";
 import "package:ulido/logic/action/action_service.dart";
 import "package:ulido/logic/ordering.dart";
 import "package:ulido/model/data/item.dart";
 import "package:ulido/model/data/list_properties.dart";
 import "package:ulido/state/persistence/providers.dart";
+
+final packageInfoProvider = FutureProvider<PackageInfo>((ref) => PackageInfo.fromPlatform());
 
 final actionsProvider = Provider<ActionService>(
   (ref) => ActionService(ref.watch(dbProvider)),

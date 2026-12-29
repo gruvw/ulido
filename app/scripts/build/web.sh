@@ -6,7 +6,7 @@
 source "$(dirname "$0")/common.sh"
 
 # --no-web-resources-cdn: otherwise the application downloads its engine and a font from Google at startup
-flutter build web --release --no-web-resources-cdn --dart-define=ULIDO_NAME="$title"
+flutter build web --release --no-web-resources-cdn "${dart_defines[@]}"
 
 # .bak: macOS and Linux do not have the same sed, this is the only way that works on both
 sed -i.bak "s/Ulido Dev/$title/" build/web/{index.html,manifest.json}

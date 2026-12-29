@@ -28,6 +28,14 @@
   "@deleteButton": {
     "description": "Button to confirm a deletion"
   },
+  "copyButton": "Copy info",
+  "@copyButton": {
+    "description": "Button to copy the details of the application, to report an issue"
+  },
+  "copiedButton": "Copied",
+  "@copiedButton": {
+    "description": "Replaces the text of the copy button once pressed"
+  },
   "loginButton": "Log In",
   "@loginButton": {
     "description": "Button to log in to an online account"
@@ -131,6 +139,50 @@
   "drawerDeleteAccount": "Delete account",
   "@drawerDeleteAccount": {
     "description": "Drawer entry to delete the account"
+  },
+  "aboutTitle": "About",
+  "@aboutTitle": {
+    "description": "Title of the page about the application, and drawer entry to open it"
+  },
+  "aboutVersion": "Version",
+  "@aboutVersion": {
+    "description": "Label of the version of the application"
+  },
+  "aboutChannel": "Channel",
+  "@aboutChannel": {
+    "description": "Label of the channel: dev, beta or release"
+  },
+  "aboutPlatform": "Platform",
+  "@aboutPlatform": {
+    "description": "Label of the platform, such as Android or Linux"
+  },
+  "aboutArchitecture": "Architecture",
+  "@aboutArchitecture": {
+    "description": "Label of the processor type, such as arm64"
+  },
+  "aboutCommit": "Commit",
+  "@aboutCommit": {
+    "description": "Label of the commit of the source code used for the build"
+  },
+  "aboutLicense": "Ulido is open source, under the [GNU AGPL-3.0]({license}) with [additional terms]({additionalTerms}). You can share and change it under these terms. It comes without any warranty.",
+  "@aboutLicense": {
+    "description": "Summary of the license, in Markdown",
+    "placeholders": {
+      "license": { "type": "String" },
+      "additionalTerms": { "type": "String" }
+    }
+  },
+  "aboutWebsite": "Website",
+  "@aboutWebsite": {
+    "description": "Button to open the website"
+  },
+  "aboutSourceCode": "Source code",
+  "@aboutSourceCode": {
+    "description": "Button to open the source code, on GitHub"
+  },
+  "aboutLicenses": "Licenses",
+  "@aboutLicenses": {
+    "description": "Button to read the licenses of Ulido and of the packages it uses"
   },
   "createAccountTitle": "Account creation",
   "@createAccountTitle": {

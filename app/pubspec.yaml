@@ -41,6 +41,8 @@ dependencies:
   flutter_native_splash: ^2.3.3
   package_info_plus: ^10.2.2
   path_provider: ^2.0.11
+  url_launcher: ^6.3.3
+
 dev_dependencies:
   # testing
   flutter_test:
@@ -56,6 +58,10 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+
+  assets:
+    - assets/licenses/
+    - assets/fonts/inter/LICENSE.txt
 
   fonts:
     # made with icon_font_generator, from assets/icons/custom:

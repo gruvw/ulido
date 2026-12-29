@@ -5,7 +5,7 @@
 
 source "$(dirname "$0")/common.sh"
 
-flutter build macos --release --dart-define=ULIDO_NAME="$title"
+flutter build macos --release "${dart_defines[@]}"
 
 image=$(mktemp -d)
 trap 'rm -rf "$image"' EXIT

@@ -31,6 +31,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteButton => 'Delete';
 
   @override
+  String get copyButton => 'Copy info';
+
+  @override
+  String get copiedButton => 'Copied';
+
+  @override
   String get loginButton => 'Log In';
 
   @override
@@ -107,6 +113,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawerDeleteAccount => 'Delete account';
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get aboutVersion => 'Version';
+
+  @override
+  String get aboutChannel => 'Channel';
+
+  @override
+  String get aboutPlatform => 'Platform';
+
+  @override
+  String get aboutArchitecture => 'Architecture';
+
+  @override
+  String get aboutCommit => 'Commit';
+
+  @override
+  String aboutLicense({required String license, required String additionalTerms}) {
+    return 'Ulido is open source, under the [GNU AGPL-3.0]($license) with [additional terms]($additionalTerms). You can share and change it under these terms. It comes without any warranty.';
+  }
+
+  @override
+  String get aboutWebsite => 'Website';
+
+  @override
+  String get aboutSourceCode => 'Source code';
+
+  @override
+  String get aboutLicenses => 'Licenses';
 
   @override
   String get createAccountTitle => 'Account creation';

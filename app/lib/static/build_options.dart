@@ -11,6 +11,15 @@ abstract class BuildOptions {
     defaultValue: "Ulido Dev",
   );
 
+  static const channel = String.fromEnvironment(
+    "ULIDO_CHANNEL",
+    defaultValue: "dev",
+  );
+
+  /// Empty when the application was not built by `app/scripts/build`. Tells the betas apart, as they
+  /// all have the same version.
+  static const commit = String.fromEnvironment("ULIDO_COMMIT");
+
   /// On the web, reloading the page is not enough: the browser has to be restarted.
   static const debugEraseDB =
       bool.fromEnvironment(

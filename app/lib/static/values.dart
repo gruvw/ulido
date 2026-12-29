@@ -13,8 +13,18 @@ abstract class CoreValues {
   static const offlineServer = "offline";
 }
 
+abstract class Links {
+  static const website = "https://ulido.org";
+  static const sourceCode = "https://github.com/gruvw/ulido";
+  static const license = "$sourceCode/blob/main/LICENSE";
+  static const additionalTerms = "$sourceCode/blob/main/ADDITIONAL_TERMS.md";
+}
+
 abstract class UIValues {
   static const applicationTitle = BuildOptions.applicationName;
+
+  /// Required as it is by ADDITIONAL_TERMS.md, never translate it.
+  static const copyright = "Copyright © 2023 Ulido contributors, ${Links.website}";
 }
 
 abstract class DefaultValues {

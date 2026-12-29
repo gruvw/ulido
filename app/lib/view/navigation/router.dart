@@ -7,6 +7,7 @@ import "package:material_ui/material_ui.dart";
 import "package:ulido/logic/event_notifier.dart";
 import "package:ulido/state/persistence/providers.dart";
 import "package:ulido/view/navigation/routes.dart";
+import "package:ulido/view/page/about/about_page.dart";
 import "package:ulido/view/page/authenticate/authenticate_page.dart";
 import "package:ulido/view/page/collection/collection_navigator.dart";
 import "package:ulido/view/page/lists/lists_page.dart";
@@ -79,6 +80,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.authenticate.path,
         builder: (context, state) => const AuthenticatePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.about.path,
+        builder: (context, state) => const AboutPage(),
       ),
       GoRoute(
         path: AppRoutes.lists.path,

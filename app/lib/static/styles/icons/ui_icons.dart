@@ -29,6 +29,12 @@ abstract class UIIcons {
   static const hidden = Icons.visibility_off;
   static const clear = Icons.clear;
 
+  static const about = Icons.info_outline;
+  static const sourceCode = Icons.code;
+  static const copy = Icons.copy;
+  static const copied = Icons.check;
+  static const licenses = Icons.description_outlined;
+
   static const back = Icons.arrow_back;
   static const menu = Icons.menu;
 

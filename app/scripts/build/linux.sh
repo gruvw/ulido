@@ -27,7 +27,7 @@ if [ -n "${GITHUB_ACTIONS:-}" ]; then
   sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev squashfs-tools
 fi
 
-flutter build linux --release --dart-define=ULIDO_NAME="$title"
+flutter build linux --release "${dart_defines[@]}"
 
 bundle="build/linux/$arch/release/bundle"
 output="dist/$name-linux-$arch"

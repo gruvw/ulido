@@ -8,8 +8,8 @@ import "package:ulido/static/layouts.dart";
 import "package:ulido/static/styles/icons/ui_icons.dart";
 import "package:ulido/static/styles/ui_colors.dart";
 import "package:ulido/static/styles/ui_text.dart";
+import "package:ulido/view/component/button/tile.dart";
 import "package:ulido/view/navigation/routes.dart";
-import "package:ulido/view/page/lists/drawer/tile_button.dart";
 
 class AccountTile extends StatelessWidget {
   final Account account;

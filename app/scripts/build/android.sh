@@ -7,5 +7,5 @@
 
 source "$(dirname "$0")/common.sh"
 
-flutter build apk --release --dart-define=ULIDO_NAME="$title"
+flutter build apk --release "${dart_defines[@]}"
 cp build/app/outputs/flutter-apk/app-release.apk "dist/$name.apk"

@@ -19,22 +19,25 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
 - [x] Basic launch test of the resulting builds
 - [x] Repository tools and checks
 - [x] Contributing documentation
+- [x] About page, with the version of the app, the target build channel platform and architecture, and any other useful info
+    - [x] Show the copyright notice: "Copyright © 2023 Ulido contributors, https://ulido.org"
+    - [x] Show the license, with a link to the source code
 - [ ] Write the full roadmap from notes and github issues
 - [ ] Check the whole light color theme: uniform colors
 - [ ] Check the new SQLite database and the go_router navigation
-- [ ] About page, with the version of the app, the target build, and other info
-    - [ ] Show the copyright notice: "Copyright © 2023 Ulido contributors, https://ulido.org"
-    - [ ] Show the license, with a link to the source code
+
 - [ ] Lexoranking: order the lists and items by hand
 - [ ] Add an item at the top (or bottom, basically opposite of what it is by default) with a long press on the add button
 - [ ] Import/Export schema and future proof system
 - [ ] Import the exported data
 - [ ] Import/Exports tests (with past schemas?)
 - [ ] New first release
+- [ ] Take down the old site on GitHub pages
 
 ## Application
 
 - [ ] Treat the database as live: migrate the database at every change of the tables, with tests, instead of erasing it (and update the rule in `CLAUDE.md`)
+- [ ] Any (privacy friendly) way to know how many users are using the app and which version/platform? such as GoatCounter or similar?
 - [ ] Easy deployments and distributions
 - [ ] Dark theme?
 - [ ] Move collections to another list

@@ -132,6 +132,18 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get deleteButton;
 
+  /// Button to copy the details of the application, to report an issue
+  ///
+  /// In en, this message translates to:
+  /// **'Copy info'**
+  String get copyButton;
+
+  /// Replaces the text of the copy button once pressed
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copiedButton;
+
   /// Button to log in to an online account
   ///
   /// In en, this message translates to:
@@ -287,6 +299,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete account'**
   String get drawerDeleteAccount;
+
+  /// Title of the page about the application, and drawer entry to open it
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// Label of the version of the application
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get aboutVersion;
+
+  /// Label of the channel: dev, beta or release
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get aboutChannel;
+
+  /// Label of the platform, such as Android or Linux
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get aboutPlatform;
+
+  /// Label of the processor type, such as arm64
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture'**
+  String get aboutArchitecture;
+
+  /// Label of the commit of the source code used for the build
+  ///
+  /// In en, this message translates to:
+  /// **'Commit'**
+  String get aboutCommit;
+
+  /// Summary of the license, in Markdown
+  ///
+  /// In en, this message translates to:
+  /// **'Ulido is open source, under the [GNU AGPL-3.0]({license}) with [additional terms]({additionalTerms}). You can share and change it under these terms. It comes without any warranty.'**
+  String aboutLicense({required String license, required String additionalTerms});
+
+  /// Button to open the website
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get aboutWebsite;
+
+  /// Button to open the source code, on GitHub
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get aboutSourceCode;
+
+  /// Button to read the licenses of Ulido and of the packages it uses
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get aboutLicenses;
 
   /// Title of the welcome dialog
   ///

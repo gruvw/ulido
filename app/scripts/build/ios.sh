@@ -7,7 +7,7 @@
 
 source "$(dirname "$0")/common.sh"
 
-flutter build ios --release --no-codesign --dart-define=ULIDO_NAME="$title"
+flutter build ios --release --no-codesign "${dart_defines[@]}"
 
 # there is no launch test on iOS: at least check that Xcode used the right channel
 built_id=$(plutil -extract CFBundleIdentifier raw build/ios/iphoneos/Runner.app/Info.plist)

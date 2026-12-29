@@ -4,6 +4,7 @@
 sealed class AppRoutes {
   static const home = HomeRoute._();
   static const authenticate = AuthenticateRoute._();
+  static const about = AboutRoute._();
   static const lists = ListsRoute._();
   static const list = ListRoute._();
   static const item = ItemRoute._();
@@ -28,6 +29,13 @@ class AuthenticateRoute implements AppRoute {
   final String path = "${AppRoute.separator}authenticate";
 
   const AuthenticateRoute._();
+}
+
+class AboutRoute implements AppRoute {
+  @override
+  final String path = "${AppRoute.separator}about";
+
+  const AboutRoute._();
 }
 
 class ListsRoute implements AppRoute {
