@@ -16,7 +16,6 @@ import "dart:io";
 const excluded = [
   "*.drift.dart",
   "*/gen-l10n/*",
-  "app/web/drift_worker.js",
   "app/android",
   "app/ios",
   "app/linux",

@@ -20,7 +20,6 @@ import "package:ulido/static/styles/ui_text.dart";
 import "package:ulido/static/values.dart";
 import "package:ulido/utils/hooks.dart";
 import "package:ulido/view/component/button/solid.dart";
-import "package:ulido/view/component/dialog/confirmation_dialog.dart";
 import "package:ulido/view/component/feedback/dialogs.dart";
 import "package:ulido/view/component/structure/extended_scroll_view.dart";
 import "package:ulido/view/component/structure/tab.dart";
@@ -85,7 +84,6 @@ class _AuthenticateForm extends HookConsumerWidget {
     final l10n = context.l10n;
 
     final cancellable = accounts.isNotEmpty;
-    final welcomeShown = useState(false);
 
     final offlineNameError = useState<String?>(null);
     final emailController = useTextEditingController();
@@ -161,29 +159,16 @@ class _AuthenticateForm extends HookConsumerWidget {
       }
     }
 
-    if (!cancellable && !welcomeShown.value) {
-      welcomeShown.value = true;
-      Future.delayed(
-        Duration.zero,
-        () {
-          if (!context.mounted) return;
+    useOnceDisplayed(() async {
+      if (cancellable) return;
 
-          showDialog(
-            barrierDismissible: false,
-            barrierColor: UIColors.dimmed,
-            context: context,
-            builder: (_) => ConfirmationDialog(
-              title: l10n.createAccountTitle,
-              confirmedText: l10n.createAccountConfirm,
-              body: Text(
-                l10n.createAccountMessage,
-                style: UITexts.normal,
-              ),
-            ),
-          );
-        },
-      );
-    }
+      await WelcomeDialog.show(context);
+      if (!context.mounted) return;
+
+      // when nothing is saved, there is never an account: this page is always the first one
+      final isSaved = await ref.read(dbProvider).isSaved;
+      if (context.mounted && !isSaved) NotSavedDialog.show(context);
+    });
 
     final tabBars = Container(
       color: UIColors.primary,

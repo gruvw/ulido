@@ -5,7 +5,7 @@ import "package:flutter/foundation.dart";
 
 /// Given when building or running, with `--dart-define=<option>=<value>`.
 abstract class BuildOptions {
-  /// Different for each channel, given by `app/scripts/build`.
+  /// Different for each channel, given by `app/scripts/build/`.
   static const applicationName = String.fromEnvironment(
     "ULIDO_NAME",
     defaultValue: "Ulido Dev",
@@ -16,7 +16,9 @@ abstract class BuildOptions {
     defaultValue: "dev",
   );
 
-  /// Empty when the application was not built by `app/scripts/build`. Tells the betas apart, as they
+  static const isDev = channel == "dev";
+
+  /// Empty when the application was not built by `app/scripts/build/`. Tells the betas apart, as they
   /// all have the same version.
   static const commit = String.fromEnvironment("ULIDO_COMMIT");
 

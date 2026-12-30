@@ -18,7 +18,7 @@ updates:
     commit-message:
       prefix: ci
 
-  # Wrangler, the tool that puts the web version and the website online
+  # Wrangler, the tool that puts the web app and the website online
   - package-ecosystem: npm
     directory: /.github/actions/deploy-cloudflare
     schedule:

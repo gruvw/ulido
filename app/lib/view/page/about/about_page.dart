@@ -18,7 +18,7 @@ import "package:ulido/static/values.dart";
 import "package:ulido/utils/platform.dart";
 import "package:ulido/view/component/button/copy.dart";
 import "package:ulido/view/component/structure/extended_scroll_view.dart";
-import "package:ulido/view/component/structure/linked_text.dart";
+import "package:ulido/view/component/structure/markdown_text.dart";
 import "package:ulido/view/navigation/routes.dart";
 import "package:ulido/view/page/about/about_link.dart";
 import "package:ulido/view/page/loading_page.dart";
@@ -81,9 +81,9 @@ class AboutPage extends ConsumerWidget {
                 for (final MapEntry(key: label, :value) in _details(l10n, version).entries)
                   _Detail(label: label, value: value),
                 const SizedBox(height: AboutPageLayout.sectionSpacing),
-                LinkedText(UIValues.copyright, style: UITexts.sub),
+                MarkdownText(UIValues.copyright, style: UITexts.sub),
                 const SizedBox(height: AboutPageLayout.padding),
-                LinkedText(
+                MarkdownText(
                   l10n.aboutLicense(
                     license: Links.license,
                     additionalTerms: Links.additionalTerms,

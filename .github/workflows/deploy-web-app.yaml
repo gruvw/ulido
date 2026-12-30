@@ -1,6 +1,6 @@
 name: Deploy web app
 
-# puts online the web version published in a GitHub release, then checks it
+# puts online the web app published in a GitHub release, then checks it
 # the check runs code of the project, so it can not be in the job that has the token
 on:
   workflow_call:
@@ -10,7 +10,7 @@ on:
         type: string
         required: true
       tag:
-        description: Tag of the release that contains the web version
+        description: Tag of the release that contains the web app
         type: string
         required: true
     secrets:
@@ -27,7 +27,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Download web version
+      - name: Download web app
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
@@ -45,6 +45,6 @@ jobs:
 
   check-deployment:
     needs: deploy
-    uses: ./.github/workflows/check-web-deployment.yaml
+    uses: ./.github/workflows/check-web-app-deployment.yaml
     with:
       channel: ${{ inputs.channel }}

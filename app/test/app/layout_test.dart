@@ -36,7 +36,7 @@ const _conditions = [
 /// everything that has a text.
 void main() {
   setUpAll(() async {
-    // the default font of the tests is much wider than the real one
+    // Flutter does not use the fonts of the application in the tests, but its own, which is much wider
     final font = FontLoader(UITexts.fontFamily);
     for (final weight in ["Regular", "SemiBold"]) {
       font.addFont(rootBundle.load("assets/fonts/inter/Inter-$weight.ttf"));
@@ -46,20 +46,47 @@ void main() {
 
   for (final locale in AppLocalizations.supportedLocales) {
     for (final (screen, textScale) in _conditions) {
-      testWidgets("fits in $locale on ${screen.width.round()} px, with the text at $textScale", (
-        tester,
-      ) async {
+      final conditions = "in $locale on ${screen.width.round()} px, with the text at $textScale";
+      final l10n = lookupAppLocalizations(locale);
+
+      void prepare(WidgetTester tester) {
         tester.platformDispatcher.localesTestValue = [locale];
         tester.platformDispatcher.textScaleFactorTestValue = textScale;
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = screen;
         addTearDown(tester.platformDispatcher.clearAllTestValues);
         addTearDown(tester.view.reset);
+      }
 
-        await _openEverything(tester, lookupAppLocalizations(locale));
+      testWidgets("fits $conditions", (tester) async {
+        prepare(tester);
+        await _openEverything(tester, l10n);
+      });
+
+      testWidgets("the first messages fit $conditions", (tester) async {
+        prepare(tester);
+        await _openFirstMessages(tester, l10n);
       });
     }
   }
+}
+
+/// In a browser that refuses to save anything, to also have the warning.
+Future<void> _openFirstMessages(WidgetTester tester, AppLocalizations l10n) async {
+  await pumpTestApp(tester, createTestDatabase(isSaved: false), withDevVersionMessage: true);
+
+  Future<void> close(String title, String button) async {
+    expect(find.text(title), findsOneWidget);
+    await tester.tap(find.text(button));
+    await tester.pumpAndSettle();
+    expect(find.text(title), findsNothing);
+  }
+
+  await close(l10n.createAccountTitle, l10n.createAccountConfirm);
+  await close(l10n.notSavedTitle, l10n.notSavedConfirm);
+  await tester.tap(find.text(l10n.addButton));
+  await tester.pumpAndSettle();
+  await close(l10n.devVersionTitle, l10n.devVersionConfirm);
 }
 
 /// Add each new page, menu and window here: nothing fails when one is missing.

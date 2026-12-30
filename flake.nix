@@ -23,7 +23,7 @@
         pkgs.flutter.version != flutterVersion
       ) "Flutter is ${pkgs.flutter.version} here but ${flutterVersion} in .fvmrc, see CONTRIBUTING.md" pkgs.flutter;
 
-      # only keep the emulator images of Android 36, they are downloaded for all the platforms otherwise
+      # only the emulator images of Android 36, otherwise the ones of all the versions would be downloaded
       androidRepo = pkgs.lib.importJSON "${nixpkgs}/pkgs/development/mobile/androidenv/repo.json";
       repo = androidRepo // {
         images = { inherit (androidRepo.images) "36"; };
@@ -63,8 +63,9 @@
           pkgs.jdk17
           android.androidsdk
 
-          # for the scripts and the tools, the launch tests also need Chrome and Docker (or Podman)
+          # for the scripts, the workflows and the tools, the launch tests also need Chrome and Docker (or Podman)
           pkgs.shellcheck
+          pkgs.actionlint
           pkgs.curl
           pkgs.git
           pkgs.go
@@ -77,14 +78,14 @@
           pkgs.python3
         ];
 
-        # "dart run" does not find Flutter by itself on Nix
+        # without it, "dart run" would not find Flutter on Nix
         FLUTTER_ROOT = flutter;
 
         ANDROID_HOME = androidHome;
         ANDROID_SDK_ROOT = androidHome;
         JAVA_HOME = pkgs.jdk17.home;
 
-        # the aapt2 downloaded by Gradle can not run on NixOS
+        # instead of the aapt2 that Gradle would download, which can not run on NixOS
         GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidHome}/build-tools/${buildToolsVersion}/aapt2";
       };
     };

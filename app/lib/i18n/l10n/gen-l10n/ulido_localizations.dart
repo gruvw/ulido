@@ -378,6 +378,24 @@ abstract class AppLocalizations {
   /// **'Welcome to Ulido!\nYou can create an online account to benefit from the associated functionalities such as syncing and sharing, or use an offline account and access the application right away.'**
   String get createAccountMessage;
 
+  /// Title of the warning displayed after the welcome dialog, only in a browser that refuses to save any data
+  ///
+  /// In en, this message translates to:
+  /// **'Your lists will not be saved'**
+  String get notSavedTitle;
+
+  /// Content of the warning displayed in a browser that refuses to save any data, in Markdown
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser does not allow Ulido to save data on this device: **your lists will be lost when you close this page**.\nTo keep them, allow this website to save data in the settings of your browser, or use another browser.'**
+  String get notSavedMessage;
+
+  /// Button to close the warning displayed in a browser that refuses to save any data
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get notSavedConfirm;
+
   /// Title of the dialog to create a list
   ///
   /// In en, this message translates to:
@@ -456,23 +474,23 @@ abstract class AppLocalizations {
   /// **'Ok'**
   String get notImplementedConfirm;
 
-  /// Title of the test version dialog
+  /// Title of the warning displayed when opening a build of the dev channel, which the users never have
   ///
   /// In en, this message translates to:
-  /// **'Test Version'**
-  String get testVersionTitle;
+  /// **'Dev version'**
+  String get devVersionTitle;
 
-  /// Content of the test version dialog
+  /// Content of the warning displayed when opening a build of the dev channel, in Markdown
   ///
   /// In en, this message translates to:
-  /// **'This is a test version of the application.\nDon\'t store valuable data and only use for testing purposes.'**
-  String get testVersionContent;
+  /// **'This is a dev version of the application.\n**Don\'t store valuable data and only use it for testing purposes.**'**
+  String get devVersionMessage;
 
-  /// Button to close the test version dialog
+  /// Button to close the warning displayed when opening a build of the dev channel
   ///
   /// In en, this message translates to:
   /// **'I understand'**
-  String get testVersionConfirm;
+  String get devVersionConfirm;
 
   /// Error for an empty account name
   ///

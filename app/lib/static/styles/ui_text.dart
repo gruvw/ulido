@@ -11,7 +11,7 @@ abstract class UITexts {
     fontFamily: fontFamily,
     color: UIColors.primary,
     fontWeight: FontWeight.w400,
-    // the default one of Material is made for Roboto
+    // instead of the one of Material, made for Roboto
     letterSpacing: 0,
   );
 

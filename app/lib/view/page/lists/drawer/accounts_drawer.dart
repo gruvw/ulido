@@ -87,7 +87,7 @@ class AccountsDrawer extends ConsumerWidget {
     return SafeArea(
       child: Drawer(
         backgroundColor: UIColors.secondary,
-        // otherwise, a border of the wrong color appears
+        // otherwise, a border of the wrong color would appear
         shape: const RoundedRectangleBorder(side: BorderSide.none),
         child: Column(
           children: [

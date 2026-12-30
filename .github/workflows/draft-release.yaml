@@ -1,7 +1,7 @@
 name: Draft release
 
 # the release version is the one in app/pubspec.yaml
-# once reviewed, the draft releas has to be manually published on GitHub, which starts release.yaml
+# once reviewed, the draft release has to be manually published on GitHub, which starts release.yaml
 on:
   workflow_dispatch:
 
@@ -57,7 +57,7 @@ jobs:
 
   check:
     needs: version
-    uses: ./.github/workflows/check.yaml
+    uses: ./.github/workflows/check-code.yaml
 
   build:
     needs: check

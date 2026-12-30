@@ -38,7 +38,7 @@ jobs:
 
   # always, as it also checks the files outside of the application
   check:
-    uses: ./.github/workflows/check.yaml
+    uses: ./.github/workflows/check-code.yaml
 
   build:
     needs: [changes, check]

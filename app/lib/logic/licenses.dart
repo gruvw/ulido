@@ -9,6 +9,8 @@ const _licenses = {
   // has to stay first: the page shows the first one at the top, as the license of the application
   "Ulido": ["assets/licenses/LICENSE", "assets/licenses/ADDITIONAL_TERMS.md"],
   "Inter": ["assets/fonts/inter/LICENSE.txt"],
+  // only in the web app, see scripts/web_dependencies.dart
+  "Noto": ["assets/licenses/noto.txt"],
 };
 
 Stream<LicenseEntry> loadLicenses() async* {

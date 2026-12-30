@@ -3,7 +3,7 @@
 
 /// Gives the list of the files to save to the service worker, used by build/web.sh.
 ///
-/// Usage: `dart app/scripts/build/service_worker.dart <folder of the web version>`
+/// Usage: `dart app/scripts/build/service_worker.dart <folder of the web app>`
 library;
 
 import "dart:convert";
@@ -16,9 +16,13 @@ const serviceWorker = "service_worker.js";
 /// What the application never requests, or must always get from the server.
 const excluded = ["_headers", ".last_build_id", serviceWorker];
 
+/// The emojis are saved with the application, and the other fonts only once they are displayed.
+const fonts = "fonts/";
+const emojis = "${fonts}notocoloremoji/";
+
 void main(List<String> arguments) {
   if (arguments.length != 1) {
-    stderr.writeln("Usage: dart app/scripts/build/service_worker.dart <folder of the web version>");
+    stderr.writeln("Usage: dart app/scripts/build/service_worker.dart <folder of the web app>");
     exitCode = 64; // wrong usage of a command
     return;
   }
@@ -31,7 +35,7 @@ void main(List<String> arguments) {
       Uri.decodeComponent(file.absolute.uri.path.substring(root.path.length)),
   ]..removeWhere(excluded.contains);
 
-  final files = {
+  final hashes = {
     for (final path in paths..sort())
       // saved from "/", as Cloudflare redirects "/index.html" to it
       // browsers refuse to open a page from a redirection
@@ -41,16 +45,27 @@ void main(List<String> arguments) {
   };
 
   final script = File.fromUri(root.resolve(serviceWorker));
-  final list = const JsonEncoder.withIndent("  ").convert(files);
-  final version = sha256.convert([...script.readAsBytesSync(), ...utf8.encode(list)]);
+  final files = toJson({...hashes}..removeWhere((path, _) => isSavedOnceDisplayed(path)));
+  final displayedFonts = toJson({...hashes}..removeWhere((path, _) => !isSavedOnceDisplayed(path)));
+  final version = sha256.convert([
+    ...script.readAsBytesSync(),
+    ...utf8.encode(files),
+    ...utf8.encode(displayedFonts),
+  ]);
 
   script.writeAsStringSync(
     script
         .readAsStringSync()
         .replaceSingle('const VERSION = "";', 'const VERSION = "$version";')
-        .replaceSingle("const FILES = {};", "const FILES = $list;"),
+        .replaceSingle("const FILES = {};", "const FILES = $files;")
+        .replaceSingle("const FONTS = {};", "const FONTS = $displayedFonts;"),
   );
 }
+
+bool isSavedOnceDisplayed(String path) =>
+    path.startsWith("/$fonts") && !path.startsWith("/$emojis");
+
+String toJson(Map<String, String> files) => const JsonEncoder.withIndent("  ").convert(files);
 
 String hash(File file) => "sha256-${base64.encode(sha256.convert(file.readAsBytesSync()).bytes)}";
 

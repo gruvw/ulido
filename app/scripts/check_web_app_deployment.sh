@@ -3,12 +3,13 @@
 # Copyright © 2023 Ulido contributors, https://ulido.org
 # Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
 
-# Checks that the web version online is exactly the one published on GitHub. If Cloudflare changes a
+# Checks that the web app version online is exactly the one published on GitHub. If Cloudflare changes a
 # file, the browsers refuse the new version, and people keep the old one without any error, see
 # web/service_worker.js
-# Cloudflare adds a script to the page for its Web Analytics, unless they are disabled in its dashboard
+# The Web Analytics have to stay disabled in the dashboard of Cloudflare, or it would add a script to
+# the page
 #
-# Usage: ULIDO_CHANNEL=<beta|release> app/scripts/check_web_deployment.sh
+# Usage: ULIDO_CHANNEL=<beta|release> app/scripts/check_web_app_deployment.sh
 #
 # Needs curl and the GitHub CLI
 
@@ -16,6 +17,7 @@ source "$(dirname "$0")/channel.sh"
 
 max_attempts=20
 seconds_between_attempts=15
+download_options=(-fsS --compressed --retry 3)
 
 case "$ULIDO_CHANNEL" in
   beta)
@@ -31,21 +33,28 @@ case "$ULIDO_CHANNEL" in
 esac
 
 expected=$(mktemp -d)
-trap 'rm -rf "$expected"' EXIT
+online=$(mktemp -d)
+trap 'rm -rf "$expected" "$online"' EXIT
 gh release download "$tag" --pattern "$name-web.tar.gz" --output - | tar -xz --strip-components 1 -C "$expected"
 
 # is_expected <path> <file>
-is_expected() { curl -fsS --compressed --retry 3 "$address/$1" | cmp -s - "$expected/$2"; }
+is_expected() { curl "${download_options[@]}" "$address/$1" | cmp -s - "$expected/$2"; }
 
 # writes each problem in the output
 find_problems() {
   is_expected service_worker.js service_worker.js || { echo "Another version is online"; return; }
   is_expected "" index.html || echo "The page is not the one that was built"
 
-  local file
+  local file files
+  files=$(cd "$expected" && find . -type f ! -name index.html ! -name _headers ! -name .last_build_id | cut -c 3-)
+  # all at the same time, as there are hundreds of fonts
+  rm -rf "${online:?}"/*
   while read -r file; do
-    is_expected "$file" "$file" || echo "$file is not the file that was built"
-  done < <(cd "$expected" && find . -type f ! -name index.html ! -name _headers ! -name .last_build_id | cut -c 3-)
+    printf 'url = "%s"\noutput = "%s"\n' "$address/$file" "$online/$file"
+  done <<< "$files" | curl "${download_options[@]}" --parallel --create-dirs --config - || true
+  while read -r file; do
+    cmp -s "$online/$file" "$expected/$file" || echo "$file is not the file that was built"
+  done <<< "$files"
 
   # the browser chooses the storage of the database with them: the lists would seem lost
   local header headers
@@ -59,7 +68,7 @@ for attempt in $(seq "$max_attempts"); do
   problems=$(find_problems)
 
   if [ -z "$problems" ]; then
-    echo "The web version online is the one published on GitHub"
+    echo "The web app version online is the one published on GitHub"
     exit
   fi
 

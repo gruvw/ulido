@@ -13,7 +13,7 @@ import "package:ulido/static/styles/ui_text.dart";
 import "package:ulido/view/component/button/outlined.dart";
 
 class CopyButton extends HookWidget {
-  static const _copiedDuration = Duration(seconds: 2);
+  static const copiedDuration = Duration(seconds: 2);
 
   final String text;
 
@@ -41,7 +41,7 @@ class CopyButton extends HookWidget {
 
         isCopied.value = true;
         timer.value?.cancel();
-        timer.value = Timer(_copiedDuration, () => isCopied.value = false);
+        timer.value = Timer(copiedDuration, () => isCopied.value = false);
       },
       // has the size of the largest one, so that the button keeps the same size
       child: IndexedStack(

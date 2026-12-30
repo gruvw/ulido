@@ -36,8 +36,8 @@ You may add your own notices.
 
 No trademark rights in the name "Ulido" or its logo are granted under the license, except as expressly permitted below.
 
-You may use the name and logo to identify and distribute unmodified copies of Ulido.
-Copies with only the changes needed to build or package Ulido for a platform count as unmodified for the purposes of this section.
+You may use the name and logo to identify, host, and distribute unmodified copies of Ulido.
+Copies count as unmodified for the purposes of this section if their only changes are those needed to build or package Ulido for a platform, or fixes backported from Ulido's official repository.
 
 If you distribute a modified version of Ulido, or let others use it over a network, you must:
 

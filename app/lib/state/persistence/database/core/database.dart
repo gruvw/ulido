@@ -1,8 +1,11 @@
 // Copyright © 2023 Ulido contributors, https://ulido.org
 // Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
 
+import "dart:async";
+
 import "package:drift/drift.dart";
 import "package:drift_flutter/drift_flutter.dart";
+import "package:flutter/foundation.dart";
 import "package:path_provider/path_provider.dart";
 import "package:ulido/logic/sample_data.dart";
 import "package:ulido/state/persistence/database/core/database.drift.dart";
@@ -23,25 +26,37 @@ import "package:ulido/static/values.dart";
   ],
 )
 class Database extends $Database {
-  static QueryExecutor _nativeConnection() {
-    return driftDatabase(
-      name: CoreValues.databaseName,
-      native: const DriftNativeOptions(
-        // specific to the application, the default directory is shared on desktop
-        databaseDirectory: getApplicationSupportDirectory,
-      ),
-      web: DriftWebOptions(
-        sqlite3Wasm: Uri.parse("sqlite3.wasm"),
-        driftWorker: Uri.parse("drift_worker.js"),
-      ),
-    );
-  }
-
   late final queries = Queries(this);
 
-  Database(super.executor);
+  /// False if the browser refuses to save anything: the data is lost once the page is closed.
+  final Future<bool> isSaved;
 
-  Database.native() : this(_nativeConnection());
+  Database(super.executor, {required this.isSaved});
+
+  factory Database.native() {
+    final isSavedOnWeb = Completer<bool>();
+
+    return Database(
+      driftDatabase(
+        name: CoreValues.databaseName,
+        native: const DriftNativeOptions(
+          // specific to the application: the default directory would be shared with others on desktop
+          databaseDirectory: getApplicationSupportDirectory,
+        ),
+        web: DriftWebOptions(
+          // with a "/": sqlite3 ignores the <base> of index.html, and would search in /accounts/
+          sqlite3Wasm: Uri.parse("/sqlite3.wasm"),
+          driftWorker: Uri.parse("/drift_worker.js"),
+          onResult: (result) {
+            isSavedOnWeb.complete(result.chosenImplementation.storageApi != null);
+            // useful when someone reports a problem
+            debugPrint("${result.chosenImplementation}, missing: ${result.missingFeatures}");
+          },
+        ),
+      ),
+      isSaved: kIsWeb ? isSavedOnWeb.future : Future.value(true),
+    );
+  }
 
   @override
   int get schemaVersion => 1;
@@ -52,7 +67,7 @@ class Database extends $Database {
       beforeOpen: (details) async {
         if (BuildOptions.debugEraseDB) await erase();
 
-        // SQLite ignores the foreign keys by default
+        // without it, SQLite would ignore the foreign keys
         await customStatement("PRAGMA foreign_keys = ON");
 
         if (BuildOptions.debugSampleData) await createSampleData(this);

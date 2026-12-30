@@ -13,18 +13,20 @@ import "package:ulido/model/data/orderings.dart";
 import "package:ulido/state/persistence/kvs/providers.dart";
 import "package:ulido/state/persistence/providers.dart";
 import "package:ulido/state/providers.dart";
+import "package:ulido/static/build_options.dart";
 import "package:ulido/static/layouts.dart";
 import "package:ulido/static/styles/icons/ui_icons.dart";
 import "package:ulido/static/styles/ui_colors.dart";
 import "package:ulido/static/styles/ui_text.dart";
+import "package:ulido/utils/hooks.dart";
 import "package:ulido/view/component/collection/add_button.dart";
 import "package:ulido/view/component/collection/collection_entry.dart";
 import "package:ulido/view/component/collection/collection_view.dart";
 import "package:ulido/view/component/collection/search_button.dart";
 import "package:ulido/view/component/dialog/collection_type_dialog.dart";
-import "package:ulido/view/component/dialog/confirmation_dialog.dart";
 import "package:ulido/view/component/dialog/ordering/lists_ordering_dialog.dart";
 import "package:ulido/view/component/dialog/text_dialog.dart";
+import "package:ulido/view/component/feedback/dialogs.dart";
 import "package:ulido/view/component/structure/menu_element.dart";
 import "package:ulido/view/navigation/routes.dart";
 import "package:ulido/view/page/collection/dialog/change_collection_type.dart";
@@ -43,10 +45,6 @@ enum ListsPopupMenu {
 }
 
 class ListsPage extends HookConsumerWidget {
-  // static, to only show it once each time the application is opened
-  // TODO move to a global provider
-  static bool _testingMessageShown = false;
-
   final String accountId;
 
   const ListsPage({
@@ -71,30 +69,16 @@ class ListsPage extends HookConsumerWidget {
       return null;
     }, [accountId]);
 
+    useOnceDisplayed(() {
+      if (!BuildOptions.isDev || ref.read(devVersionMessageShownProvider)) return;
+
+      ref.read(devVersionMessageShownProvider.notifier).set();
+      DevVersionDialog.show(context);
+    });
+
     // still loading, or deleted and the page is closing
     if (defaultListType == null || account == null || lists == null || nonEmptyItemIds == null) {
       return const LoadingPage();
-    }
-
-    if (!_testingMessageShown) {
-      _testingMessageShown = true;
-      Future.delayed(
-        Duration.zero,
-        () {
-          if (!context.mounted) return;
-
-          showDialog(
-            barrierDismissible: false,
-            barrierColor: UIColors.dimmed,
-            context: context,
-            builder: (_) => ConfirmationDialog(
-              title: l10n.testVersionTitle,
-              confirmedText: l10n.testVersionConfirm,
-              body: Text(l10n.testVersionContent, style: UITexts.normal),
-            ),
-          );
-        },
-      );
     }
 
     void menuCallback(ListsPopupMenu item) => switch (item) {

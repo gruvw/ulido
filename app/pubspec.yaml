@@ -1,11 +1,12 @@
 name: ulido
-description: The flutter client for ulido.
+description: Simple lists that help you think.
 
 publish_to: 'none'
 version: 0.1.0+2
 
 environment:
   sdk: ^3.13.0
+  flutter: 3.50.3 # the same as in .fvmrc, see CONTRIBUTING.md
 
 dependencies:
   flutter:
@@ -65,7 +66,7 @@ flutter:
     - assets/fonts/inter/LICENSE.txt
 
   fonts:
-    # made with icon_font_generator, from assets/icons/custom:
+    # made with icon_font_generator, from assets/icons/custom/:
     # ~/.pub-cache/bin/generator ./icons UlidoIcons.otf -o UlidoIcons.dart -v --no-normalize
     - family: UlidoIcons
       fonts:

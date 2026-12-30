@@ -8,7 +8,7 @@
 ///
 /// Usage: `dart tools/generate_icons.dart --write`
 ///
-/// Needs resvg and oxipng. The splash screens are then made from these images, by running from app:
+/// Needs resvg and oxipng. The splash screens are then made from these images, by running from app/:
 /// `dart run flutter_native_splash:create`
 library;
 
@@ -27,7 +27,14 @@ const dark = "#212121";
 /// Leaves margins around the logo, for the systems that crop the icon into any shape.
 const croppableScale = 0.68;
 
-/// Sizes compared to the ones of mdpi.
+const largeIconSize = 1024;
+const windowsIconSize = 256;
+const webIconSizes = [192, 512];
+
+const androidIconSize = 48;
+const androidForegroundSize = 108;
+
+/// The Android sizes above are the ones of mdpi, the other densities are compared to it.
 const androidDensities = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4};
 
 const usage = """
@@ -49,7 +56,7 @@ void writeImages() {
   generateIcons(isRelease: true);
 
   // for the splash screens, the same for all the channels
-  writePng("$launcher/ulido_foreground.png", 1024, drawIcon(light, croppableScale));
+  writePng("$launcher/ulido_foreground.png", largeIconSize, drawIcon(light, croppableScale));
 
   writeWebsiteImages();
 }
@@ -69,15 +76,19 @@ void generateIcons({required bool isRelease}) {
   final foreground = drawIcon(color, croppableScale);
 
   final folder = "$launcher/${isRelease ? "release" : "default"}";
-  writePng("$folder/ulido.png", 1024, squareIcon);
-  writePng("$folder/ulido_rounded.png", 1024, roundedIcon);
+  writePng("$folder/ulido.png", largeIconSize, squareIcon);
+  writePng("$folder/ulido_rounded.png", largeIconSize, roundedIcon);
 
   final android = "$app/android/app/src/${isRelease ? "icons_release" : "main"}/res";
   for (final MapEntry(key: density, value: scale) in androidDensities.entries) {
     final drawable = "$android/drawable-$density";
-    final foregroundSize = (108 * scale).round();
+    final foregroundSize = (androidForegroundSize * scale).round();
 
-    writePng("$android/mipmap-$density/launcher_icon.png", (48 * scale).round(), squareIcon);
+    writePng(
+      "$android/mipmap-$density/launcher_icon.png",
+      (androidIconSize * scale).round(),
+      squareIcon,
+    );
     writePng("$drawable/ic_launcher_foreground.png", foregroundSize, foreground);
     // the release does not have its own, as it would be the same: Android only uses its shape
     if (!isRelease) {
@@ -90,11 +101,11 @@ void generateIcons({required bool isRelease}) {
   writeAppleIcons("$app/macos/$iconSet", roundedIcon);
 
   final windowsIcon = "app_icon${isRelease ? "_release" : ""}.ico";
-  writeIco("$app/windows/runner/resources/$windowsIcon", 256, squareIcon);
+  writeIco("$app/windows/runner/resources/$windowsIcon", windowsIconSize, squareIcon);
 
   // build/web.sh uses the second folder for the release
   final web = "$app/web/icons${isRelease ? "_release" : ""}";
-  for (final size in [192, 512]) {
+  for (final size in webIconSizes) {
     writePng("$web/Icon-$size.png", size, squareIcon);
     writePng("$web/Icon-maskable-$size.png", size, maskableIcon);
   }

@@ -3,11 +3,9 @@
 
 import "package:drift/drift.dart";
 import "package:drift/native.dart";
-import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:package_info_plus/package_info_plus.dart";
-import "package:ulido/i18n/l10n/gen-l10n/ulido_localizations.dart";
 import "package:ulido/state/persistence/database/core/database.dart";
 import "package:ulido/state/persistence/providers.dart";
 import "package:ulido/state/providers.dart";
@@ -15,17 +13,13 @@ import "package:ulido/view/application.dart";
 
 const testVersion = "1.2.3";
 
-final _understandTexts = {
-  for (final locale in AppLocalizations.supportedLocales)
-    lookupAppLocalizations(locale).testVersionConfirm,
-};
-
-Database createTestDatabase() {
+Database createTestDatabase({bool isSaved = true}) {
   final db = Database(
     DatabaseConnection(
       NativeDatabase.memory(),
       closeStreamsSynchronously: true,
     ),
+    isSaved: Future.value(isSaved),
   );
   addTearDown(db.close);
 
@@ -33,7 +27,11 @@ Database createTestDatabase() {
 }
 
 /// To test with some data, first add it to [db] with the actions.
-Future<ProviderContainer> pumpTestApp(WidgetTester tester, Database db) async {
+Future<ProviderContainer> pumpTestApp(
+  WidgetTester tester,
+  Database db, {
+  bool withDevVersionMessage = false,
+}) async {
   final container = ProviderContainer(
     overrides: [
       dbProvider.overrideWithValue(db),
@@ -48,6 +46,7 @@ Future<ProviderContainer> pumpTestApp(WidgetTester tester, Database db) async {
     ],
   );
   addTearDown(container.dispose);
+  if (!withDevVersionMessage) container.read(devVersionMessageShownProvider.notifier).set();
 
   await tester.pumpWidget(
     UncontrolledProviderScope(
@@ -56,15 +55,6 @@ Future<ProviderContainer> pumpTestApp(WidgetTester tester, Database db) async {
     ),
   );
   await tester.pumpAndSettle();
-
-  // the test version message is only shown once per execution
-  final understand = find.byWidgetPredicate(
-    (widget) => widget is Text && _understandTexts.contains(widget.data),
-  );
-  if (understand.evaluate().isNotEmpty) {
-    await tester.tap(understand);
-    await tester.pumpAndSettle();
-  }
 
   return container;
 }

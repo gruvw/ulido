@@ -84,6 +84,26 @@ void main() {
     expect(location(container), AppRoutes.lists.location(accountId!));
   });
 
+  testWidgets("only shows the message of the dev version once", (tester) async {
+    final accounts = [
+      for (final name in ["first", "second"]) CreateOfflineAccount(name: name),
+    ];
+    for (final account in accounts) {
+      await ActionService(db).run(account);
+    }
+
+    final container = await pumpTestApp(tester, db, withDevVersionMessage: true);
+    expect(find.text(l10n.devVersionTitle), findsOneWidget);
+    await tester.tap(find.text(l10n.devVersionConfirm));
+    await tester.pumpAndSettle();
+
+    for (final account in accounts) {
+      container.read(routerProvider).go(AppRoutes.lists.location(account.accountId));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.devVersionTitle), findsNothing);
+    }
+  });
+
   Future<void> tapBack(WidgetTester tester) async {
     await tester.tap(find.byIcon(UIIcons.back));
     await tester.pumpAndSettle();

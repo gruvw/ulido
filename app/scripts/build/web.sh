@@ -5,7 +5,9 @@
 
 source "$(dirname "$0")/common.sh"
 
-# --no-web-resources-cdn: otherwise the application downloads its engine and a font from Google at startup
+dart scripts/web_dependencies.dart --install
+
+# without --no-web-resources-cdn, the application would download its engine and a font from Google
 flutter build web --release --no-web-resources-cdn "${dart_defines[@]}"
 
 # Flutter has several engines, only this one is used, see web/flutter_bootstrap.js
@@ -16,7 +18,8 @@ rm -r build/web/engines
 # never requested: flutter_bootstrap.js already contains flutter.js, and service_worker.js is ours
 rm -f build/web/{flutter.js,flutter.js.map,flutter_service_worker.js}
 
-# .bak: macOS and Linux do not have the same sed, this is the only way that works on both
+# set the correct application title
+# .bak: macOS and Linux do not have the same sed, this works on both
 sed -i.bak "s/Ulido Dev/$title/" build/web/{index.html,manifest.json}
 rm build/web/*.bak
 

@@ -4,10 +4,9 @@
 import "package:material_ui/material_ui.dart";
 import "package:ulido/i18n/utils/context_locale.dart";
 import "package:ulido/static/layouts.dart";
-import "package:ulido/static/styles/ui_colors.dart";
 import "package:ulido/static/styles/ui_text.dart";
 import "package:ulido/view/component/button/outlined.dart";
-import "package:ulido/view/component/button/solid.dart";
+import "package:ulido/view/component/dialog/confirm_button.dart";
 import "package:ulido/view/component/dialog/plain_dialog.dart";
 
 class CancelDialog extends StatelessWidget {
@@ -48,26 +47,12 @@ class CancelDialog extends StatelessWidget {
             onPressed: modalOnPressed(context, onCancel),
             child: Text(cancelText ?? l10n.cancelButton, style: UITexts.normal),
           ),
-          if (danger)
-            PlainOutlinedButton(
-              onPressed: modalOnPressed(context, onConfirm),
-              foregroundColor: UIColors.background,
-              backgroundColor: UIColors.danger,
-              borderColor: UIColors.none,
-              child: Text(
-                confirmedText ?? l10n.confirmButton,
-                style: UITexts.normal.apply(color: UIColors.secondary),
-              ),
-            )
-          else
-            SolidButtonPrimary(
-              onPressed: modalOnPressed(context, onConfirm),
-              enabled: confirmEnabled,
-              child: Text(
-                confirmedText ?? l10n.confirmButton,
-                style: UITexts.normal.apply(color: UIColors.secondary),
-              ),
-            ),
+          ConfirmButton(
+            text: confirmedText,
+            danger: danger,
+            enabled: confirmEnabled,
+            onPressed: modalOnPressed(context, onConfirm),
+          ),
         ],
       ),
     );

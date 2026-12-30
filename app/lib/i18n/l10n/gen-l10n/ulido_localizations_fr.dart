@@ -157,6 +157,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Bienvenue sur Ulido !\nVous pouvez créer un compte en ligne pour profiter des fonctionnalités associées comme la synchronisation et le partage, ou utiliser un compte hors ligne et accéder immédiatement à l\'application.';
 
   @override
+  String get notSavedTitle => 'Vos listes ne seront pas enregistrées';
+
+  @override
+  String get notSavedMessage =>
+      'Votre navigateur n\'autorise pas Ulido à enregistrer des données sur cet appareil : **vos listes seront perdues quand vous fermerez cette page**.\nPour les garder, autorisez ce site à enregistrer des données dans les paramètres de votre navigateur, ou utilisez un autre navigateur.';
+
+  @override
+  String get notSavedConfirm => 'J\'ai compris';
+
+  @override
   String get newListTitle => 'Titre de la nouvelle liste';
 
   @override
@@ -196,14 +206,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notImplementedConfirm => 'Ok';
 
   @override
-  String get testVersionTitle => 'Version de test';
+  String get devVersionTitle => 'Version dev';
 
   @override
-  String get testVersionContent =>
-      'Ceci est une version de test de l\'application.\nN\'y stockez pas de données importantes et utilisez-la uniquement pour la tester.';
+  String get devVersionMessage =>
+      'Ceci est une version dev de l\'application.\n**N\'y stockez pas de données importantes et utilisez-la uniquement pour la tester.**';
 
   @override
-  String get testVersionConfirm => 'J\'ai compris';
+  String get devVersionConfirm => 'J\'ai compris';
 
   @override
   String get validationAccountMissing => 'Le nom du compte est obligatoire.';

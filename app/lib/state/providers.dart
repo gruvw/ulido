@@ -12,6 +12,18 @@ import "package:ulido/state/persistence/providers.dart";
 
 final packageInfoProvider = FutureProvider<PackageInfo>((ref) => PackageInfo.fromPlatform());
 
+/// To only show it once each time the application is opened.
+final devVersionMessageShownProvider = NotifierProvider<DevVersionMessageShown, bool>(
+  DevVersionMessageShown.new,
+);
+
+class DevVersionMessageShown extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set() => state = true;
+}
+
 final actionsProvider = Provider<ActionService>(
   (ref) => ActionService(ref.watch(dbProvider)),
 );

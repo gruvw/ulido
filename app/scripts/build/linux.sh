@@ -7,6 +7,9 @@ source "$(dirname "$0")/common.sh"
 
 package=${name,,} # Debian does not accept capital letters
 
+# the program that opens the AppImage: change its version and its two hashes together
+runtime_version=20251108
+
 # the processor of this computer, Flutter can not build for another one
 machine=$(uname -m)
 case "$machine" in
@@ -42,7 +45,7 @@ cat > "$desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=$title
-Comment=Manage your lists
+Comment=Simple lists that help you think
 Exec=$package
 Icon=$id
 StartupWMClass=$id
@@ -60,7 +63,7 @@ ln -s ulido "$app/AppRun"
 
 # an AppImage is the program that opens it (the runtime), followed by the compressed folder
 # its version is fixed and verified, as it runs on the computers of the users
-curl -fsSL --retry 3 -o "$output.AppImage" "https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-$machine"
+curl -fsSL --retry 3 -o "$output.AppImage" "https://github.com/AppImage/type2-runtime/releases/download/$runtime_version/runtime-$machine"
 echo "$runtime_sha256  $output.AppImage" | sha256sum --check --quiet
 mksquashfs "$app" "$folder/app.squashfs" -comp zstd -root-owned -quiet -no-progress
 cat "$folder/app.squashfs" >> "$output.AppImage"

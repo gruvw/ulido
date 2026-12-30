@@ -56,7 +56,7 @@ void main() {
     expect(find.text(l10n.copiedButton), findsOneWidget);
     expect(tester.getSize(button), size);
 
-    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(CopyButton.copiedDuration);
     expect(find.text(l10n.copiedButton), findsNothing);
     expect(find.text(l10n.copyButton), findsOneWidget);
 
@@ -69,10 +69,12 @@ void main() {
     final licenses = await tester.runAsync(() => loadLicenses().toList());
     String text(LicenseEntry license) => license.paragraphs.map((p) => p.text).join("\n");
 
-    expect(licenses!.map((l) => l.packages.single), ["Ulido", "Inter"]);
+    expect(licenses!.map((l) => l.packages.single), ["Ulido", "Inter", "Noto"]);
     expect(text(licenses.first), contains("GNU AFFERO GENERAL PUBLIC LICENSE"));
     expect(text(licenses.first), contains("Microsoft Visual C++ runtime"));
-    expect(text(licenses.last), contains("SIL OPEN FONT LICENSE"));
+    for (final font in licenses.skip(1)) {
+      expect(text(font), contains("SIL OPEN FONT LICENSE"));
+    }
 
     final paragraphs = licenses.first.paragraphs.map((p) => p.text);
     expect(paragraphs, contains("Additional terms"));

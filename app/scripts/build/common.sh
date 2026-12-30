@@ -4,7 +4,7 @@
 # Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
 
 # Start of the build script of each platform, not to be run by itself
-# The result is in app/dist, never signed with the private keys
+# The result is in app/dist/, never signed with the private keys
 
 source "$(dirname "${BASH_SOURCE[0]}")/../channel.sh"
 

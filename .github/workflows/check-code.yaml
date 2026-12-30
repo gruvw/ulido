@@ -1,4 +1,4 @@
-name: Check
+name: Check code
 
 on:
   workflow_call:
@@ -19,6 +19,9 @@ jobs:
       - name: Check for errors in the scripts
         run: git ls-files -z '*.sh' | xargs -0 shellcheck
 
+      - name: Check for errors in the workflows
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
       - name: Check the license of the files
         run: dart tools/license.dart --check
 
@@ -34,7 +37,7 @@ jobs:
           dart run build_runner build
           flutter gen-l10n
 
-          # otherwise, git diff ignores the new files
+          # otherwise, git diff would ignore the new files
           git add --intent-to-add lib
           if ! git diff --exit-code lib; then
             echo "::error::The generated code is outdated, generate it again (see CONTRIBUTING.md)"

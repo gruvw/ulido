@@ -25,6 +25,7 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
 - [ ] Write the full roadmap from notes and github issues
 - [ ] Use the proper way to theme the app (not my custom way with workarounds and duplicated values), and check the whole light color theme: uniform colors
 - [ ] Make (or check that) offline account names are only for display and are using an underlying unique id (maybe relax their requirements to allow for spaces and capitals for example) could also rename it to something else than "account" name if that is missleading, make it called username on the online accounts and start with an indicative prefix @
+    - [ ] Could probably remove the welcome message pop up then.
 - [ ] Check the new SQLite database and the go_router navigation
 
 - [ ] Lexoranking: order the lists and items by hand
@@ -38,7 +39,6 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
 ## Application
 
 - [ ] Treat the database as live: migrate the database at every change of the tables, with tests, instead of erasing it (and update the rule in `CLAUDE.md`)
-- [ ] Any (privacy friendly) way to know how many users are using the app and which version/platform? such as GoatCounter or similar?
 
 - [ ] Rework the sidebar of the app to use standard components (other places also need standard components?)
 - [ ] Easy deployments and distributions
@@ -51,6 +51,7 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
 - [ ] Explain the icon of the offline accounts (icon hint/tooltip): "local only, not cloud sync, make backups using the export feature"
 - [ ] Fixed width input text modals, with option to expand note for writing
 
+- [ ] Check website SEO
 - [ ] Add a bug report link to github issues on the app
 - [ ] Have an expandable beta downloads section on the website (with a warning)
 - [ ] Search items
@@ -68,6 +69,7 @@ You are welcome to [open a pull request](https://github.com/gruvw/ulido/pulls) f
 
 - [ ] Differentiate between user settings (scoped to user) from list settings (for the whole list) from item settings
 
+- [ ] "A new update is available" menu indicator
 - [ ] Restore what was recently deleted
 - [ ] New update available message in the app
 - [ ] Keyboard shortcuts for the whole application, vim-like, with a help page showing them

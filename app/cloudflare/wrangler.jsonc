@@ -1,4 +1,4 @@
-// Hosting of the web version on Cloudflare Workers (static files only), deployed by .github/workflows/deploy-web-app.yaml
+// Hosting of the web app on Cloudflare Workers (static files only), deployed by .github/workflows/deploy-web-app.yaml
 {
   // without --env: not available at any address, and never replaces the release
   "name": "ulido-dev-web",

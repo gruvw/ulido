@@ -196,6 +196,18 @@
   "@createAccountMessage": {
     "description": "Content of the welcome dialog"
   },
+  "notSavedTitle": "Your lists will not be saved",
+  "@notSavedTitle": {
+    "description": "Title of the warning displayed after the welcome dialog, only in a browser that refuses to save any data"
+  },
+  "notSavedMessage": "Your browser does not allow Ulido to save data on this device: **your lists will be lost when you close this page**.\nTo keep them, allow this website to save data in the settings of your browser, or use another browser.",
+  "@notSavedMessage": {
+    "description": "Content of the warning displayed in a browser that refuses to save any data, in Markdown"
+  },
+  "notSavedConfirm": "I understand",
+  "@notSavedConfirm": {
+    "description": "Button to close the warning displayed in a browser that refuses to save any data"
+  },
   "newListTitle": "New List Title",
   "@newListTitle": {
     "description": "Title of the dialog to create a list"
@@ -248,17 +260,17 @@
   "@notImplementedConfirm": {
     "description": "Button to close the dialog for missing functionalities"
   },
-  "testVersionTitle": "Test Version",
-  "@testVersionTitle": {
-    "description": "Title of the test version dialog"
+  "devVersionTitle": "Dev version",
+  "@devVersionTitle": {
+    "description": "Title of the warning displayed when opening a build of the dev channel, which the users never have"
   },
-  "testVersionContent": "This is a test version of the application.\nDon't store valuable data and only use for testing purposes.",
-  "@testVersionContent": {
-    "description": "Content of the test version dialog"
+  "devVersionMessage": "This is a dev version of the application.\n**Don't store valuable data and only use it for testing purposes.**",
+  "@devVersionMessage": {
+    "description": "Content of the warning displayed when opening a build of the dev channel, in Markdown"
   },
-  "testVersionConfirm": "I understand",
-  "@testVersionConfirm": {
-    "description": "Button to close the test version dialog"
+  "devVersionConfirm": "I understand",
+  "@devVersionConfirm": {
+    "description": "Button to close the warning displayed when opening a build of the dev channel"
   },
   "validationAccountMissing": "Account name is mandatory.",
   "@validationAccountMissing": {

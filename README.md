@@ -33,7 +33,7 @@ Check out the **[roadmap](docs/roadmap.md)** for everything that is already plan
 
 ## Support
 
-Ulido is free, with no ads. It can be supported on Ko-fi:
+Ulido is free, with no ads and no tracking. It can be supported on Ko-fi:
 
 [![Support Ulido on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/gruvw)
 
@@ -56,7 +56,7 @@ The iOS application is not signed: it can only be installed after signing it wit
 
 ## Build from source
 
-Each platform (`android`, `ios`, `linux`, `macos`, `web` and `windows`) has a build script in [`app/scripts/build`](app/scripts/build), which writes the results to `app/dist`:
+Each platform (`android`, `ios`, `linux`, `macos`, `web` and `windows`) has a build script in [`app/scripts/build/`](app/scripts/build/), which writes the results to `app/dist/`:
 
 ```sh
 ULIDO_CHANNEL=<channel> app/scripts/build/<platform>.sh
@@ -98,11 +98,11 @@ Before contributing, please read the [contributing guide](CONTRIBUTING.md).
 
 Repository structure:
 
-- [`app`](app): the [Flutter](https://flutter.dev) application, for all the platforms (including the web version)
-- [`website`](website): the website for <https://ulido.org>, in plain HTML, CSS and JavaScript
-- [`docs`](docs): roadmap, screenshots, and other documentation
-- [`tools`](tools): small programs to maintain the repository
-- `server`: the backend server for the online accounts (not started yet)
+- [`app/`](app/): the [Flutter](https://flutter.dev) application, for all the platforms (including the web app)
+- [`website/`](website/): the website for <https://ulido.org>, in plain HTML, CSS and JavaScript
+- [`docs/`](docs/): roadmap, screenshots, and other documentation
+- [`tools/`](tools/): small programs to maintain the repository
+- `server/`: the backend server for the online accounts (not started yet)
 
 ### Philosophy
 
@@ -121,15 +121,15 @@ It mainly uses:
 - [Riverpod](https://riverpod.dev) for the state
 - [go_router](https://pub.dev/packages/go_router) for the navigation
 
-The code is in [`app/lib`](app/lib):
+The code is in [`app/lib/`](app/lib/):
 
-- [`logic`](app/lib/logic): what the application does, without any UI, including the actions ([`logic/action`](app/lib/logic/action))
-- [`model`](app/lib/model): data classes
-- [`state`](app/lib/state): database ([`state/persistence`](app/lib/state/persistence)) and Riverpod providers
-- [`view`](app/lib/view): only the UI (pages, components and navigation)
-- [`i18n`](app/lib/i18n): internationalization (translations)
-- [`static`](app/lib/static): constants, styles and build options
-- [`utils`](app/lib/utils): small general helpers
+- [`logic/`](app/lib/logic/): what the application does, without any UI, including the actions ([`logic/action/`](app/lib/logic/action/))
+- [`model/`](app/lib/model/): data classes
+- [`state/`](app/lib/state/): database ([`state/persistence/`](app/lib/state/persistence/)) and Riverpod providers
+- [`view/`](app/lib/view/): only the UI (pages, components and navigation)
+- [`i18n/`](app/lib/i18n/): internationalization (translations)
+- [`static/`](app/lib/static/): constants, styles and build options
+- [`utils/`](app/lib/utils/): small general helpers
 
 Main architectural decisions:
 

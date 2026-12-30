@@ -1,4 +1,4 @@
-name: Check web deployment
+name: Check web app deployment
 
 # after each deployment, and every week, as Cloudflare can also change something in between
 # does not have the token of the deployment, as it runs code of the project
@@ -14,14 +14,14 @@ permissions:
   contents: read
 
 jobs:
-  web:
+  web-app:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Check the web version online
+      - name: Check the web app version online
         env:
           ULIDO_CHANNEL: ${{ inputs.channel }}
           GH_TOKEN: ${{ github.token }}
-        run: app/scripts/check_web_deployment.sh
+        run: app/scripts/check_web_app_deployment.sh

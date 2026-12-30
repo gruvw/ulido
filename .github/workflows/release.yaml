@@ -1,7 +1,7 @@
 name: Release
 
 # when the draft made by draft-release.yaml is published
-# only the web version has to be put online, the others are downloaded from the release itself
+# only the web app has to be put online, the others are downloaded from the release itself
 on:
   release:
     types: [released]

@@ -4,6 +4,7 @@
 import "package:flutter/foundation.dart";
 
 export "architecture/web.dart" if (dart.library.io) "architecture/native.dart";
+export "storage/web.dart" if (dart.library.io) "storage/native.dart";
 
 String get platformName => kIsWeb
     ? "Web"

@@ -7,6 +7,8 @@
 # checks that the application starts once installed: it has to open its database, in the folder of its channel
 
 max_start_seconds=90
+# it could still stop just after it started
+min_running_seconds=5
 
 # check_unused <folder of the data>: stops if the channel already has data
 check_unused() {
@@ -28,8 +30,7 @@ check_start() {
 
   for _ in $(seq "$max_start_seconds"); do
     if is_ready; then
-      # it could still stop just after
-      sleep 5
+      sleep "$min_running_seconds"
       kill "$process" || break
       wait "$process" || true
       echo "The application starts"

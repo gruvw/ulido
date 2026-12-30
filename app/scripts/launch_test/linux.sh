@@ -19,10 +19,9 @@ test_package() {
   "$engine" run --rm --security-opt label=disable --volume "$PWD:/app:ro" --env package="${name,,}" --env id="$id" "$1" bash -euo pipefail -c "$2"'
     source /app/scripts/launch_test/common.sh
 
-    export DISPLAY=:0
-    Xvfb "$DISPLAY" &
-    # the virtual screen needs a moment before it can be used
-    sleep 3
+    # the virtual screen writes its number once it can be used
+    read -r -t "$max_start_seconds" screen < <(Xvfb -displayfd 1)
+    export DISPLAY=":$screen"
 
     is_ready() { has_tables "$HOME/.local/share/$id/ulido.sqlite"; }
     check_start "$package"
