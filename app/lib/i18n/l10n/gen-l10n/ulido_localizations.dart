@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'ulido_localizations_en.dart';
@@ -62,8 +62,7 @@ import 'ulido_localizations_fr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,15 +70,13 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,16 +84,11 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('fr'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('fr')];
 
   /// Default button to confirm a dialog
   ///
@@ -140,6 +132,18 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get deleteButton;
 
+  /// Button to copy the details of the application, to report an issue
+  ///
+  /// In en, this message translates to:
+  /// **'Copy info'**
+  String get copyButton;
+
+  /// Replaces the text of the copy button once pressed
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copiedButton;
+
   /// Button to log in to an online account
   ///
   /// In en, this message translates to:
@@ -152,28 +156,28 @@ abstract class AppLocalizations {
   /// **'Add Account'**
   String get authenticateTitle;
 
-  /// Tab to create an account
+  /// Tab to create an account, keep it short
   ///
   /// In en, this message translates to:
   /// **'Create Account'**
   String get createAccountTab;
 
-  /// Tab to log in to an existing account
+  /// Tab to log in to an existing account, keep it short
   ///
   /// In en, this message translates to:
   /// **'Log In'**
   String get loginTab;
 
-  /// Tab to create an online account
+  /// Tab to create an online account, keep it short
   ///
   /// In en, this message translates to:
-  /// **'Online Account'**
+  /// **'Online'**
   String get onlineAccountTab;
 
-  /// Tab to create an offline account
+  /// Tab to create an offline account, keep it short
   ///
   /// In en, this message translates to:
-  /// **'Offline Account'**
+  /// **'Offline'**
   String get offlineAccountTab;
 
   /// Label of the email field
@@ -296,6 +300,66 @@ abstract class AppLocalizations {
   /// **'Delete account'**
   String get drawerDeleteAccount;
 
+  /// Title of the page about the application, and drawer entry to open it
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// Label of the version of the application
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get aboutVersion;
+
+  /// Label of the channel: dev, beta or release
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get aboutChannel;
+
+  /// Label of the platform, such as Android or Linux
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get aboutPlatform;
+
+  /// Label of the processor type, such as arm64
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture'**
+  String get aboutArchitecture;
+
+  /// Label of the commit of the source code used for the build
+  ///
+  /// In en, this message translates to:
+  /// **'Commit'**
+  String get aboutCommit;
+
+  /// Summary of the license, in Markdown
+  ///
+  /// In en, this message translates to:
+  /// **'Ulido is open source, under the [GNU AGPL-3.0]({license}) with [additional terms]({additionalTerms}). You can share and change it under these terms. It comes without any warranty.'**
+  String aboutLicense({required String license, required String additionalTerms});
+
+  /// Button to open the website
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get aboutWebsite;
+
+  /// Button to open the source code, on GitHub
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get aboutSourceCode;
+
+  /// Button to read the licenses of Ulido and of the packages it uses
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get aboutLicenses;
+
   /// Title of the welcome dialog
   ///
   /// In en, this message translates to:
@@ -313,6 +377,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome to Ulido!\nYou can create an online account to benefit from the associated functionalities such as syncing and sharing, or use an offline account and access the application right away.'**
   String get createAccountMessage;
+
+  /// Title of the warning displayed after the welcome dialog, only in a browser that refuses to save any data
+  ///
+  /// In en, this message translates to:
+  /// **'Your lists will not be saved'**
+  String get notSavedTitle;
+
+  /// Content of the warning displayed in a browser that refuses to save any data, in Markdown
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser does not allow Ulido to save data on this device: **your lists will be lost when you close this page**.\nTo keep them, allow this website to save data in the settings of your browser, or use another browser.'**
+  String get notSavedMessage;
+
+  /// Button to close the warning displayed in a browser that refuses to save any data
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get notSavedConfirm;
 
   /// Title of the dialog to create a list
   ///
@@ -392,23 +474,23 @@ abstract class AppLocalizations {
   /// **'Ok'**
   String get notImplementedConfirm;
 
-  /// Title of the test version dialog
+  /// Title of the warning displayed when opening a build of the dev channel, which the users never have
   ///
   /// In en, this message translates to:
-  /// **'Test Version'**
-  String get testVersionTitle;
+  /// **'Dev version'**
+  String get devVersionTitle;
 
-  /// Content of the test version dialog
+  /// Content of the warning displayed when opening a build of the dev channel, in Markdown
   ///
   /// In en, this message translates to:
-  /// **'This is a test version of the application.\nDon\'t store valuable data and only use for testing purposes.'**
-  String get testVersionContent;
+  /// **'This is a dev version of the application.\n**Don\'t store valuable data and only use it for testing purposes.**'**
+  String get devVersionMessage;
 
-  /// Button to close the test version dialog
+  /// Button to close the warning displayed when opening a build of the dev channel
   ///
   /// In en, this message translates to:
   /// **'I understand'**
-  String get testVersionConfirm;
+  String get devVersionConfirm;
 
   /// Error for an empty account name
   ///
@@ -419,8 +501,8 @@ abstract class AppLocalizations {
   /// Error for an account name of invalid length
   ///
   /// In en, this message translates to:
-  /// **'Account names must have between 2 and 20 characters.'**
-  String get validationAccountLength;
+  /// **'Account names must have between {min} and {max} characters.'**
+  String validationAccountLength({required int min, required int max});
 
   /// Error for an account name with invalid characters
   ///
@@ -507,8 +589,7 @@ abstract class AppLocalizations {
   String get orderingDone;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -517,8 +598,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

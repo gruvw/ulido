@@ -1,6 +1,7 @@
-"use strict";
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
 
-// --- theme: the one of the system, unless the other one was chosen with the button
+"use strict";
 
 const THEME_KEY = "theme";
 const root = document.documentElement;
@@ -63,8 +64,6 @@ function setUpTheme() {
   button.hidden = false;
 }
 
-// --- title: a checklist that can be ticked
-
 function setUpTitle() {
   for (const tick of document.querySelectorAll(".tick")) {
     tick.addEventListener("click", () => {
@@ -72,8 +71,6 @@ function setUpTitle() {
     });
   }
 }
-
-// --- main button: downloads the right file directly, the same as the card of the system
 
 const PLATFORMS = [
   // before Linux, as Android is also a Linux

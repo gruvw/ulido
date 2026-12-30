@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
-# Application for iOS, not signed: it has to be signed with an Apple developer account to be installed
+
+# Copyright © 2023 Ulido contributors, https://ulido.org
+# Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
+# Not signed: it has to be signed with an Apple developer account to be installed
+
 source "$(dirname "$0")/common.sh"
 
-apple/set_channel.sh "$ULIDO_CHANNEL"
-flutter build ios --release --no-codesign
+flutter build ios --release --no-codesign "${dart_defines[@]}"
+
+# there is no launch test on iOS: at least check that Xcode used the right channel
+built_id=$(plutil -extract CFBundleIdentifier raw build/ios/iphoneos/Runner.app/Info.plist)
+if [ "$built_id" != "$id" ]; then echo "The id is $built_id instead of $id" >&2; exit 1; fi
 
 package=$(mktemp -d)
 trap 'rm -rf "$package"' EXIT

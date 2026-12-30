@@ -1,19 +1,9 @@
 name: Website
 
-# puts ulido.org online when it changes, and when the first release is published
-# its download links need a release, it is not deployed before
+# puts ulido.org online after each merge: it also uses files of the application, with symbolic links
 on:
   push:
     branches: [main]
-    paths:
-      - website/**
-      # the website has links to these files
-      - docs/img/**
-      - app/assets/icons/launcher/**
-      - app/web/icons/**
-      - .github/workflows/website.yaml
-  release:
-    types: [released]
 
 permissions:
   contents: read
@@ -22,28 +12,14 @@ concurrency:
   group: website
 
 jobs:
-  deploy:
+  deploy-website:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          ref: main
 
-      - name: Check release
-        id: release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh api "repos/$GITHUB_REPOSITORY/releases/latest" --silent; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::The website will be deployed when the first release is published"
-          fi
-
-      - name: Deploy
-        if: steps.release.outputs.exists == 'true'
-        uses: ./.github/actions/deploy
+      - name: Deploy to Cloudflare
+        uses: ./.github/actions/deploy-cloudflare
         with:
           config: website/wrangler.jsonc
           token: ${{ secrets.CLOUDFLARE_API_TOKEN }}

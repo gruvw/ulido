@@ -1,0 +1,20 @@
+# Rules for all the Dart code of the repository, app/ adds the ones of Flutter
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    prefer_double_quotes: true
+    require_trailing_commas: true
+    always_use_package_imports: true
+    directives_ordering: true
+    unawaited_futures: true
+    cancel_subscriptions: true
+    avoid_void_async: true
+
+formatter:
+  page_width: 100
+  trailing_commas: preserve

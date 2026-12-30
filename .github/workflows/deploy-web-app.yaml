@@ -1,0 +1,50 @@
+name: Deploy web app
+
+# puts online the web app published in a GitHub release, then checks it
+# the check runs code of the project, so it can not be in the job that has the token
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: beta or release
+        type: string
+        required: true
+      tag:
+        description: Tag of the release that contains the web app
+        type: string
+        required: true
+    secrets:
+      cloudflare-token:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download web app
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p app/build/web
+          gh release download "$TAG" --pattern "*-web.tar.gz" --output - | tar -xz --strip-components 1 -C app/build/web
+
+      - name: Deploy to Cloudflare
+        uses: ./.github/actions/deploy-cloudflare
+        with:
+          config: app/cloudflare/wrangler.jsonc
+          environment: ${{ inputs.channel }}
+          token: ${{ secrets.cloudflare-token }}
+          account: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+
+  check-deployment:
+    needs: deploy
+    uses: ./.github/workflows/check-web-app-deployment.yaml
+    with:
+      channel: ${{ inputs.channel }}

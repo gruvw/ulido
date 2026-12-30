@@ -1,6 +1,10 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 sealed class AppRoutes {
   static const home = HomeRoute._();
   static const authenticate = AuthenticateRoute._();
+  static const about = AboutRoute._();
   static const lists = ListsRoute._();
   static const list = ListRoute._();
   static const item = ItemRoute._();
@@ -13,7 +17,6 @@ sealed class AppRoute {
   String get path;
 }
 
-/// Redirects to the lists of the selected account.
 class HomeRoute implements AppRoute {
   @override
   final String path = AppRoute.separator;
@@ -28,22 +31,25 @@ class AuthenticateRoute implements AppRoute {
   const AuthenticateRoute._();
 }
 
-/// The top-level lists of an account.
+class AboutRoute implements AppRoute {
+  @override
+  final String path = "${AppRoute.separator}about";
+
+  const AboutRoute._();
+}
+
 class ListsRoute implements AppRoute {
   static const _prefix = "${AppRoute.separator}accounts";
   static const pathParameter = "account";
 
   @override
-  final String path =
-      "$_prefix${AppRoute.separator}${AppRoute.parameter}$pathParameter";
+  final String path = "$_prefix${AppRoute.separator}${AppRoute.parameter}$pathParameter";
 
   const ListsRoute._();
 
-  String location(String accountId) =>
-      "$_prefix${AppRoute.separator}$accountId";
+  String location(String accountId) => "$_prefix${AppRoute.separator}$accountId";
 }
 
-/// The content of a top-level list, sub-route of [ListsRoute].
 class ListRoute implements AppRoute {
   static const pathParameter = "list";
 
@@ -56,10 +62,8 @@ class ListRoute implements AppRoute {
       "${AppRoutes.lists.location(accountId)}${AppRoute.separator}$listId";
 }
 
-/// The content of an item at any depth in a list, sub-route of [ListsRoute].
-///
-/// The items between the list and the opened one are not part of the location,
-/// they are always resolved from the database.
+/// Without the items between the list and the opened one, which could exceed the maximum length of
+/// an address: they come from the database.
 class ItemRoute implements AppRoute {
   static const pathParameter = "item";
 
@@ -69,12 +73,9 @@ class ItemRoute implements AppRoute {
 
   const ItemRoute._();
 
-  /// Gives the location of the list if [itemId] is the list itself.
   String location(String accountId, String listId, String itemId) {
     final listLocation = AppRoutes.list.location(accountId, listId);
 
-    return itemId == listId
-        ? listLocation
-        : "$listLocation${AppRoute.separator}$itemId";
+    return itemId == listId ? listLocation : "$listLocation${AppRoute.separator}$itemId";
   }
 }

@@ -31,6 +31,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteButton => 'Supprimer';
 
   @override
+  String get copyButton => 'Copier les infos';
+
+  @override
+  String get copiedButton => 'Copié';
+
+  @override
   String get loginButton => 'Se connecter';
 
   @override
@@ -43,10 +49,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loginTab => 'Se connecter';
 
   @override
-  String get onlineAccountTab => 'Compte en ligne';
+  String get onlineAccountTab => 'En ligne';
 
   @override
-  String get offlineAccountTab => 'Compte hors ligne';
+  String get offlineAccountTab => 'Hors ligne';
 
   @override
   String get emailFieldLabel => 'Adresse e-mail';
@@ -109,6 +115,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drawerDeleteAccount => 'Supprimer le compte';
 
   @override
+  String get aboutTitle => 'À propos';
+
+  @override
+  String get aboutVersion => 'Version';
+
+  @override
+  String get aboutChannel => 'Canal';
+
+  @override
+  String get aboutPlatform => 'Plateforme';
+
+  @override
+  String get aboutArchitecture => 'Architecture';
+
+  @override
+  String get aboutCommit => 'Commit';
+
+  @override
+  String aboutLicense({required String license, required String additionalTerms}) {
+    return 'Ulido est open source, sous licence [GNU AGPL-3.0]($license) avec des [conditions supplémentaires]($additionalTerms). Vous pouvez le partager et le modifier selon ces conditions. Il est fourni sans aucune garantie.';
+  }
+
+  @override
+  String get aboutWebsite => 'Site web';
+
+  @override
+  String get aboutSourceCode => 'Code source';
+
+  @override
+  String get aboutLicenses => 'Licences';
+
+  @override
   String get createAccountTitle => 'Création de compte';
 
   @override
@@ -117,6 +155,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get createAccountMessage =>
       'Bienvenue sur Ulido !\nVous pouvez créer un compte en ligne pour profiter des fonctionnalités associées comme la synchronisation et le partage, ou utiliser un compte hors ligne et accéder immédiatement à l\'application.';
+
+  @override
+  String get notSavedTitle => 'Vos listes ne seront pas enregistrées';
+
+  @override
+  String get notSavedMessage =>
+      'Votre navigateur n\'autorise pas Ulido à enregistrer des données sur cet appareil : **vos listes seront perdues quand vous fermerez cette page**.\nPour les garder, autorisez ce site à enregistrer des données dans les paramètres de votre navigateur, ou utilisez un autre navigateur.';
+
+  @override
+  String get notSavedConfirm => 'J\'ai compris';
 
   @override
   String get newListTitle => 'Titre de la nouvelle liste';
@@ -137,15 +185,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteCollectionTitle => 'Supprimer la collection';
 
   @override
-  String get deleteCollectionContent =>
-      'Voulez-vous vraiment supprimer la collection suivante ?';
+  String get deleteCollectionContent => 'Voulez-vous vraiment supprimer la collection suivante ?';
 
   @override
   String get deleteAccountTitle => 'Supprimer le compte';
 
   @override
-  String get deleteAccountContent =>
-      'Voulez-vous vraiment supprimer le compte suivant ?';
+  String get deleteAccountContent => 'Voulez-vous vraiment supprimer le compte suivant ?';
 
   @override
   String get editAccountTitle => 'Modifier le nom du compte';
@@ -154,28 +200,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notImplementedTitle => 'Non disponible';
 
   @override
-  String get notImplementedContent =>
-      'Désolé, cette fonctionnalité n\'est pas encore disponible.';
+  String get notImplementedContent => 'Désolé, cette fonctionnalité n\'est pas encore disponible.';
 
   @override
   String get notImplementedConfirm => 'Ok';
 
   @override
-  String get testVersionTitle => 'Version de test';
+  String get devVersionTitle => 'Version dev';
 
   @override
-  String get testVersionContent =>
-      'Ceci est une version de test de l\'application.\nN\'y stockez pas de données importantes et utilisez-la uniquement pour la tester.';
+  String get devVersionMessage =>
+      'Ceci est une version dev de l\'application.\n**N\'y stockez pas de données importantes et utilisez-la uniquement pour la tester.**';
 
   @override
-  String get testVersionConfirm => 'J\'ai compris';
+  String get devVersionConfirm => 'J\'ai compris';
 
   @override
   String get validationAccountMissing => 'Le nom du compte est obligatoire.';
 
   @override
-  String get validationAccountLength =>
-      'Le nom du compte doit contenir entre 2 et 20 caractères.';
+  String validationAccountLength({required int min, required int max}) {
+    return 'Le nom du compte doit contenir entre $min et $max caractères.';
+  }
 
   @override
   String get validationAccountContent =>

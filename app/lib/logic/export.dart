@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "dart:convert";
 import "dart:typed_data";
 
@@ -9,7 +12,6 @@ import "package:ulido/state/persistence/database/core/database.dart";
 import "package:ulido/static/fields.dart";
 import "package:ulido/static/values.dart";
 
-/// All the lists of an account, encoded in JSON.
 Future<Uint8List> exportAccount(Database db, String accountId) async {
   final (lists, descendants) = await db.transaction(
     () async => (

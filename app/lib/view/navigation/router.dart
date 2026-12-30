@@ -1,19 +1,20 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:go_router/go_router.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:material_ui/material_ui.dart";
 import "package:ulido/logic/event_notifier.dart";
 import "package:ulido/state/persistence/providers.dart";
 import "package:ulido/view/navigation/routes.dart";
+import "package:ulido/view/page/about/about_page.dart";
 import "package:ulido/view/page/authenticate/authenticate_page.dart";
 import "package:ulido/view/page/collection/collection_navigator.dart";
 import "package:ulido/view/page/lists/lists_page.dart";
 import "package:ulido/view/page/loading_page.dart";
 
-/// The location always follows the data. Each route checks that what it
-/// displays still exists and otherwise redirects to what contained it, the
-/// current route is checked again when something gets deleted.
-///
-/// Therefore pages never have to navigate after a deletion.
+/// When what is displayed gets deleted, the routes redirect to what contained it: the pages must
+/// not navigate after a deletion.
 final routerProvider = Provider<GoRouter>((ref) {
   final queries = ref.watch(dbProvider).queries;
 
@@ -30,8 +31,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     return exists ? null : AppRoutes.lists.location(accountId);
   }
 
-  // last opened item with the items containing it (from the list),
-  // as they can not be found in the database anymore once it is deleted
+  // kept here, as the database does not know the parents of an item anymore once it is deleted
   var openedItemPath = <String>[];
 
   Future<String?> redirectItem(GoRouterState state) async {
@@ -82,6 +82,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const AuthenticatePage(),
       ),
       GoRoute(
+        path: AppRoutes.about.path,
+        builder: (context, state) => const AboutPage(),
+      ),
+      GoRoute(
         path: AppRoutes.lists.path,
         redirect: (context, state) async {
           final exists = await queries.accountExists(_accountId(state));
@@ -119,14 +123,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-String _accountId(GoRouterState state) =>
-    state.pathParameters[ListsRoute.pathParameter]!;
+String _accountId(GoRouterState state) => state.pathParameters[ListsRoute.pathParameter]!;
 
-String _listId(GoRouterState state) =>
-    state.pathParameters[ListRoute.pathParameter]!;
+String _listId(GoRouterState state) => state.pathParameters[ListRoute.pathParameter]!;
 
-String? _itemId(GoRouterState state) =>
-    state.pathParameters[ItemRoute.pathParameter];
+String? _itemId(GoRouterState state) => state.pathParameters[ItemRoute.pathParameter];
 
 /// The list and item routes share the same page, it holds the stack of opened items.
 Page<void> _collectionPage(BuildContext context, GoRouterState state) {

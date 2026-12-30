@@ -1,4 +1,6 @@
-/// Keys of the values persisted in the key-value store.
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 abstract class KvsFields {
   static const String selectedAccountId = "selected_account_id";
   static const String defaultListType = "default_list_type";

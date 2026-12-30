@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 abstract class UILayout {
   static const appBarLeadingSpacing = 10.0;
   static const appBarLeadingWidth = 100.0;
@@ -71,6 +74,8 @@ abstract class DialogLayout {
   static const bodyVerticalPadding = 15.0;
   static const outerHorizontalMargin = 25.0;
 
+  static const actionsSpacing = 10.0;
+
   static const buttonsContentMaxWidth = 180.0;
   static const buttonsContentSpacing = 7.0;
 
@@ -92,4 +97,13 @@ abstract class DrawerLayout {
   static const tileButtonSpacing = 8.0;
 
   static const sectionSpacing = 20.0;
+}
+
+abstract class AboutPageLayout {
+  static const maxWidth = 500.0;
+  static const padding = 20.0;
+  static const sectionSpacing = 24.0;
+
+  static const detailVerticalPadding = 3.0;
+  static const detailLabelWidth = 120.0;
 }

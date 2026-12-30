@@ -28,6 +28,14 @@
   "@deleteButton": {
     "description": "Button to confirm a deletion"
   },
+  "copyButton": "Copy info",
+  "@copyButton": {
+    "description": "Button to copy the details of the application, to report an issue"
+  },
+  "copiedButton": "Copied",
+  "@copiedButton": {
+    "description": "Replaces the text of the copy button once pressed"
+  },
   "loginButton": "Log In",
   "@loginButton": {
     "description": "Button to log in to an online account"
@@ -38,19 +46,19 @@
   },
   "createAccountTab": "Create Account",
   "@createAccountTab": {
-    "description": "Tab to create an account"
+    "description": "Tab to create an account, keep it short"
   },
   "loginTab": "Log In",
   "@loginTab": {
-    "description": "Tab to log in to an existing account"
+    "description": "Tab to log in to an existing account, keep it short"
   },
-  "onlineAccountTab": "Online Account",
+  "onlineAccountTab": "Online",
   "@onlineAccountTab": {
-    "description": "Tab to create an online account"
+    "description": "Tab to create an online account, keep it short"
   },
-  "offlineAccountTab": "Offline Account",
+  "offlineAccountTab": "Offline",
   "@offlineAccountTab": {
-    "description": "Tab to create an offline account"
+    "description": "Tab to create an offline account, keep it short"
   },
   "emailFieldLabel": "Email address",
   "@emailFieldLabel": {
@@ -132,6 +140,50 @@
   "@drawerDeleteAccount": {
     "description": "Drawer entry to delete the account"
   },
+  "aboutTitle": "About",
+  "@aboutTitle": {
+    "description": "Title of the page about the application, and drawer entry to open it"
+  },
+  "aboutVersion": "Version",
+  "@aboutVersion": {
+    "description": "Label of the version of the application"
+  },
+  "aboutChannel": "Channel",
+  "@aboutChannel": {
+    "description": "Label of the channel: dev, beta or release"
+  },
+  "aboutPlatform": "Platform",
+  "@aboutPlatform": {
+    "description": "Label of the platform, such as Android or Linux"
+  },
+  "aboutArchitecture": "Architecture",
+  "@aboutArchitecture": {
+    "description": "Label of the processor type, such as arm64"
+  },
+  "aboutCommit": "Commit",
+  "@aboutCommit": {
+    "description": "Label of the commit of the source code used for the build"
+  },
+  "aboutLicense": "Ulido is open source, under the [GNU AGPL-3.0]({license}) with [additional terms]({additionalTerms}). You can share and change it under these terms. It comes without any warranty.",
+  "@aboutLicense": {
+    "description": "Summary of the license, in Markdown",
+    "placeholders": {
+      "license": { "type": "String" },
+      "additionalTerms": { "type": "String" }
+    }
+  },
+  "aboutWebsite": "Website",
+  "@aboutWebsite": {
+    "description": "Button to open the website"
+  },
+  "aboutSourceCode": "Source code",
+  "@aboutSourceCode": {
+    "description": "Button to open the source code, on GitHub"
+  },
+  "aboutLicenses": "Licenses",
+  "@aboutLicenses": {
+    "description": "Button to read the licenses of Ulido and of the packages it uses"
+  },
   "createAccountTitle": "Account creation",
   "@createAccountTitle": {
     "description": "Title of the welcome dialog"
@@ -143,6 +195,18 @@
   "createAccountMessage": "Welcome to Ulido!\nYou can create an online account to benefit from the associated functionalities such as syncing and sharing, or use an offline account and access the application right away.",
   "@createAccountMessage": {
     "description": "Content of the welcome dialog"
+  },
+  "notSavedTitle": "Your lists will not be saved",
+  "@notSavedTitle": {
+    "description": "Title of the warning displayed after the welcome dialog, only in a browser that refuses to save any data"
+  },
+  "notSavedMessage": "Your browser does not allow Ulido to save data on this device: **your lists will be lost when you close this page**.\nTo keep them, allow this website to save data in the settings of your browser, or use another browser.",
+  "@notSavedMessage": {
+    "description": "Content of the warning displayed in a browser that refuses to save any data, in Markdown"
+  },
+  "notSavedConfirm": "I understand",
+  "@notSavedConfirm": {
+    "description": "Button to close the warning displayed in a browser that refuses to save any data"
   },
   "newListTitle": "New List Title",
   "@newListTitle": {
@@ -196,25 +260,29 @@
   "@notImplementedConfirm": {
     "description": "Button to close the dialog for missing functionalities"
   },
-  "testVersionTitle": "Test Version",
-  "@testVersionTitle": {
-    "description": "Title of the test version dialog"
+  "devVersionTitle": "Dev version",
+  "@devVersionTitle": {
+    "description": "Title of the warning displayed when opening a build of the dev channel, which the users never have"
   },
-  "testVersionContent": "This is a test version of the application.\nDon't store valuable data and only use for testing purposes.",
-  "@testVersionContent": {
-    "description": "Content of the test version dialog"
+  "devVersionMessage": "This is a dev version of the application.\n**Don't store valuable data and only use it for testing purposes.**",
+  "@devVersionMessage": {
+    "description": "Content of the warning displayed when opening a build of the dev channel, in Markdown"
   },
-  "testVersionConfirm": "I understand",
-  "@testVersionConfirm": {
-    "description": "Button to close the test version dialog"
+  "devVersionConfirm": "I understand",
+  "@devVersionConfirm": {
+    "description": "Button to close the warning displayed when opening a build of the dev channel"
   },
   "validationAccountMissing": "Account name is mandatory.",
   "@validationAccountMissing": {
     "description": "Error for an empty account name"
   },
-  "validationAccountLength": "Account names must have between 2 and 20 characters.",
+  "validationAccountLength": "Account names must have between {min} and {max} characters.",
   "@validationAccountLength": {
-    "description": "Error for an account name of invalid length"
+    "description": "Error for an account name of invalid length",
+    "placeholders": {
+      "min": { "type": "int" },
+      "max": { "type": "int" }
+    }
   },
   "validationAccountContent": "Account names must only contain alphanumeric characters or underscores.",
   "@validationAccountContent": {

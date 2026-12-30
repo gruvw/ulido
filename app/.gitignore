@@ -21,5 +21,10 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Web, see scripts/web_dependencies.dart
+/web/drift_worker.js
+/web/fonts/
+/web/sqlite3.wasm
+
 # Cloudflare
 .wrangler/

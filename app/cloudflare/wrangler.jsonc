@@ -1,7 +1,7 @@
-// Hosting of the web version on Cloudflare Workers (static files only)
-// usage, after building the web version: npx wrangler deploy --config cloudflare/wrangler.jsonc --env <release|beta>
+// Hosting of the web app on Cloudflare Workers (static files only), deployed by .github/workflows/deploy-web-app.yaml
 {
-  "name": "ulido-web",
+  // without --env: not available at any address, and never replaces the release
+  "name": "ulido-dev-web",
   "compatibility_date": "2026-12-25",
   // only available at the addresses below
   "workers_dev": false,

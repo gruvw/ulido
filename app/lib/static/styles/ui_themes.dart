@@ -1,8 +1,10 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:material_ui/material_ui.dart";
 import "package:ulido/static/styles/ui_colors.dart";
 
 abstract class UIThemes {
-  // Material 3 color scheme
   static const colorScheme = ColorScheme(
     brightness: Brightness.light,
     primary: UIColors.background,
@@ -15,6 +17,11 @@ abstract class UIThemes {
     onSurface: UIColors.primary,
     surfaceTint: UIColors.none,
     surfaceContainerHighest: UIColors.none,
+  );
+
+  // otherwise, it would be the primary color of the scheme, which is the one of the background
+  static const listTileTheme = ListTileThemeData(
+    selectedColor: UIColors.primary,
   );
 
   static const textSelectionTheme = TextSelectionThemeData(

@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -49,8 +52,7 @@ void main() {
   String itemLocation(String itemId) =>
       AppRoutes.item.location(account.accountId, list.listId, itemId);
 
-  String location(ProviderContainer container) =>
-      container.read(routerProvider).state.uri.path;
+  String location(ProviderContainer container) => container.read(routerProvider).state.uri.path;
 
   Future<ProviderContainer> openSubitem(WidgetTester tester) async {
     await fill();
@@ -80,6 +82,26 @@ void main() {
 
     final accountId = await db.queries.getHomeAccountId();
     expect(location(container), AppRoutes.lists.location(accountId!));
+  });
+
+  testWidgets("only shows the message of the dev version once", (tester) async {
+    final accounts = [
+      for (final name in ["first", "second"]) CreateOfflineAccount(name: name),
+    ];
+    for (final account in accounts) {
+      await ActionService(db).run(account);
+    }
+
+    final container = await pumpTestApp(tester, db, withDevVersionMessage: true);
+    expect(find.text(l10n.devVersionTitle), findsOneWidget);
+    await tester.tap(find.text(l10n.devVersionConfirm));
+    await tester.pumpAndSettle();
+
+    for (final account in accounts) {
+      container.read(routerProvider).go(AppRoutes.lists.location(account.accountId));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.devVersionTitle), findsNothing);
+    }
   });
 
   Future<void> tapBack(WidgetTester tester) async {
@@ -256,9 +278,7 @@ void main() {
     await fill();
 
     final container = await pumpTestApp(tester, db);
-    container
-        .read(routerProvider)
-        .go(AppRoutes.lists.location(other.accountId));
+    container.read(routerProvider).go(AppRoutes.lists.location(other.accountId));
     await tester.pumpAndSettle();
 
     container.read(routerProvider).go(AppRoutes.home.path);

@@ -31,6 +31,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteButton => 'Delete';
 
   @override
+  String get copyButton => 'Copy info';
+
+  @override
+  String get copiedButton => 'Copied';
+
+  @override
   String get loginButton => 'Log In';
 
   @override
@@ -43,10 +49,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTab => 'Log In';
 
   @override
-  String get onlineAccountTab => 'Online Account';
+  String get onlineAccountTab => 'Online';
 
   @override
-  String get offlineAccountTab => 'Offline Account';
+  String get offlineAccountTab => 'Offline';
 
   @override
   String get emailFieldLabel => 'Email address';
@@ -109,6 +115,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get drawerDeleteAccount => 'Delete account';
 
   @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get aboutVersion => 'Version';
+
+  @override
+  String get aboutChannel => 'Channel';
+
+  @override
+  String get aboutPlatform => 'Platform';
+
+  @override
+  String get aboutArchitecture => 'Architecture';
+
+  @override
+  String get aboutCommit => 'Commit';
+
+  @override
+  String aboutLicense({required String license, required String additionalTerms}) {
+    return 'Ulido is open source, under the [GNU AGPL-3.0]($license) with [additional terms]($additionalTerms). You can share and change it under these terms. It comes without any warranty.';
+  }
+
+  @override
+  String get aboutWebsite => 'Website';
+
+  @override
+  String get aboutSourceCode => 'Source code';
+
+  @override
+  String get aboutLicenses => 'Licenses';
+
+  @override
   String get createAccountTitle => 'Account creation';
 
   @override
@@ -117,6 +155,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get createAccountMessage =>
       'Welcome to Ulido!\nYou can create an online account to benefit from the associated functionalities such as syncing and sharing, or use an offline account and access the application right away.';
+
+  @override
+  String get notSavedTitle => 'Your lists will not be saved';
+
+  @override
+  String get notSavedMessage =>
+      'Your browser does not allow Ulido to save data on this device: **your lists will be lost when you close this page**.\nTo keep them, allow this website to save data in the settings of your browser, or use another browser.';
+
+  @override
+  String get notSavedConfirm => 'I understand';
 
   @override
   String get newListTitle => 'New List Title';
@@ -137,15 +185,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteCollectionTitle => 'Delete Collection';
 
   @override
-  String get deleteCollectionContent =>
-      'Do you really want to delete the following collection?';
+  String get deleteCollectionContent => 'Do you really want to delete the following collection?';
 
   @override
   String get deleteAccountTitle => 'Delete Account';
 
   @override
-  String get deleteAccountContent =>
-      'Do you really want to delete the following account?';
+  String get deleteAccountContent => 'Do you really want to delete the following account?';
 
   @override
   String get editAccountTitle => 'Edit Account Name';
@@ -154,28 +200,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notImplementedTitle => 'Not Implemented';
 
   @override
-  String get notImplementedContent =>
-      'Sorry, this functionality is not yet implemented.';
+  String get notImplementedContent => 'Sorry, this functionality is not yet implemented.';
 
   @override
   String get notImplementedConfirm => 'Ok';
 
   @override
-  String get testVersionTitle => 'Test Version';
+  String get devVersionTitle => 'Dev version';
 
   @override
-  String get testVersionContent =>
-      'This is a test version of the application.\nDon\'t store valuable data and only use for testing purposes.';
+  String get devVersionMessage =>
+      'This is a dev version of the application.\n**Don\'t store valuable data and only use it for testing purposes.**';
 
   @override
-  String get testVersionConfirm => 'I understand';
+  String get devVersionConfirm => 'I understand';
 
   @override
   String get validationAccountMissing => 'Account name is mandatory.';
 
   @override
-  String get validationAccountLength =>
-      'Account names must have between 2 and 20 characters.';
+  String validationAccountLength({required int min, required int max}) {
+    return 'Account names must have between $min and $max characters.';
+  }
 
   @override
   String get validationAccountContent =>

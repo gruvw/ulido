@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:ulido/model/data/collection_type.dart";
 import "package:ulido/state/persistence/kvs/kvs_notifier.dart";
@@ -17,7 +20,7 @@ final kvsSourceProvider = StreamProvider.family<String?, String>(
   },
 );
 
-/// Last viewed account, may not exist anymore.
+/// This account may not exist anymore.
 final kvsSelectedAccountIdProvider = KvsNotifierProvider<String>(
   () => KvsNotifier(
     key: KvsFields.selectedAccountId,

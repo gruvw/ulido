@@ -1,7 +1,10 @@
-// local validations
-// validation functions must be fast as they are often evaluated on every key press
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
+// these functions must be fast, they often run on every key press
 
 import "package:ulido/i18n/l10n/gen-l10n/ulido_localizations.dart";
+import "package:ulido/static/values.dart";
 import "package:ulido/utils/compare.dart";
 
 typedef ValidationFunction<T> = ValidationResult Function(T input);
@@ -43,8 +46,13 @@ ValidationFunction<String> validOfflineAccountName(
       return InvalidResult(errorMessage: l10n.validationAccountMissing);
     }
 
-    if (2 > name.length || name.length > 20) {
-      return InvalidResult(errorMessage: l10n.validationAccountLength);
+    if (name.length < AccountNameLimits.minLength || name.length > AccountNameLimits.maxLength) {
+      return InvalidResult(
+        errorMessage: l10n.validationAccountLength(
+          min: AccountNameLimits.minLength,
+          max: AccountNameLimits.maxLength,
+        ),
+      );
     }
 
     if (!_offlineNamePattern.hasMatch(name)) {

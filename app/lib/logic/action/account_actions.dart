@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:drift/drift.dart";
 import "package:ulido/logic/action/data_action.dart";
 import "package:ulido/logic/id.dart";
@@ -64,7 +67,6 @@ class SetListsOrdering extends DataAction {
   }
 }
 
-/// Deletes an account with all its lists.
 class DeleteAccount extends DataAction {
   final String accountId;
 

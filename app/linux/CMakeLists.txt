@@ -7,18 +7,13 @@ project(runner LANGUAGES CXX)
 set(BINARY_NAME "ulido")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "org.ulido")
-set(APPLICATION_NAME "Ulido")
+set(APPLICATION_ID "org.ulido.dev")
+set(APPLICATION_NAME "Ulido Dev")
 
-# Dev by default, see "Channels" in README.md
-if(NOT DEFINED ENV{ULIDO_CHANNEL} OR "$ENV{ULIDO_CHANNEL}" STREQUAL "dev")
-  string(APPEND APPLICATION_ID ".dev")
-  string(PREPEND APPLICATION_NAME "Dev ")
-elseif("$ENV{ULIDO_CHANNEL}" STREQUAL "beta")
-  string(APPEND APPLICATION_ID ".beta")
-  string(PREPEND APPLICATION_NAME "Beta ")
-elseif(NOT "$ENV{ULIDO_CHANNEL}" STREQUAL "release")
-  message(FATAL_ERROR "Unknown ULIDO_CHANNEL: $ENV{ULIDO_CHANNEL}")
+# Given by scripts/build for the other channels, see "Channels" in README.md
+if(DEFINED ENV{ULIDO_ID})
+  set(APPLICATION_ID "$ENV{ULIDO_ID}")
+  set(APPLICATION_NAME "$ENV{ULIDO_NAME}")
 endif()
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
@@ -68,6 +63,10 @@ pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
 
 add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
 add_definitions("-DAPPLICATION_NAME=\"${APPLICATION_NAME}\"")
+
+# Also run on systems older than the one of the build (Debian 12, Ubuntu 22.04): without it, the
+# application requires the GLib of the build and does not start with an older one.
+add_definitions(-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_72 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_72)
 
 # Define the application target. To change its name, change BINARY_NAME above,
 # not the value here, or `flutter run` will no longer work.

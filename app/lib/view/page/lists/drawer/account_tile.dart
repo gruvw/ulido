@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 import "package:ulido/model/data/account.dart";
@@ -5,8 +8,8 @@ import "package:ulido/static/layouts.dart";
 import "package:ulido/static/styles/icons/ui_icons.dart";
 import "package:ulido/static/styles/ui_colors.dart";
 import "package:ulido/static/styles/ui_text.dart";
+import "package:ulido/view/component/button/tile.dart";
 import "package:ulido/view/navigation/routes.dart";
-import "package:ulido/view/page/lists/drawer/tile_button.dart";
 
 class AccountTile extends StatelessWidget {
   final Account account;
@@ -23,12 +26,14 @@ class AccountTile extends StatelessWidget {
     final contentColor = isActive ? UIColors.secondary : UIColors.primary;
 
     final display = Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          account.name,
-          style: UITexts.normal.apply(
-            color: contentColor,
+        Expanded(
+          child: Text(
+            account.name,
+            overflow: TextOverflow.ellipsis,
+            style: UITexts.normal.apply(
+              color: contentColor,
+            ),
           ),
         ),
         if (!account.isOffline)
@@ -46,9 +51,7 @@ class AccountTile extends StatelessWidget {
       ],
     );
 
-    final onPressed = !isActive
-        ? () => context.go(AppRoutes.lists.location(account.id))
-        : null;
+    final onPressed = !isActive ? () => context.go(AppRoutes.lists.location(account.id)) : null;
 
     return Container(
       color: isActive ? UIColors.primary : UIColors.background,
@@ -60,9 +63,7 @@ class AccountTile extends StatelessWidget {
               horizontal: DrawerLayout.accountTileHorizontalPadding,
             ),
             onPressed: onPressed,
-            content: Expanded(
-              child: display,
-            ),
+            content: display,
           ),
           const Divider(
             color: UIColors.primary,

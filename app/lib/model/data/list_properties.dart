@@ -1,15 +1,15 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:ulido/model/data/item.dart";
 import "package:ulido/model/data/orderings.dart";
 
-/// A top-level list with its properties.
 typedef ListEntry = ({Item item, ListProperties properties});
 
-/// Additional attributes of a top-level list, as seen by an account.
 class ListProperties {
   final String accountId;
   final String listId;
 
-  /// Position among the lists of the account.
   final String lexoRank;
 
   final ItemsOrdering itemsOrdering;
@@ -25,6 +25,5 @@ class ListProperties {
     required this.shouldStackDone,
   });
 
-  /// Ordering by done time also stacks the done items.
   bool get stackDone => shouldStackDone || itemsOrdering == ItemsOrdering.done;
 }

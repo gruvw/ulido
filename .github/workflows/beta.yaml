@@ -1,6 +1,5 @@
 name: Beta
 
-# for everything merged on main
 on:
   push:
     branches: [main]
@@ -15,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    uses: ./.github/workflows/check.yaml
+    uses: ./.github/workflows/check-code.yaml
 
   build:
     needs: check
@@ -39,19 +38,19 @@ jobs:
       - name: Sign APK
         uses: ./.github/actions/sign-apk
         with:
-          apk: dist/Ulido-beta.apk
+          apk: dist/Ulido-beta-unsigned.apk
           certificate: app/android/keys/beta.crt
           key: ${{ secrets.ANDROID_BETA_KEY }}
 
-      - name: Upload APK
+      - name: Upload signed APK
         uses: actions/upload-artifact@v7
         with:
           name: ulido-beta-android
           path: dist/Ulido-beta.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
 
-  # the "beta" pre-release always has the files of the last merge, at the same links
+  # the "beta" pre-release will have the files of the last merge, at the same links
   publish:
     needs: sign
     runs-on: ubuntu-latest
@@ -69,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           NOTES: |
-            The latest state of Ulido, updated automatically.
+            The latest state of Ulido, updated automatically from the `main` branch.
 
             **Use it for testing purposes only, do not store valuable data in it.**
 
@@ -82,34 +81,17 @@ jobs:
           if gh release view beta > /dev/null; then
             gh api --silent --method PATCH "repos/$GH_REPO/git/refs/tags/beta" -f sha="$GITHUB_SHA" -F force=true
           else
-            gh release create beta --prerelease --target "$GITHUB_SHA" --title "Ulido beta" --notes "$NOTES"
+            gh release create beta --prerelease --target "$GITHUB_SHA" --title "Ulido Beta" --notes "$NOTES"
           fi
 
           gh release upload beta dist/*/* --clobber
-          gh release edit beta --notes "$NOTES"
+          gh release edit beta --title "Ulido Beta" --notes "$NOTES"
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Download web version
-        uses: actions/download-artifact@v8
-        with:
-          name: ulido-beta-web
-          path: dist
-
-      - name: Extract web version
-        run: |
-          mkdir -p app/build/web
-          tar -xzf dist/Ulido-beta-web.tar.gz --strip-components 1 -C app/build/web
-
-      - name: Deploy
-        uses: ./.github/actions/deploy
-        with:
-          config: app/cloudflare/wrangler.jsonc
-          environment: beta
-          token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          account: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+  deploy-web-app:
+    needs: publish
+    uses: ./.github/workflows/deploy-web-app.yaml
+    with:
+      channel: beta
+      tag: beta
+    secrets:
+      cloudflare-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}

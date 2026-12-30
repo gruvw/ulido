@@ -1,5 +1,4 @@
-# Flutter i18n documentation: https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization
-# generation command: flutter gen-l10n
+# used by flutter gen-l10n, see https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization
 
 nullable-getter: false
 use-named-parameters: true

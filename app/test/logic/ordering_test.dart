@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:collection/collection.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:ulido/logic/lexo_rank.dart";
@@ -45,10 +48,7 @@ void main() {
       shouldStackDone: stackDone,
     );
 
-    return items
-        .sorted(itemsOrdering(properties, type))
-        .map((i) => i.content)
-        .join();
+    return items.sorted(itemsOrdering(properties, type)).map((i) => i.content).join();
   }
 
   test("items orderings", () {

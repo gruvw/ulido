@@ -1,15 +1,12 @@
 ; Installer of the Windows application, made with Inno Setup
-; usage, from app: flutter build windows --release, then iscc windows/installer.iss
-; the channel is the one of ULIDO_CHANNEL, see "Channels" in README.md
-
-#define Channel GetEnv("ULIDO_CHANNEL")
-#if Channel == ""
-  #define Channel "dev"
-#endif
+; Used by scripts/build/windows.sh, which gives the values of the channel, see "Channels" in README.md
 
 ; never change the ids: Windows uses them to know which application to update
-#define Id "org.ulido" + (Channel == "release" ? "" : "." + Channel)
-#define FileName "Ulido" + (Channel == "release" ? "" : "-" + Channel) + "-windows-x64"
+#define Id GetEnv("ULIDO_ID")
+#if Id == ""
+  #error Use scripts/build/windows.sh
+#endif
+#define IconName GetEnv("ULIDO_CHANNEL") == "release" ? "app_icon_release.ico" : "app_icon.ico"
 
 #define Bundle "..\build\windows\x64\runner\Release"
 #define Exe "ulido.exe"
@@ -33,8 +30,8 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\dist
-OutputBaseFilename={#FileName}
-SetupIconFile=runner\resources\app_icon.ico
+OutputBaseFilename=installer
+SetupIconFile=runner\resources\{#IconName}
 UninstallDisplayIcon={app}\{#Exe}
 UninstallDisplayName={#Name}
 Compression=lzma2

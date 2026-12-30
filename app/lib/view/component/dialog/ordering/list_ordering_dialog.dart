@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:material_ui/material_ui.dart";
 import "package:ulido/i18n/utils/context_locale.dart";
@@ -47,9 +50,8 @@ class ListOrderingDialog extends ConsumerWidget {
 
     return Container(
       color: UIColors.background,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: orderings.toList(),
+      child: SingleChildScrollView(
+        child: Column(children: orderings.toList()),
       ),
     );
   }

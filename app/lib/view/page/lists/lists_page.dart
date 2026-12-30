@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:go_router/go_router.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -10,18 +13,20 @@ import "package:ulido/model/data/orderings.dart";
 import "package:ulido/state/persistence/kvs/providers.dart";
 import "package:ulido/state/persistence/providers.dart";
 import "package:ulido/state/providers.dart";
+import "package:ulido/static/build_options.dart";
 import "package:ulido/static/layouts.dart";
 import "package:ulido/static/styles/icons/ui_icons.dart";
 import "package:ulido/static/styles/ui_colors.dart";
 import "package:ulido/static/styles/ui_text.dart";
+import "package:ulido/utils/hooks.dart";
 import "package:ulido/view/component/collection/add_button.dart";
 import "package:ulido/view/component/collection/collection_entry.dart";
 import "package:ulido/view/component/collection/collection_view.dart";
 import "package:ulido/view/component/collection/search_button.dart";
 import "package:ulido/view/component/dialog/collection_type_dialog.dart";
-import "package:ulido/view/component/dialog/confirmation_dialog.dart";
 import "package:ulido/view/component/dialog/ordering/lists_ordering_dialog.dart";
 import "package:ulido/view/component/dialog/text_dialog.dart";
+import "package:ulido/view/component/feedback/dialogs.dart";
 import "package:ulido/view/component/structure/menu_element.dart";
 import "package:ulido/view/navigation/routes.dart";
 import "package:ulido/view/page/collection/dialog/change_collection_type.dart";
@@ -40,9 +45,6 @@ enum ListsPopupMenu {
 }
 
 class ListsPage extends HookConsumerWidget {
-  // Static because must be shown only once per application opening
-  static bool _testingMessageShown = false; // TODO move to global provider
-
   final String accountId;
 
   const ListsPage({
@@ -61,40 +63,22 @@ class ListsPage extends HookConsumerWidget {
     final lists = ref.watch(sortedListsProvider(accountId));
     final nonEmptyItemIds = ref.watch(nonEmptyItemIdsProvider).value;
 
-    // Set viewed account as the (persisted) selected one
+    // the application opens on the last viewed account
     useEffect(() {
       ref.read(kvsSelectedAccountIdProvider.notifier).set(accountId);
       return null;
     }, [accountId]);
 
-    // Display loading screen while loading, or while the page of a deleted account is closing
-    if (defaultListType == null ||
-        account == null ||
-        lists == null ||
-        nonEmptyItemIds == null) {
+    useOnceDisplayed(() {
+      if (!BuildOptions.isDev || ref.read(devVersionMessageShownProvider)) return;
+
+      ref.read(devVersionMessageShownProvider.notifier).set();
+      DevVersionDialog.show(context);
+    });
+
+    // still loading, or deleted and the page is closing
+    if (defaultListType == null || account == null || lists == null || nonEmptyItemIds == null) {
       return const LoadingPage();
-    }
-
-    // Testing dialog
-    if (!_testingMessageShown) {
-      _testingMessageShown = true;
-      Future.delayed(
-        Duration.zero,
-        () {
-          if (!context.mounted) return;
-
-          showDialog(
-            barrierDismissible: false,
-            barrierColor: UIColors.dimmed,
-            context: context,
-            builder: (_) => ConfirmationDialog(
-              title: l10n.testVersionTitle,
-              confirmedText: l10n.testVersionConfirm,
-              body: Text(l10n.testVersionContent, style: UITexts.normal),
-            ),
-          );
-        },
-      );
     }
 
     void menuCallback(ListsPopupMenu item) => switch (item) {
@@ -108,8 +92,7 @@ class ListsPage extends HookConsumerWidget {
         builder: (context) => CollectionTypeDialog(
           title: l10n.menuDefaultListType,
           initialType: defaultListType,
-          onSelected: (newType) =>
-              ref.read(kvsDefaultListTypeProvider.notifier).set(newType),
+          onSelected: (newType) => ref.read(kvsDefaultListTypeProvider.notifier).set(newType),
         ),
       ),
     };
@@ -131,10 +114,8 @@ class ListsPage extends HookConsumerWidget {
             list,
             isEmpty: !nonEmptyItemIds.contains(list.id),
           ),
-          onClick: () =>
-              context.go(AppRoutes.list.location(accountId, list.id)),
-          leadingOnClick: () =>
-              ChangeCollectionTypeDialog.show(context, list.id),
+          onClick: () => context.go(AppRoutes.list.location(accountId, list.id)),
+          leadingOnClick: () => ChangeCollectionTypeDialog.show(context, list.id),
           content: list.content,
         );
       },

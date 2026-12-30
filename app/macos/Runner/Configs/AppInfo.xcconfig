@@ -8,8 +8,13 @@
 PRODUCT_NAME = ulido
 
 // The application's bundle identifier
-#include "../../../apple/Ulido.xcconfig"
-PRODUCT_BUNDLE_IDENTIFIER = $(ULIDO_ID)$(ULIDO_ID_SUFFIX)
+PRODUCT_BUNDLE_IDENTIFIER = $(ULIDO_ID)
+
+// Dev by default, scripts/build/common.sh gives the values of the other channels
+ULIDO_ID = org.ulido.dev
+ULIDO_NAME = Ulido Dev
+ULIDO_ICON = AppIcon
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2023 gruvw, licensed under the GNU AGPL-3.0
+// $() because // starts a comment
+PRODUCT_COPYRIGHT = Copyright © 2023 Ulido contributors, https:/$()/ulido.org, licensed under the GNU AGPL-3.0

@@ -1,0 +1,53 @@
+name: Check code
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Flutter
+        uses: ./.github/actions/setup-flutter
+
+      - name: Check for errors in the scripts
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck
+
+      - name: Check for errors in the workflows
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+      - name: Check the license of the files
+        run: dart tools/license.dart --check
+
+      - name: Check code formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Check for errors in the tools
+        run: dart analyze --fatal-infos tools
+
+      - name: Check that the generated code is up to date
+        working-directory: app
+        run: |
+          dart run build_runner build
+          flutter gen-l10n
+
+          # otherwise, git diff would ignore the new files
+          git add --intent-to-add lib
+          if ! git diff --exit-code lib; then
+            echo "::error::The generated code is outdated, generate it again (see CONTRIBUTING.md)"
+            exit 1
+          fi
+
+      - name: Check for errors in the application
+        working-directory: app
+        run: flutter analyze
+
+      - name: Run the tests of the application
+        working-directory: app
+        run: flutter test -r github

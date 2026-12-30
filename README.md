@@ -1,85 +1,145 @@
-# Ulido
+# <img src="app/assets/icons/launcher/release/ulido_rounded.png" alt="" width="40" align="left"> Ulido
 
-The flutter client for Ulido.
+**Simple lists that help you think.**
 
-A [free](https://en.wikipedia.org/wiki/Free_software) and [open-source](https://en.wikipedia.org/wiki/Open-source_software) ([FOSS](https://en.wikipedia.org/wiki/Free_and_open-source_software)), offline first, secure, [self-hostable](https://en.wikipedia.org/wiki/Self-hosting_(web_services)) and [cross-platform](https://en.wikipedia.org/wiki/Cross-platform_software) application for creating, managing, and sharing lists.
-
-A **list** (or **collection**) is a grouping of **items**.
-This application aims to be versatile and will handle various types of lists including checklists, ordered lists, and unordered lists.
-Examples of lists can range from groceries to task lists, shopping lists, recipe ingredients, top-ten lists, and more.
-Each item can also be a collection itself, enabling infinite collections nesting for improved organization and readability.
+Ulido is a free and open-source general-purpose list app for everything from groceries and to-dos to holiday plans, ideas, and big projects. Start with a simple list, and add sublists where you need more detail.
 
 > Pronounced "you-lee-doo": **you** **li**st, you **do**!
 
-You can take a look at the [Project Specifications](./specifications.md) to learn more about the project.
+Website: **[ulido.org](https://ulido.org)**
 
-### Screenshots
+- **Lists inside lists**: open any item to give it a list of its own, as deep as you need
+- **Checklists, ordered lists and bullet points**: use the one that fits best
+- **Works offline**: everything is saved on your device, with nothing to sign up for
+- **Your order**: custom, alphabetical, by date, or with what is done at the bottom
+- **Several accounts**: keep your personal lists apart from the ones for work
+- **On all your devices**: Android, Windows, macOS, Linux, and any web browser
 
-<div>
-  <img src="docs/img/sidebar.png" alt="Application sidebar" width="250px">
-  <img src="docs/img/lists.png" alt="Lists page" width="250">
-  <br>
-  <img src="docs/img/list.png" alt="List page" width="250px">
-  <img src="docs/img/sublist.png" alt="Sublist page" width="250">
-</div>
+<p align="center">
+  <img src="docs/img/lists.png" alt="Several lists, such as groceries, gift ideas and a trip to Japan" width="180">
+  <img src="docs/img/list.png" alt="A groceries checklist, with the items already bought ticked at the bottom" width="180">
+  <img src="docs/img/sublist.png" alt="The Pasta item of the groceries, opened to show its own list" width="180">
+</p>
 
+## Get Ulido
 
-### Beta Test
+- **In your browser**: open **[web.ulido.org](https://web.ulido.org)**.  
+From there, click on *Menu* or *Share*, then *Add to Home Screen* to install it (works offline).
+- **On Android, Windows, macOS or Linux**: download it from **[ulido.org](https://ulido.org)**, or from the [latest release](https://github.com/gruvw/ulido/releases/latest).
 
-You can beta test the application on the following platforms:
+Please [open an issue](https://github.com/gruvw/ulido/issues) if you find a bug, or want to share an idea.
 
-* WEB version (with [PWA](https://en.wikipedia.org/wiki/Progressive_web_app) available): **<https://beta-web.ulido.org>**
-* Android application, packaged with [APK](https://en.wikipedia.org/wiki/Apk_(file_format)) (download and install): **download it from the [beta release](https://github.com/gruvw/ulido/releases/tag/beta)**
+Check out the **[roadmap](docs/roadmap.md)** for everything that is already planned (features and packaging/distribution).
 
-**Note**: do not store valuable data, use the application exclusively for testing purposes.
+## Support
 
-If you encounter any bugs, please [open an issue](https://github.com/gruvw/ulido/issues/new) on the GitHub repository (thank you!).
-Before reporting a new issue, check the [existing bugs](https://github.com/gruvw/ulido/issues?q=label%3Abeta-test) and the list of missing features bellow.  
-Alternatively, you can send me an email at gruvw.dev@gmail.com to share any feedback on the application.
+Ulido is free, with no ads and no tracking. It can be supported on Ko-fi:
 
-Certain features within the application are visible in the user interface, yet they have not been fully implemented (these should not be regarded as bugs):
+[![Support Ulido on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/gruvw)
 
-* Online accounts (therefore simply create an offline "account")
-* Search
-* Export/Import
-* Custom Reordering
-
-### Structure
-
-- `app`: the application, for all the platforms including the web version
-- `website`: the website, <https://ulido.org>, in plain HTML, CSS and JavaScript
-- `docs`: documentation
-
-### Channels
+## Channels
 
 The application is built for three channels, which can be installed alongside each other, each with its own data:
 
 | Channel | Id | Built | Android signature |
 | --- | --- | --- | --- |
-| Release | `org.ulido` | manually, to create a release (`release.yaml`) | private release key |
-| Beta | `org.ulido.beta` | when something is merged on `main` (`beta.yaml`) | private beta key |
-| Dev | `org.ulido.dev` | locally and for pull requests (`dev.yaml`) | throwaway key, generated by the Android tools |
+| Release | `org.ulido` | triggered manually to create a new release ([`draft-release.yaml`](.github/workflows/draft-release.yaml)) | private release key |
+| Beta | `org.ulido.beta` | when something is merged on `main` ([`beta.yaml`](.github/workflows/beta.yaml)) | private beta key |
+| Dev | `org.ulido.dev` | locally and for pull requests ([`dev.yaml`](.github/workflows/dev.yaml)) | throwaway key, generated by the Android tools |
 
-Everything is built for Android, Linux, the web, Windows, macOS and iOS, and can be downloaded from the artifacts of the run for 7 days. The beta is also in the [beta release](https://github.com/gruvw/ulido/releases/tag/beta), updated each time something is merged on `main`.
-Android gets an APK, Windows an installer (`app/windows/installer.iss`), macOS a disk image, and Linux an AppImage (`app/linux/build_appimage.sh`) and a `.tar.gz`.
+To try the new features early, use the beta: open [beta-web.ulido.org](https://beta-web.ulido.org) in your browser, or install the [beta release](https://github.com/gruvw/ulido/releases/tag/beta). It is installed next to the normal version, with its own separate data. It always follows the `main` branch, so it can be unstable: **do not keep anything important in it**.
+
+Everything is built automatically using GitHub Actions (for the web, Android, Linux, macOS, Windows, and iOS) and can be downloaded from the artifacts of any workflow run for 14 days, or indefinitely from the [published releases](https://github.com/gruvw/ulido/releases).
+
+Android gets an APK, Windows an installer and a portable ZIP, macOS a disk image, and Linux an AppImage, a `.deb`, an `.rpm` and a `.tar.gz` (for x64 and ARM64).
 The iOS application is not signed: it can only be installed after signing it with an Apple developer account.
-On the web, all the channels are identical, they are hosted at different addresses to keep their data separate: `web.ulido.org` for the release and `beta-web.ulido.org` for the beta. They are hosted on Cloudflare (`app/cloudflare/wrangler.jsonc`), updated when a release is published (`app.yaml`) and when something is merged on `main` (`beta.yaml`).
 
-The dev channel is always built by default, there is nothing to configure to contribute.
-Set the `ULIDO_CHANNEL` environment variable to `beta` or `release` to build another one (for iOS and macOS, run `app/apple/set_channel.sh <channel>` instead). The APK is then not signed.
+## Build from source
 
-Each private key is a single line of text, stored as a secret on GitHub (`ANDROID_BETA_KEY` and `ANDROID_RELEASE_KEY`). They must never be published nor lost: without its key, an installed application can not be updated anymore.
-The certificates in `app/android/keys` are public, and must never be changed either.
-The keys are only used by the workflows, to sign APKs that are already built: no code of the project ever has access to them.
+Each platform (`android`, `ios`, `linux`, `macos`, `web` and `windows`) has a build script in [`app/scripts/build/`](app/scripts/build/), which writes the results to `app/dist/`:
 
-To create a release, update the version in `app/pubspec.yaml` on `main` (the number after the `+` must always increase, Android uses it to know which version is newer, the workflow checks both), then start the "Release" workflow from the Actions tab. It creates a draft release on GitHub with the application for all the platforms, to be reviewed and published.
+```sh
+ULIDO_CHANNEL=<channel> app/scripts/build/<platform>.sh
 
-### License
+# Linux release example
+ULIDO_CHANNEL=release app/scripts/build/linux.sh
+```
 
-Ulido is licensed under the [GNU AGPL-3.0](LICENSE): you can use, change and share it, as long as you share your changes under the same license.
+The [channel](#channels) is `dev`, `beta` or `release`. The `dev` channel is built by default.
 
-### Support
+You will need [Flutter](https://docs.flutter.dev/get-started/install), in the version of [`.fvmrc`](.fvmrc): [FVM](https://fvm.app) uses it automatically.
 
-Ulido is free, with no ads. It can be supported on Ko-fi:
+Each platform also has its own requirements:
 
-[![Support Ulido on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/gruvw)
+| Platform | Built on | Tools |
+| --- | --- | --- |
+| Web | any system | only Flutter |
+| Android | any system | [Android SDK](https://developer.android.com/studio) |
+| Linux | Linux, or a container | [Go](https://go.dev), and the packages that [`build/linux.sh`](app/scripts/build/linux.sh) installs with `apt-get` |
+| iOS, macOS | macOS | [Xcode](https://developer.apple.com/xcode/) |
+| Windows | Windows | [Visual Studio](https://visualstudio.microsoft.com) (C++), [Inno Setup](https://jrsoftware.org/isinfo.php), [7-Zip](https://www.7-zip.org), [Git Bash](https://gitforwindows.org) |
+
+With [Nix](https://nixos.org), running `nix develop` directly provides everything you need (see [`flake.nix`](flake.nix)).
+However, the Linux build will only work on your computer, because it uses the system libraries in `/nix/store`.
+
+To check that the resulting application starts properly (not available for Android and iOS), use the same channel as for the build:
+
+```sh
+ULIDO_CHANNEL=<channel> app/scripts/launch_test/<platform>.sh
+```
+
+This needs [Docker](https://www.docker.com) (or [Podman](https://podman.io)) for Linux, and Chrome for the web. With Nix, only Docker (or Podman) and Chrome are missing (set them up on your system, and set `CHROME_EXECUTABLE`).
+
+## Contributing
+
+Contributions are welcome. The [open issues](https://github.com/gruvw/ulido/issues) and the [roadmap](docs/roadmap.md) are good places to start. For anything bigger than a small fix, please discuss it in an issue first.
+
+Before contributing, please read the [contributing guide](CONTRIBUTING.md).
+
+Repository structure:
+
+- [`app/`](app/): the [Flutter](https://flutter.dev) application, for all the platforms (including the web app)
+- [`website/`](website/): the website for <https://ulido.org>, in plain HTML, CSS and JavaScript
+- [`docs/`](docs/): roadmap, screenshots, and other documentation
+- [`tools/`](tools/): small programs to maintain the repository
+- `server/`: the backend server for the online accounts (not started yet)
+
+### Philosophy
+
+- **Keep it simple**: using the app should be quick and easy, and new features stay out of the way of those who do not need them.
+- **Like pen and paper**: black on white, efficient, avoid distractions.
+- **Offline-first**: everything works without a connection or signing up. The server adds to it, but is never required.
+- **Respect the user**: no ads, no tracking, and you can always export your lists.
+
+## How it works
+
+The application is written in [Dart](https://dart.dev) with [Flutter](https://flutter.dev).
+
+It mainly uses:
+
+- [Drift](https://drift.simonbinder.eu) (SQLite) for the data
+- [Riverpod](https://riverpod.dev) for the state
+- [go_router](https://pub.dev/packages/go_router) for the navigation
+
+The code is in [`app/lib/`](app/lib/):
+
+- [`logic/`](app/lib/logic/): what the application does, without any UI, including the actions ([`logic/action/`](app/lib/logic/action/))
+- [`model/`](app/lib/model/): data classes
+- [`state/`](app/lib/state/): database ([`state/persistence/`](app/lib/state/persistence/)) and Riverpod providers
+- [`view/`](app/lib/view/): only the UI (pages, components and navigation)
+- [`i18n/`](app/lib/i18n/): internationalization (translations)
+- [`static/`](app/lib/static/): constants, styles and build options
+- [`utils/`](app/lib/utils/): small general helpers
+
+Main architectural decisions:
+
+- **The database is the single source of truth**: the UI only shows what is in it, and updates itself when it changes. The data is never kept anywhere else.
+- **Lists and items are the same thing (collections)**: they are in a single table, as a tree. A list is an item without a parent. That is what makes lists inside lists possible.
+- **Every change is an action**: the UI never directly writes to the database, it runs an action such as `CreateItem`. An action holds everything it needs, and always gives the same result on the same data.
+- **Offline-first**: every action is applied locally, and for online accounts queued for sync when a connection is available.
+
+## License
+
+Copyright © 2023 Ulido contributors, https://ulido.org
+
+Ulido is licensed under the [GNU AGPL-3.0](LICENSE), with [additional terms](ADDITIONAL_TERMS.md).

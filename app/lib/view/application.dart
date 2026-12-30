@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:flutter_native_splash/flutter_native_splash.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -16,7 +19,7 @@ class Application extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
 
-    // hide the splash screen once the initial route is resolved from the database
+    // the first route is only known once the database has answered
     useEffect(() {
       final delegate = router.routerDelegate;
       delegate.addListener(FlutterNativeSplash.remove);
@@ -35,6 +38,7 @@ class Application extends HookConsumerWidget {
       theme: ThemeData(
         fontFamily: UITexts.fontFamily,
         colorScheme: UIThemes.colorScheme,
+        listTileTheme: UIThemes.listTileTheme,
         textSelectionTheme: UIThemes.textSelectionTheme,
         visualDensity: VisualDensity.compact,
       ),

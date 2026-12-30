@@ -1,16 +1,14 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:ulido/state/persistence/database/core/database.dart";
 
-/// A change requested on the user data, the only way to modify it.
-///
-/// Actions hold everything that is not already in the database (including
-/// generated ids and the current time), so that applying the same action on the
-/// same data always gives the same result, here or on another device.
+/// Holds everything that is not in the database, such as the generated ids and the current time: it
+/// must always give the same result on the same data, on any device.
 abstract class DataAction {
   const DataAction();
 
-  /// Applies the change to the local database, executed in a transaction.
-  ///
-  /// Must have no effect if the target does not exist (anymore), it could have
-  /// been deleted between the request and the execution of the action.
+  /// Always called in a transaction. Must do nothing if the target does not exist anymore, it could
+  /// have been deleted since the action was created.
   Future<void> apply(Database db);
 }

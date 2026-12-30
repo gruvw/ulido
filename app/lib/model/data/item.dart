@@ -1,9 +1,9 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:ulido/model/data/collection_type.dart";
 
-/// A node in the tree of items, any item can contain other items.
-///
-/// An item without parent is a top-level list, it has additional attributes
-/// stored in its `ListProperties`.
+/// An item without parent is a top-level list, with more attributes in its `ListProperties`.
 class Item {
   final String id;
   final String? parentId;
@@ -11,8 +11,7 @@ class Item {
   final String content;
   final CollectionType type;
 
-  /// Position among the items of the same parent.
-  /// Not used by top-level lists, which are ranked by their `ListProperties`.
+  /// Not used by the top-level lists, which are ranked by their `ListProperties`.
   final String lexoRank;
 
   final bool isDone;

@@ -4,14 +4,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// dev by default, see "Channels" in README.md
-val channel = providers.environmentVariable("ULIDO_CHANNEL").getOrElse("dev")
-val (appIdSuffix, appLabel) = when (channel) {
-    "dev" -> ".dev" to "Dev Ulido"
-    "beta" -> ".beta" to "Beta Ulido"
-    "release" -> "" to "Ulido"
-    else -> error("Unknown ULIDO_CHANNEL: $channel")
-}
+// given by scripts/build, dev by default, see "Channels" in README.md
+fun option(name: String, default: String) = providers.environmentVariable(name).getOrElse(default)
+val channel = option("ULIDO_CHANNEL", "dev")
 
 android {
     namespace = "org.ulido"
@@ -24,9 +19,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.ulido"
-        applicationIdSuffix = appIdSuffix
-        manifestPlaceholders["appLabel"] = appLabel
+        applicationId = option("ULIDO_ID", "org.ulido.dev")
+        manifestPlaceholders["appLabel"] = option("ULIDO_NAME", "Ulido Dev")
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -43,6 +37,19 @@ android {
         release {
             // the beta and release channels are signed after the build, see .github/actions/sign-apk
             signingConfig = if (channel == "dev") signingConfigs.getByName("debug") else null
+        }
+    }
+
+    // replaces the icons of dev and beta, in "main"
+    if (channel == "release") {
+        buildTypes.configureEach { sourceSets.getByName(name).res.srcDir("src/icons_release/res") }
+    }
+
+    packaging {
+        jniLibs {
+            // Compresses the native code, which is there once for each processor type.
+            // APK is half the size, Android then unpacks the code when installing.
+            useLegacyPackaging = true
         }
     }
 }

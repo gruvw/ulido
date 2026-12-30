@@ -1,3 +1,6 @@
+// Copyright © 2023 Ulido contributors, https://ulido.org
+// Licensed under the GNU AGPL-3.0 with additional terms, see LICENSE and ADDITIONAL_TERMS.md
+
 import "package:go_router/go_router.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:material_ui/material_ui.dart";
@@ -35,7 +38,7 @@ import "package:ulido/view/page/loading_page.dart";
 enum CollectionMenuType { list, item, both }
 
 enum CollectionPopupMenu {
-  // List wide options
+  // for the whole list, even from one of its items
   orderBy(CollectionMenuType.both),
   stackDone(CollectionMenuType.both),
 
@@ -62,12 +65,11 @@ enum CollectionPopupMenu {
   };
 }
 
-/// Displays the content of a top-level list or of an item.
 class CollectionPage extends ConsumerWidget {
   final String accountId;
   final String listId;
 
-  /// The displayed list (same as [listId]) or item.
+  /// The same as [listId] when the list itself is opened.
   final String collectionId;
 
   const CollectionPage({
@@ -95,7 +97,7 @@ class CollectionPage extends ConsumerWidget {
     final itemsCustomOrder = ref.watch(childrenProvider(collectionId)).value;
     final nonEmptyItemIds = ref.watch(nonEmptyItemIdsProvider).value;
 
-    // Display loading screen while loading, or while the page of a deleted collection is closing
+    // still loading, or deleted and the page is closing
     if (listProperties == null ||
         list == null ||
         collection == null ||
@@ -105,8 +107,7 @@ class CollectionPage extends ConsumerWidget {
       return const LoadingPage();
     }
 
-    void toggleDone(Item item) =>
-        actions.run(SetItemDone(itemId: item.id, isDone: !item.isDone));
+    void toggleDone(Item item) => actions.run(SetItemDone(itemId: item.id, isDone: !item.isDone));
 
     void menuCallback(CollectionPopupMenu menu) => switch (menu) {
       CollectionPopupMenu.collectionType => ChangeCollectionTypeDialog.show(
@@ -140,9 +141,7 @@ class CollectionPage extends ConsumerWidget {
 
     final menu = CollectionPopupMenu.values
         .where(
-          (m) => isList
-              ? m.type != CollectionMenuType.item
-              : m.type != CollectionMenuType.list,
+          (m) => isList ? m.type != CollectionMenuType.item : m.type != CollectionMenuType.list,
         )
         .where(
           (m) =>
@@ -155,21 +154,16 @@ class CollectionPage extends ConsumerWidget {
             child: MenuElement(
               text: menu.label(l10n),
               color: switch (menu) {
-                CollectionPopupMenu.deleteList ||
-                CollectionPopupMenu.deleteItem => UIColors.danger,
+                CollectionPopupMenu.deleteList || CollectionPopupMenu.deleteItem => UIColors.danger,
                 _ => null,
               },
               icon: switch (menu) {
                 CollectionPopupMenu.orderBy => UIIcons.order,
                 CollectionPopupMenu.stackDone =>
-                  listProperties.shouldStackDone
-                      ? UIIcons.checkedBox
-                      : UIIcons.uncheckedBox,
+                  listProperties.shouldStackDone ? UIIcons.checkedBox : UIIcons.uncheckedBox,
                 CollectionPopupMenu.collectionType => collection.type.icon,
-                CollectionPopupMenu.editList ||
-                CollectionPopupMenu.editItem => UIIcons.edit,
-                CollectionPopupMenu.deleteList ||
-                CollectionPopupMenu.deleteItem => UIIcons.delete,
+                CollectionPopupMenu.editList || CollectionPopupMenu.editItem => UIIcons.edit,
+                CollectionPopupMenu.deleteList || CollectionPopupMenu.deleteItem => UIIcons.delete,
               },
             ),
           );
@@ -177,7 +171,7 @@ class CollectionPage extends ConsumerWidget {
         .toList();
 
     final uncheckedNb = items.where((i) => !i.isDone).length;
-    // When using done ordering, done items stack at the top
+    // the done items are at the top with this ordering, at the bottom otherwise
     final dividerIndex = listProperties.itemsOrdering == ItemsOrdering.done
         ? items.length - uncheckedNb
         : uncheckedNb;
@@ -301,7 +295,6 @@ class CollectionPage extends ConsumerWidget {
   );
 }
 
-/// The text of the displayed item, as it appears in its parent.
 class _CollectionItemText extends ConsumerWidget {
   final Item item;
   final VoidCallback onClick;

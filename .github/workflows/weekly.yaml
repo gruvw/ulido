@@ -1,0 +1,21 @@
+name: Weekly
+
+on:
+  schedule:
+    # every Monday at 6:23 UTC: GitHub can delay or drop the runs planned at the start of an hour
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-web-app-beta:
+    uses: ./.github/workflows/check-web-app-deployment.yaml
+    with:
+      channel: beta
+
+  check-web-app-release:
+    uses: ./.github/workflows/check-web-app-deployment.yaml
+    with:
+      channel: release
